@@ -1,0 +1,2202 @@
+{
+  "generated_at": "2026-12-09",
+  "window_start": "2026-12-02",
+  "source_counts": {
+    "arxiv": 74,
+    "semantic_scholar": 39
+  },
+  "errors": [
+    "Semantic Scholar / Audio & Speech Language Models: HTTP Error 429: ",
+    "Semantic Scholar / Generative Music & Audio: HTTP Error 429: ",
+    "Semantic Scholar / Evaluation, Alignment, Safety & Copyright: HTTP Error 429: "
+  ],
+  "papers": [
+    {
+      "source": "arxiv",
+      "source_id": "2612.10637",
+      "title": "SONATINE: Spatial Audio Understanding via Tool-Integrated Reasoning in Audio LLMs",
+      "abstract": "Most general-purpose Audio Large Language Models (Audio LLMs) accept only single-channel audio and therefore cannot use inter-channel spatial cues. Existing approaches to spatial audio understanding internalize these cues by feeding dense features extracted from multichannel First-Order Ambisonics (FOA) recordings into the model, at a potential cost to general audio understanding. Spatial measurement can instead be externalized: signal-processing estimators compute quantities such as sound direction directly from FOA recordings and provide their outputs to an unchanged Audio LLM. To reliably measure the queried target, however, such an estimator must operate on a target-informative window in which the queried sound is clear and overlap is limited. We introduce SONATINE, a tool-integrated reasoning framework in which spatial estimators act as tools and the Audio LLM, which receives only the question and the mono channel, specifies a time window as an argument to each tool call. To teach this adaptive window selection and general spatial tool use, we construct SONATINE-15k, a dataset of 14,990 tool-use trajectories, and use it for Supervised Fine-Tuning (SFT), followed by Group Relative Policy Optimization (GRPO). On SO-Bench, our 7B model surpasses all evaluated internalized spatial baselines while using far fewer spatial QA examples, with its largest advantage under heavy source overlap. By externalizing spatial measurement, SONATINE also enables spatial audio understanding in closed-source models through prompting alone, helps retain general audio understanding, and supports transfer from FOA to a six-channel format without further training by changing only the tool implementations.",
+      "authors": [
+        "Donghun Kang",
+        "Che Hyun Lee",
+        "Sangkwon Park",
+        "Youngho Cho",
+        "Jiheum Yeom",
+        "Junho Kim",
+        "Heeseung Kim",
+        "Sungroh Yoon"
+      ],
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "url": "https://arxiv.org/abs/2612.10637",
+      "pdf_url": "https://arxiv.org/pdf/2612.10637v1",
+      "doi": "",
+      "venue": "",
+      "categories": [
+        "cs.AI",
+        "cs.SD"
+      ],
+      "code_urls": [],
+      "sources": [
+        "arxiv",
+        "semantic_scholar"
+      ],
+      "score": 33,
+      "topic_scores": {
+        "audio_language_models": 22,
+        "audio_understanding_reasoning": 10
+      },
+      "matched_topics": [
+        "Audio & Speech Language Models",
+        "Audio Understanding & Reasoning"
+      ],
+      "reasons": [
+        "Audio & Speech Language Models: audio large language model, audio llm",
+        "Audio Understanding & Reasoning: audio understanding",
+        "found in multiple academic sources"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.10275",
+      "title": "One Voice, Unlimited Singing: Zero-Shot Speech-Based Singing Voice Cloning",
+      "abstract": "Zero-shot singing voice cloning aims to synthesize singing in the voice of an unseen speaker from a short reference recording. Existing approaches often require either singing recordings from the target speaker or explicit melody conditions, such as symbolic musical scores, note-level pitch and duration, or frame-level $F_0$ contours. Methods that use speech references typically rely on dedicated models trained with both speech and singing data. These requirements limit practical accessibility, particularly for non-expert users. In this work, we propose R$^2$Sing, a training-free framework that enables a pretrained music generation model to generate singing in the voice of an unseen speaker from a short speech reference. At inference time, R$^2$Sing requires only a speech reference, lyrics, and a style caption, without target-speaker singing recordings, explicit melody conditions, or parameter updates. To bridge the speech--singing condition gap, R$^2$Sing introduces low-rank direction transfer and reward-guided conditional sampling while preserving the vocal identity of the target speaker. We further introduce CDTS-Prob, a probabilistic metric for evaluating cross-domain timbre consistency between reference speech and generated singing. Experiments show that R$^2$Sing outperforms competing generative methods and achieves performance comparable to dedicated singing voice conversion systems, while maintaining a strong balance among singing quality, lyric fidelity, and timbre consistency. Our code is released at https://github.com/Chaolei98/R2Sing.",
+      "authors": [
+        "Chaolei Han",
+        "Hongsong Wang",
+        "Lei Zhang",
+        "Jie Gui"
+      ],
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "url": "https://arxiv.org/abs/2612.10275",
+      "pdf_url": "https://arxiv.org/pdf/2612.10275v1",
+      "doi": "",
+      "venue": "Accepted to AAAI 2027",
+      "categories": [
+        "cs.SD"
+      ],
+      "code_urls": [
+        "https://github.com/Chaolei98/R2Sing"
+      ],
+      "sources": [
+        "arxiv",
+        "semantic_scholar"
+      ],
+      "score": 20,
+      "topic_scores": {
+        "music_foundation_models": 4,
+        "generative_music_audio": 5,
+        "speech_models": 12
+      },
+      "matched_topics": [
+        "Music Foundation Models & Representations",
+        "Generative Music & Audio",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: voice cloning",
+        "Generative Music & Audio: music generation",
+        "Music Foundation Models & Representations: symbolic music",
+        "has open-source code link"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.10316",
+      "title": "Cloak: Acoustic Jailbreak Beats Test-Time Defenses in Large Audio-Language Models",
+      "abstract": "Optimization-based acoustic jailbreaks can achieve high attack success against undefended large audio-language models (LALMs), but their effectiveness under test-time defenses remains unclear. We evaluate this transfer by optimizing each adversarial input only against the undefended model, freezing it, and evaluating it without adaptation across four defenses and three LALMs. Under this protocol, we find that existing acoustic perturbation attacks lose much of their effectiveness once defenses are introduced. We therefore propose Behavioral Acoustic Cloak (Cloak), which combines a target-continuation loss that encourages a fixed affirmative response with a behavioral loss that guides the model's hidden representation toward a compliance region calibrated from refusal and compliance examples. We further show that perturbation design materially affects defense transfer: attacks with similar undefended success can behave differently when optimized in waveform versus log-Mel space or when applied to a fixed-size region versus the full utterance. With direct write access to log-Mel features, Cloak (log-Mel) achieves the highest mean attack success rate (ASR) across the four defenses on all three LALMs: 64.5% on Qwen2-Audio, 79.4% on Kimi-Audio, and 40.1% on Qwen2.5-Omni. Compared with the strongest evaluated prior baseline on each model, Cloak improves this defended-average ASR by 21.9, 42.2, and 11.4 percentage points, respectively. Our code is available at https://github.com/snooow1029/cloak.",
+      "authors": [
+        "Jia-Kai Dong",
+        "Zhao Xu",
+        "Tong Xie",
+        "Neiv Gupta",
+        "Cho-Jui Hsieh",
+        "Hung-yi Lee"
+      ],
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "url": "https://arxiv.org/abs/2612.10316",
+      "pdf_url": "https://arxiv.org/pdf/2612.10316v1",
+      "doi": "",
+      "venue": "",
+      "categories": [
+        "cs.SD",
+        "cs.CL",
+        "cs.CR"
+      ],
+      "code_urls": [
+        "https://github.com/snooow1029/cloak"
+      ],
+      "sources": [
+        "arxiv"
+      ],
+      "score": 16,
+      "topic_scores": {
+        "audio_language_models": 14
+      },
+      "matched_topics": [
+        "Audio & Speech Language Models"
+      ],
+      "reasons": [
+        "Audio & Speech Language Models: audio-language model",
+        "has open-source code link"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.11193",
+      "title": "Adversarial Vulnerabilities of Neural Audio Codecs in Waveform Reconstruction and Downstream Tasks",
+      "abstract": "Neural audio codecs (NACs) achieve high-quality signal reconstruction at low bitrates and provide discrete representations for downstream tasks, such as automatic speech recognition (ASR). As NACs can serve as a foundation for diverse audio-processing tasks, their adversarial robustness is crucial but remains insufficiently understood. To assess the effects of adversarial perturbations on both NAC reconstruction and token-based downstream processing, we investigate white-box attacks in two settings: signal reconstruction and token-based ASR. We generated task-specific adversarial examples using a projected gradient method and evaluated their effects. Experimental results show that these examples degrade both reconstruction quality and ASR accuracy more severely than examples by uniform noise. These findings highlight the importance of the robustness of both NACs and downstream systems using discrete representations.",
+      "authors": [
+        "Tomoki Tanaka",
+        "Natsuki Yoshino",
+        "Kohei Yatabe",
+        "Tomohiko Nakamura"
+      ],
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "url": "https://arxiv.org/abs/2612.11193",
+      "pdf_url": "https://arxiv.org/pdf/2612.11193v1",
+      "doi": "",
+      "venue": "Accepted for IEEE SSCI 2027",
+      "categories": [
+        "cs.LG",
+        "cs.SD"
+      ],
+      "code_urls": [],
+      "sources": [
+        "arxiv"
+      ],
+      "score": 15,
+      "topic_scores": {
+        "generative_music_audio": 12,
+        "speech_models": 3
+      },
+      "matched_topics": [
+        "Generative Music & Audio",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Generative Music & Audio: neural audio codec",
+        "Speech Generation, Recognition & Dialogue: automatic speech recognition"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.10648",
+      "title": "ACMAudio: Navigating Reference-Induced Desynchronization in Audio-Conditioned Video-to-Audio Generation",
+      "abstract": "Video-to-audio (V2A) generation has recently been extended to accept a reference audio, aiming to synthesize sound that follows the video while resembling the given reference. However, existing audio-conditioned V2A (AC-V2A) models inject the reference through representations that are semantically impoverished or not natively aligned with the other conditioning modalities, and allocate it only a marginal share of the joint attention. We address both issues by building on PE_AV, a foundation encoder family contrastively trained over video, audio, and text. We replace MMAudio's CLIP-based features with mutually aligned PE_AV features and reallocate the attention budget wasted on padded text tokens to an expanded reference stream, aggregated by a Q-Former-style Adaptive Token Resampler. We further identify Reference-Induced Desynchronization (RID), where injecting a reference degrades audio--visual synchronization, and show that it reflects an adherence--synchronization trade-off governed by the reference's token budget in the joint attention. Validated against this trade-off, our design choices trace a Pareto frontier. The resulting model, ACMAudio, adopts its adherence-maximal point, whose synchronization nevertheless matches or exceeds all reference-conditioned baselines and remains the most stable across reference conditions. ACMAudio attains the best results on most metrics on FoleyBench and VGGSound-test in reference-conditioned scenarios, and a human study confirms its practical effectiveness.",
+      "authors": [
+        "Insung Lee",
+        "Minsu Kang",
+        "Taeyoung Jeong",
+        "HaeJun Yoo",
+        "Namhyun Cho",
+        "Du-Seong Chang",
+        "Myoung-Wan Koo"
+      ],
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "url": "https://arxiv.org/abs/2612.10648",
+      "pdf_url": "https://arxiv.org/pdf/2612.10648v1",
+      "doi": "",
+      "venue": "Accepted to AAAI 2027. 18 pages, 8 figures. Code: https://github.com/inseong00/ACMAudio Project page: https://inseong00.github.io/ACMAudio",
+      "categories": [
+        "cs.SD"
+      ],
+      "code_urls": [
+        "https://github.com/inseong00/ACMAudio"
+      ],
+      "sources": [
+        "arxiv"
+      ],
+      "score": 12,
+      "topic_scores": {
+        "generative_music_audio": 10
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: audio generation",
+        "has open-source code link"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.10578",
+      "title": "Lightweight Structured Chain-of-Thought Learning for Low-Resource Taiwanese Hokkien ASR",
+      "abstract": "Recent speech language models have made it possible to formulate automatic speech recognition (ASR) as contextual generation, where auxiliary textual cues can guide transcription beyond direct mapping from speech to text. However, explicitly generating chain-of-thought (CoT) reasoning before transcription remains difficult to adopt in low-resource ASR, because it usually requires an external large language model (LLM) to synthesize context for each utterance and sufficient data for the ASR model to learn reliable dependencies between the generated context and the target transcript. To mitigate these limitations, we propose Lightweight Structured Chain-of-Thought ASR (LSCoT-ASR), a simple framework for Taiwanese Hokkien ASR that preserves the idea of reasoning before transcription without relying on free-form context generated by an LLM. The proposed method prepends a compact structured prefix that represents speaking domain, utterance length, and code-switching status, with all tags obtained from transcriptions through deterministic rules. Experiments on the TAT-MOE benchmark show that fine-tuning Qwen3-ASR-0.6B with Low-Rank Adaptation on both the audio encoder and decoder achieves a character error rate of 12.48%, yielding an 11.4% relative reduction over a strong audio-LoRA baseline and reaching CER comparable to a fine-tuned Whisper-large-v3 with less than 40% of its parameters. Ablation results show that structured prefix variants, including an empty placeholder, outperform LLM-generated context, suggesting the benefit stems from the prefix acting as an implicit decoding regularizer rather than its semantic content.",
+      "authors": [
+        "Wei-Jun Mao",
+        "Kuan-Tang Huang",
+        "Tien-Hong Lo",
+        "Yung-Chang Hsu",
+        "Berlin Chen"
+      ],
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "url": "https://arxiv.org/abs/2612.10578",
+      "pdf_url": "https://arxiv.org/pdf/2612.10578v1",
+      "doi": "",
+      "venue": "Accepted to ISCSLP 2026",
+      "categories": [
+        "cs.CL",
+        "cs.SD"
+      ],
+      "code_urls": [],
+      "sources": [
+        "arxiv",
+        "semantic_scholar"
+      ],
+      "score": 10,
+      "topic_scores": {
+        "audio_language_models": 6,
+        "speech_models": 3
+      },
+      "matched_topics": [
+        "Audio & Speech Language Models",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Audio & Speech Language Models: speech language model",
+        "Speech Generation, Recognition & Dialogue: automatic speech recognition",
+        "found in multiple academic sources"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.11353",
+      "title": "Examining Phone Interpolation in Text-to-Speech Continua for Speech Perception Research: A Test of the Ganong Effect",
+      "abstract": "Text-to-speech (TTS) technology has increasingly been used and investigated in speech research. Here we pursue and evaluate a novel application of TTS: the generation of phonetic continua for speech perception research by interpolation through a TTS embedding space. This process creates continua between /p/ and /b/ (for example) by interpolating the internal TTS representation for those phones, without manual manipulation or resynthesis. Focusing on word-initial cues to stop voicing, we assess the acoustic result of TTS interpolation, finding high-variability but generally-expected variation in three measured cues to word-initial stop voicing: voice onset time (VOT), post-release F0, and following vowel duration. To examine how these continua are perceived, we carry out a conceptual replication of a classic Ganong effect study. We find similar response patterns for the TTS interpolations to a highly-controlled and more-traditional manipulation of VOT. Despite variability in the acoustics of TTS interpolations, listeners evidence a similar influence of lexical information to the controlled comparison case (which used TTS outputs as base files for manipulation). Listeners also exhibit expected cue weighting for the three measured cues to voicing. We conclude by considering the benefits, drawbacks, and use cases for this novel application of TTS in speech research.",
+      "authors": [
+        "Ariadna Sanchez",
+        "Nicholas Sanders",
+        "Jeremy Steffman"
+      ],
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "url": "https://arxiv.org/abs/2612.11353",
+      "pdf_url": "https://arxiv.org/pdf/2612.11353v1",
+      "doi": "",
+      "venue": "Submitted to JASA",
+      "categories": [
+        "eess.AS",
+        "cs.CL"
+      ],
+      "code_urls": [],
+      "sources": [
+        "arxiv"
+      ],
+      "score": 10,
+      "topic_scores": {
+        "speech_models": 10
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.10604",
+      "title": "Speak Better via Simultaneous Listening and Speaking in Unified Decoder-Only LLMs",
+      "abstract": "Large Language Models (LLMs) have recently revolutionized text-to-speech (TTS), enabling natural, high-fidelity synthesis. Yet systems like CosyVoice2 and Spark-TTS need over 100,000 hours of training data, limiting low-resource languages. We argue that for TTS to \"speak better,\" the solution is not just adding data but training with its \"listening\" counterpart-automatic speech recognition (ASR). Prior work on the Machine Speech Chain (MSC) shows joint TTS-ASR training improves low-resource performance but relies on two separate models and complex pipelines. To address this, we propose a Unified Speech Chain (USC), a decoder-only LLM that processes text and speech as token sequences within a single architecture. We further introduce a Multi-Stage Chain Loop (MSCL) that leverages unpaired and unlabeled text and speech for self-improvement. Extensive experiments in low-resource settings show USC significantly improves TTS intelligibility, lowering word and character error rates, while MSCL further exploits unlabeled data, yielding additional gains.",
+      "authors": [
+        "Chung Tran",
+        "Bagus Tris Atmaja",
+        "Sakriani Sakti"
+      ],
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "url": "https://arxiv.org/abs/2612.10604",
+      "pdf_url": "https://arxiv.org/pdf/2612.10604v1",
+      "doi": "",
+      "venue": "5 pages, 2 figures, 4 tables. Accepted at APSIPA ASC 2026",
+      "categories": [
+        "eess.AS"
+      ],
+      "code_urls": [],
+      "sources": [
+        "arxiv",
+        "semantic_scholar"
+      ],
+      "score": 9,
+      "topic_scores": {
+        "speech_models": 8
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech, automatic speech recognition",
+        "found in multiple academic sources"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.10379",
+      "title": "Reflective Dual-level Memory-augmented Agent for Long Video Comprehension",
+      "abstract": "Long video comprehension has emerged as a vital frontier in multimodal intelligence, yet existing Large Multimodal Models (LMMs) face severe scalability bottlenecks in high-throughput scenarios with massive concurrent queries. Conventional paradigms redundantly re-encode lengthy visual-audio streams for every incoming request or rely on fragile, fragmented pipelines across disparate models. In this paper, we propose the Reflective Memory-Augmented Video Agent (ReMAVA), an end-to-end framework enabling synergistic visual-audio reasoning within a unified model architecture. ReMAVA introduces a decoupled dual-level memory: an asynchronous recorder pre-builds a query-agnostic persistent memory as a reusable chronological index across queries, while the unified agent maintains a query-specific working memory online to track dynamic reasoning traces and cross-step evidence. By seamlessly toggling between structured memory retrieval and selective fine-grained inspection over raw multimodal streams, ReMAVA effectively resolves the trade-off between perception efficiency and fine-grained localization. To train the agent over extensive temporal horizons, we introduce a Proximity-aware Localization Reward under reinforced learning. Compared to conventional IoU-based reward, our reward provides dense, scale-invariant distance guidance, steering the agent toward precise evidence localization. Extensive experiments across four challenging long video benchmarks demonstrate that ReMAVA consistently outperforms competitive baselines. Further analysis confirms its strong reflective reasoning capability, exhibiting notable robustness against corrupted persistent memories while maintaining superior efficiency-accuracy trade-offs.",
+      "authors": [
+        "Chulun Zhou",
+        "Chunkang Zhang",
+        "Xingjie Zhuang",
+        "Jialong Tang",
+        "Baosong Yang",
+        "Wai Lam"
+      ],
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "url": "https://arxiv.org/abs/2612.10379",
+      "pdf_url": "https://arxiv.org/pdf/2612.10379v1",
+      "doi": "",
+      "venue": "10 pages",
+      "categories": [
+        "cs.CV"
+      ],
+      "code_urls": [],
+      "sources": [
+        "arxiv",
+        "semantic_scholar"
+      ],
+      "score": 8,
+      "topic_scores": {
+        "audio_understanding_reasoning": 7
+      },
+      "matched_topics": [
+        "Audio Understanding & Reasoning"
+      ],
+      "reasons": [
+        "Audio Understanding & Reasoning: audio reasoning",
+        "found in multiple academic sources"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.10498",
+      "title": "Continual Multilingual Automatic Speech Recognition Expansion via Identity-Guided Acoustic Modulation",
+      "abstract": "Continual multilingual automatic speech recognition (MASR) expansion aims to extend pretrained MASR models to new languages while preserving previously acquired capabilities. Existing methods commonly freeze the encoder and adapt decoder components to reduce update costs and mitigate forgetting. However, we identify two underexplored challenges that become particularly critical under language-agnostic inference. First, decoder-side language identification (LID) may be biased toward acoustically similar seen languages. Second, acoustic shifts may make encoder outputs less aligned with the pretrained decoder. To address these challenges, we propose IGA, an identity-guided acoustic residual modulation framework for continual MASR expansion with a frozen encoder. IGA employs a decoder-independent Dual-Scale Attention (DSA) Router that captures complementary global and local temporal cues for accurate LID, together with Similarity-Defense Dynamic Weighting (SD-DW) to mitigate LID forgetting of confusable historical languages. It further introduces language-specific Acoustic Residual Modulation (ARM), conditioned on the router-derived identity feature, to reduce encoder-decoder mismatch before LoRA-based decoding. Extensive experiments on the CL-MASR benchmark with Whisper-small and Whisper-large-v2 demonstrate that IGA consistently outperforms existing state-of-the-art continual MASR methods while maintaining a favorable stability-plasticity balance.",
+      "authors": [
+        "Hong Han",
+        "Bo-Lin Zhang",
+        "Xin Luo",
+        "Bingheng Yan",
+        "Guanquan Xu",
+        "Jianxun Jiang",
+        "Xin-Shun Xu"
+      ],
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "url": "https://arxiv.org/abs/2612.10498",
+      "pdf_url": "https://arxiv.org/pdf/2612.10498v1",
+      "doi": "",
+      "venue": "9 pages, 5 figures, 4 tables, accepted by AAAI 2027",
+      "categories": [
+        "cs.AI",
+        "cs.SD"
+      ],
+      "code_urls": [],
+      "sources": [
+        "arxiv",
+        "semantic_scholar"
+      ],
+      "score": 7,
+      "topic_scores": {
+        "speech_models": 6
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: automatic speech recognition",
+        "found in multiple academic sources"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.10625",
+      "title": "UniGen: Towards Unified Multimodal Generative Modeling for Simultaneous Language-Guided Speech and Image Synthesis",
+      "abstract": "Visual and spoken storytelling supports cognitive development and contextual vocabulary acquisition. However, existing approaches that rely on decoupled text-to-image and text-to-speech pipelines can lead to architectural complexity, while recent large multimodal models are unsuitable for resource-constrained environments. To address these limitations, we propose UniGen, a unified and efficient model for generating high-fidelity images and natural speech from textual input. UniGen leverages a shared language model with dual dedicated branches for multimodal synthesis. We also introduce the Synaptic-Adaptive Layer, a parameter-efficient adaptation mechanism that enables the acquisition of new modalities while preserving the model's original core generative integrity. Additionally, we propose a multimodal ranking metric to evaluate cross-modal contextual alignment, demonstrating that UniGen's synchronized tri-modal outputs (text, image, speech) effectively enhance knowledge acquisition.",
+      "authors": [
+        "Chung Tran",
+        "Xiaoxue Gao",
+        "Sakriani Sakti",
+        "Nancy F. Chen"
+      ],
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "url": "https://arxiv.org/abs/2612.10625",
+      "pdf_url": "https://arxiv.org/pdf/2612.10625v1",
+      "doi": "",
+      "venue": "6 pages, 3 figures, 4 tables. Accepted at APSIPA ASC 2026",
+      "categories": [
+        "eess.AS"
+      ],
+      "code_urls": [],
+      "sources": [
+        "arxiv",
+        "semantic_scholar"
+      ],
+      "score": 6,
+      "topic_scores": {
+        "speech_models": 5
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech",
+        "found in multiple academic sources"
+      ],
+      "is_new": true
+    }
+  ],
+  "models": [
+    {
+      "repo_id": "Izahat2/MakoraTTS-18M-Small",
+      "author": "Izahat2",
+      "created_at": "2026-12-07",
+      "last_modified": "2026-12-08",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "pocket-tts",
+        "safetensors",
+        "english",
+        "text-to-speech",
+        "text-to-audio",
+        "speech-generation",
+        "speech-synthesis",
+        "voice-cloning",
+        "streaming",
+        "en",
+        "license:cc-by-4.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "pocket-tts",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/Izahat2/MakoraTTS-18M-Small",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 47,
+      "topic_scores": {
+        "generative_music_audio": 14,
+        "speech_models": 32
+      },
+      "matched_topics": [
+        "Generative Music & Audio",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: speech generation, speech synthesis, text-to-speech (pipeline tag)",
+        "Generative Music & Audio: text-to-audio",
+        "declares license cc-by-4.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "acedatacloud/SunoAPI",
+      "author": "acedatacloud",
+      "created_at": "2026-12-08",
+      "last_modified": "2026-12-08",
+      "pipeline_tag": "text-to-audio",
+      "tags": [
+        "music-generation",
+        "text-to-music",
+        "audio",
+        "api",
+        "text-to-audio",
+        "license:mit",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "mit",
+      "gated": false,
+      "url": "https://huggingface.co/acedatacloud/SunoAPI",
+      "card_text": "---\nlicense: mit\npipeline_tag: text-to-audio\ninference: false\ntags:\n- music-generation\n- text-to-music\n- audio\n- api\n---\n\n# Suno\n\nDescribe a song and listen to the result. Suno generates vocals and accompaniment from a short prompt, or an instrumental from a description of the arrangement. This card documents access to the Suno music model family through the Ace Data Cloud API. Inference runs at `api.acedata.cloud`.\n\n## Hear what one prompt produced\n\n**Prompt** · `A song for Christmas`  \n**Model** · `chirp-v6`\n\n| Listen to the recorded output | Duration |\n| --- | ---: |\n| [▶ Room for One More Chair (MP3)](https://cdn.acedata2.cloud/suno/15b56d7a-1ad1-4dc6-bc74-79b102caceeb.mp3) | 3:52 |\n| [▶ Always Room for More (MP3)](https://cdn.acedata2.cloud/suno/555bf85a-907c-4573-b6f3-e816c04aabb9.mp3) | 3:51 |\n\nBoth tracks come from one request in the [published example with lyrics and response fields](https://platform.acedata.cloud/documents/suno-audios-integration?utm_source=huggingface&utm_medium=referral&utm_campaign=evergreen&utm_content=sunohuggingface_readme_example). A new run produces different tracks. Listening to these files requires no key.\n\n## Generate your first song\n\n1. Open [Ace Data Cloud Applications](https://platform.acedata.cloud/console/applications?utm_source=huggingface&utm_medium=referral&utm_campaign=evergreen&utm_content=sunohuggingface_readme_key) and select **General Application**. Copy the API key, or select **Create API Key** if the application has none. For a restricted key, allow `/suno/audios` and `/suno/tasks`.\n2. Set `ACEDATACLOUD_API_TOKEN` in your shell to that key. Check the [current Suno rates](https://platform.acedata.cloud/services/f2b646d8-3cfd-46ef-969a-1ea9eebde329?tab=pricing&utm_source=huggingface&utm_medium=referral&utm_campaign=evergreen&utm_content=sunohuggingface_readme_pricing). A new generation consumes Ace credits.\n3. Save the following as `suno.py`, run `python -m pip install requests`, then `python suno.py`. It submits once and prints the playable URL of each finished song. To resume a previous run, pass its task ID as `python suno.py TASK_ID`.\n\n```python\nimport os\nimport sys\nimport time\n\nimport requests\n\nbase = \"https://api.acedata.cloud/suno\"\nheaders = {\"Authorization\": \"Bearer \" + os.environ[\"ACEDATACLOUD_API_TOKEN\"]}\n\n\ndef post(path, payload):\n    reply = requests.post(base + path, json=payload, headers=headers, timeout=60)\n    reply.raise_for_status()\n    return reply.json()\n\n\nif len(sys.argv) > 1:\n    task_id = sys.argv[1]\nelse:\n    job = post(\"/audios\", {\n        \"action\": \"generate\", \"model\": \"chirp-v6\",\n        \"prompt\": \"A song for Christmas\", \"async\": True,\n    })\n    task_id = job[\"task_id\"]\nprint(\"Task ID:\", task_id, flush=True)\n\nfor _ in range(120):\n    job = post(\"/tasks\", {\"id\": task_id, \"action\": \"retrieve\"})\n    if job.get(\"finished_at\"):\n        result = job[\"response\"]\n        if not result.get(\"success\"):\n            raise SystemExit(result.get(\"error\") or \"Generation failed\")\n        songs = [s for s in result.get(\"data\", []) if s.get(\"audio_url\")]\n        if not songs:\n            raise SystemExit(f\"No audio returned for {task_id}\")\n        for song in songs:\n            print(song.get(\"title\"), song[\"audio_url\"], song.get(\"id\", \"\"))\n        break\n    time.sleep(5)\nelse:\n    raise SystemExit(f\"Still pending. Resume with: python suno.py {task_id}\")\n```\n\n## Choose a model or change the arrangement\n\n| What you want | What to send |\n| --- | --- |\n| A finished song from a description | `model: \"chirp-v6\"` and a `prompt` describing the genre, mood or story |\n| An instrumental bed | Add `\"instrumental\": true` and describe the instruments and tempo |\n| A quick sketch or an experimental style | Select `chirp-v6-mini` for a draft or `chirp-v6-wild` for stylistic exploration |\n| Your own lyrics | Select `\"custom\": true` and supply `lyric`, `style` and `title` in the generation request |\n\nKeep the **task ID** to resume polling and the **song ID** (`response.data[].id`) to extend or cover a particular track. For failed generations, inspect `response.error`. For HTTP 401, check the application key. For 429, allow time before retrying a lookup. [Task and error reference](https://platform.acedata.cloud/documents/suno-tasks-integration?utm_source=huggingface&utm_medium=referral&utm_campaign=evergreen&utm_content=sunohuggingface_readme_tasks)\n\n## Model access and scope\n\nAce Data Cloud maintains this independent integration. This repository distributes example code and documentation under its MIT license. Suno model weights, training details and benchmark results are not distributed here. Only upload audio and lyrics you have permission to use.\n\n中文接入说明见 [Suno 歌曲生成指南](https://platform.acedata.cloud/documents/suno-audios-integration?utm_source=huggingface&utm_medium=referral&utm_campaign=evergreen&utm_content=sunohuggingface_readme_zh)。\n",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 42,
+      "topic_scores": {
+        "generative_music_audio": 41
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-music, text to music, music generation",
+        "declares license mit"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "adventists-ai/Sophon-Realtime-v2-29B",
+      "author": "adventists-ai",
+      "created_at": "2026-12-05",
+      "last_modified": "2026-12-09",
+      "pipeline_tag": "audio-to-audio",
+      "tags": [
+        "vllm",
+        "onnx",
+        "safetensors",
+        "sophon_realtime",
+        "full-duplex",
+        "speech-to-speech",
+        "realtime",
+        "voice-agent",
+        "reasoning",
+        "sophon-realtime",
+        "audio-to-audio",
+        "en",
+        "zh",
+        "ja",
+        "ko",
+        "de",
+        "fr",
+        "es",
+        "ru",
+        "it",
+        "pt",
+        "vi",
+        "th",
+        "ar",
+        "yue",
+        "base_model:adventists-ai/DuplexJev-27B",
+        "base_model:quantized:adventists-ai/DuplexJev-27B",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "downloads": 4,
+      "likes": 51,
+      "trending_score": 0.0,
+      "library_name": "vllm",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B",
+      "card_text": "---\nlicense: apache-2.0\nlanguage: [en, zh, ja, ko, de, fr, es, ru, it, pt, vi, th, ar, yue]\npipeline_tag: audio-to-audio\nlibrary_name: vllm\nbase_model:\n- adventists-ai/DuplexJev-27B\ntags: [full-duplex, speech-to-speech, realtime, voice-agent, reasoning, sophon-realtime]\n---\n\n<p align=\"center\">\n  <img src=\"https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B/resolve/main/assets/card/banner_v2_en.png\" alt=\"Sophon-Realtime v2: the open voice model that thinks while it talks\" width=\"880\">\n</p>\n\n<h1 align=\"center\">Thinks while it talks.</h1>\n\n<p align=\"center\">\n  <b>Sophon-Realtime v2 is an open full-duplex voice model. It starts talking half a second after you stop, while a parallel thinking stream keeps reasoning and steers every sentence. 29B, one GPU, Apache-2.0.</b>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://huggingface.co/spaces/adventists-ai/Sophon-Realtime-v2\"><b>Try it in your browser</b></a> (watch its thinking live) ·\n  <a href=\"#quick-start\">Run it yourself</a> ·\n  <a href=\"https://github.com/adventists-ai/sophon-realtime\">GitHub</a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://huggingface.co/spaces/adventists-ai/Sophon-Realtime-v2\"><img src=\"https://img.shields.io/badge/%F0%9F%A4%97%20Try%20it-Hugging%20Face%20Spaces-22D3A6\" alt=\"Try it on Hugging Face Spaces\"></a>\n  <a href=\"https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B-4bit\"><img src=\"https://img.shields.io/badge/%F0%9F%A4%97%204bit%2C%2032%20GB%20GPU-Hugging%20Face-yellow\" alt=\"4-bit build on Hugging Face\"></a>\n  <a href=\"https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B-MLX\"><img src=\"https://img.shields.io/badge/%F0%9F%A4%97%20Mac%20(MLX)-Hugging%20Face-yellow\" alt=\"Mac build on Hugging Face\"></a>\n  <a href=\"https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B-GGUF\"><img src=\"https://img.shields.io/badge/%F0%9F%A4%97%20GGUF%20(llama.cpp)-Hugging%20Face-yellow\" alt=\"GGUF build for llama.cpp\"></a>\n  <a href=\"https://github.com/adventists-ai/sophon-realtime\"><img src=\"https://img.shields.io/badge/GitHub-sophon--realtime-black?logo=github\" alt=\"GitHub\"></a>\n  <a href=\"https://www.modelscope.cn/models/AdventistsAI/Sophon-Realtime-v2-29B\"><img src=\"https://img.shields.io/badge/v2--29B-ModelScope-624aff\" alt=\"v2-29B on ModelScope\"></a>\n  <img src=\"https://img.shields.io/badge/license-Apache--2.0-blue\" alt=\"Apache-2.0\">\n</p>\n\n## Demo\n\nA live podcast-style interview: eight questions, answered as they come. The purple lane at the bottom is the thinking stream, shown at the moment it happened; the orange lane is the voice.\n\n<p align=\"center\">\n  <a href=\"https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B/resolve/main/assets/Sophon-Realtime-v2_demo_en.mp4\"><img src=\"https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B/resolve/main/assets/card/demo_poster_en.png\" width=\"820\" alt=\"Watch the Sophon-Realtime v2 demo (3 min)\"></a>\n</p>\n\n## Highlights\n\n- 🏆 **97.1 on Big Bench Audio: #1 among open full-duplex models, ahead of every OpenAI realtime voice model.** GPT-Realtime-2 (High) 96.6 · GPT-Realtime-2.1 (High) 95.8 · GPT-Live-1 90.1 · best open full-duplex model before v2 86.0 · Sophon-Realtime v1 81.8.\n- 👂 **#1 in paralinguistic understanding: 51.5, ahead of GPT-audio-1.5 (40.9) and GPT-Realtime-2.1 (35.6).** It hears tone, stress and pauses; 11 public datasets, same prompts for every model.\n- ⚡ **As fast as 0.25 s** from the end of your sentence to its first word. It **never** takes over when you just say \"mm-hm\" (v1: 34.5%). Stops for **100%** of interruptions.\n- 🛠️ **49%** tool-calling Pass@1 on Full-Duplex-Bench v3 (v1: 43%). Full-Duplex-Bench v1.0 **98.2** (v1: 84.3).\n- 💻 **29B on one GPU.** 80 GB full precision · [32 GB 4-bit](https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B-4bit) · [Apple-silicon Mac](https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B-MLX) (~23 GB) · [llama.cpp (GGUF)](https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B-GGUF). Apache-2.0.\n\n<p align=\"center\">\n  <img src=\"https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B/resolve/main/assets/card/bba_en.png\" width=\"100%\" alt=\"Big Bench Audio: Sophon-Realtime v2 97.1, ahead of every OpenAI realtime voice model\">\n</p>\n<p align=\"center\">\n  <img src=\"https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B/resolve/main/assets/card/v1v2_en.png\" width=\"100%\" alt=\"v1 to v2: Full-Duplex-Bench 84.3 to 98.2, mm-hm cut-ins 34.5% to 0%, tool calling 43% to 49%, VoiceBench BBH 77.5 to 88.5\">\n</p>\n\n## Benchmarks\n\n| | **Sophon-Realtime v2** | best OpenAI voice model | Sophon-Realtime v1 |\n|---|---:|---:|---:|\n| Big Bench Audio (spoken answers) | **97.1** | 96.6 (GPT-Realtime-2 High) | 81.8 |\n| Paralinguistic understanding, 11 public datasets | **51.5** | 40.9 (GPT-audio-1.5) | 50.2 |\n| Full-Duplex-Bench v1.0, mean of four tasks | **98.2** | | 84.3 |\n| Takes over when you only say \"mm-hm\" (lower is better) | **0%** | | 34.5% |\n| Takes over when you only pause, real / synthetic (lower is better) | **3.2% / 0%** | | 35.2% / 22.6% |\n| Stops and responds when interrupted | **100%** | | 97.5% |\n| Tool calling, Full-Duplex-Bench v3 Pass@1 | **49%** | | 43% |\n| VoiceBench BBH / MMSU / OpenBookQA | **88.5 / 82.3 / 93.6** | | 77.5 / 74.4 / 92.1 |\n| You stop → it starts talking (fastest, one H100) | **0.25 s** | | |\n\n<sub>Self-run on one H100 with thinking and voice on the same GPU. Big Bench Audio: questions streamed in real time, the model decides when to talk, the spoken reply is transcribed and judged by GPT-4.1; release configuration, all 1,000 questions ([scripts](#evaluating-on-big-bench-audio)). Other models' Big Bench Audio scores from the Artificial Analysis speech-to-speech leaderboard. Paralinguistics: same prompts and option rotation for every model. Full-Duplex-Bench: official scripts and window rule.</sub>\n\n<details><summary>Notes on v2</summary>\n\n- Before a conclusion it sometimes says a short filler (\"Hold on, let me check that\") while the thought finishes.\n- On long questions with pauses it can start early; keep talking and it folds both parts into one turn.\n- English and Chinese are the main languages on v2. The Mac build speaks sentence by sentence.\n\n</details>\n\n## Everything it can do\n\nOne model, the whole voice stack. All of it runs in the [Space](https://huggingface.co/spaces/adventists-ai/Sophon-Realtime-v2) today.\n\n| | | |\n|---|---|---|\n| 🧠 [**Thinks while it talks**](#thinks-while-it-talks) | 👂 [**Hears how you say it**](#hears-how-you-say-it) | 👀 [**Sees**](#sees) |\n| 🎙️ [**Clones any voice**](#clones-any-voice) | 🛠️ [**Calls your tools · Live mode**](#calls-your-tools--live-mode) | 🎭 [**Any character**](#any-character) |\n| 🌍 [**14 languages**](https://github.com/adventists-ai/sophon-realtime#languages) | 🔌 [**LiveKit · Pipecat · SillyTavern**](https://github.com/adventists-ai/sophon-realtime#integrations) | 📞 [**Call it: +1 650-547-4466**](https://github.com/adventists-ai/sophon-realtime#try-it-anywhere) |\n\n### Thinks while it talks\n\nIt answers right away while a parallel thinking stream reasons and steers every sentence. The speaker reads the latest thought before each clause and holds a number or a conclusion until the thought has reached it. Both streams come from one 27B brain, trained to work together. Stream the thought to your app next to the voice:\n\n<p align=\"center\">\n  <img src=\"https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B/resolve/main/assets/card/think_demo.gif\" width=\"100%\" alt=\"Live recording: Sophon answers a logic puzzle while its thinking stream (purple lane, right panel) runs in parallel\">\n</p>\n\n```python\nawait ws.send(json.dumps({\"type\": \"session.update\", \"session\": {\"extra_body\": {\"thought_events\": True}}}))\n# alongside the audio: {\"type\": \"thought.delta\", \"delta\": \"...\"} … {\"type\": \"thought.done\"}\n```\n\n### Hears how you say it\n\nAudio goes straight into the model, no speech-to-text step: tone, emotion, which word you stress, pauses, laughs, sighs. The ears are [DuplexJev](https://huggingface.co/adventists-ai/DuplexJev-27B) v2.0: 51.5 across 11 public paralinguistic datasets (1,035 items, same prompts for every model).\n\n<p align=\"center\">\n  <img src=\"https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B/resolve/main/assets/card/paraling_en.png\" width=\"100%\" alt=\"Paralinguistic understanding: DuplexJev v2.0 (Sophon v2) 51.5, GPT-audio-1.5 40.9, GPT-Realtime-2.1 35.6\">\n</p>\n\n### Sees\n\nShow it a picture or turn on the camera and talk about what it sees, with the same think-while-talking. Running in the [Space](https://huggingface.co/spaces/adventists-ai/Sophon-Realtime-v2) and our API now; the open package has it too (12-09 update).\n\n<p align=\"center\">\n  <img src=\"https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B/resolve/main/assets/card/vision_demo_en.png\" width=\"100%\" alt=\"A real exchange: Sophon v2 reads a chart from a picture and answers by voice\">\n</p>\n\n```python\nawait ws.send(json.dumps({\"type\": \"input_image_buffer.append\", \"image\": base64_jpeg}))\n# camera: about one frame per second as \"video_frames\": [base64_jpeg] inside input_audio_buffer.append\n```\n\n### Clones any voice\n\nGive it a 3–10 s clip and it answers in that voice, zero-shot. Barge-in, back-channels and the thinking stream all work in the cloned voice. Try it in the Space now; the open package has it too (12-09 update). Please clone only your own voice, or voices you have permission to use.\n\n### Calls your tools · Live mode\n\nv2 calls your tools itself (OpenAI Realtime function calling), keeps talking while your system works, then says the result. Live mode is a drop-in for OpenAI GPT-Live and plugs into LiveKit and Pipecat. In the open package since the 12-09 update: function calling in the gateway, Live mode with `bash serve.sh --live`. [Details](https://github.com/adventists-ai/sophon-realtime#live-mode-openai-gpt-live-compatible)\n\n### Any character\n\nPick a ready-made character in the Space, or give it your own in one line with `session.instructions`. Thinking, hearing and seeing all keep working in character. For long-term memory and a back office that does the real work, use our [persona harness](https://github.com/adventists-ai/sophon-realtime#any-character); for character cards, [SillyTavern](https://github.com/adventists-ai/sophon-sillytavern).\n\n## How it works: speak early, commit late\n\nOne 27B model listens, decides when the user has finished, thinks and speaks. The speaker is free to talk but not free to commit: it opens right away and holds any verdict or number until the reasoning has it.\n\n<details>\n<summary><b>Click to open: architecture, the five rules, pacing, a controlled comparison, what did not work, and fine-tuning notes</b></summary>\n\n<br>\n\n![One brain, three roles](https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B/resolve/main/assets/how/arch_en.png)\n\n- **Turn judge.** The model itself classifies the user's audio as finished, still talking, back-channel or hesitating, and keeps listening while it talks, so it tells a barge-in from an \"mm-hm\".\n- **Thinking stream.** Reasons straight from the audio, starting at the user's pause, before the turn is confirmed; discarded if the user goes on.\n- **Speaking stream.** Reads the latest reasoning before every clause; text flows into the speech model character by character.\n\n![One reply, step by step](https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B/resolve/main/assets/how/timeline_en.png)\n\nSide by side, without any policy, the speaker commits before the reasoning has arrived: 87% on Big Bench Audio, against 97.5% for the same weights when they think first. Five rules close the gap: think from the pause, never wait to start speaking, speak from what has arrived, commit only after thinking, and judge only what is heard.\n\n![Pacing](https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B/resolve/main/assets/how/pacing_en.png)\n\nThe next clause is written only when less than 1.2 s of audio is left to play (`LEAD` in the gateway), so writing is held to the speed of speech and the whole reply becomes thinking time.\n\n![Controlled comparison](https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B/resolve/main/assets/how/controlled_en.png)\n\n![How we got here](https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B/resolve/main/assets/how/road_en.png)\n\n![Fine-tuning notes](https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B/resolve/main/assets/how/finetune_en.png)\n\nIf you adapt the model: keep each training sample's reasoning consistent with its answer, and mix in trajectories of the whole system on reasoning questions as replay.\n\nFigures from the Sophon-Realtime v2 technical report, *Speak Early, Commit Late*. The controlled comparison is a separate run from the headline score.\n\n</details>\n\n## Quick start\n\nRequirements: Linux, one GPU with 80 GB of memory (about 77 GB is used), Python 3.12, [uv](https://docs.astral.sh/uv/).\n\n```bash\n# 1. download (about 56 GB)\nhf download adventists-ai/Sophon-Realtime-v2-29B --local-dir Sophon-Realtime-v2-29B\ncd Sophon-Realtime-v2-29B\n\n# 2. environment\nuv venv --python 3.12 venv && source venv/bin/activate\nuv pip install vllm==0.30.0 --torch-backend=auto\nuv pip install vllm-omni==0.30.0\nuv pip install duplexjev-vllm==0.6.0 aiohttp numpy\n\n# 3. start (ready in about 5 minutes)\nbash serve.sh --gpu 0 --port 8000\n```\n\nFrom ModelScope (mainland China):\n\n```bash\nmodelscope download --model AdventistsAI/Sophon-Realtime-v2-29B --local_dir Sophon-Realtime-v2-29B\nexport UV_DEFAULT_INDEX=https://pypi.tuna.tsinghua.edu.cn/simple     # then the same three `uv pip install` lines\n```\n\n`serve.sh` warms the models up with one spoken exchange and then prints `Sophon-Realtime v2 is ready: ws://0.0.0.0:8000/v1/realtime`. Logs go to `logs/`. Ctrl-C stops all three processes.\n\nThe speech server and the gateway exchange the text being spoken through `$SOPHON_TTS_MAILBOX` (default `/dev/shm/sophon_tts`), so they run on the same machine.\n\nOptions: `--gpu N`, `--port P` (the thinker and the speech model use P+1 and P+2 on localhost), `--tts-gpu M` to put the speech model on a second GPU (first audio is faster that way, see below), `--root DIR`, `--logs DIR`, `--no-warmup`, `--no-vision`, `--live`, `--no-identity`. For small cards there are `--thinker-kv GB` and `--tts-mem GB` (see the 4-bit repository).\n\n## Talking to it\n\n```bash\nuv pip install websockets soundfile\npython client_example.py question.wav            # 16 kHz mono wav in, reply.wav (24 kHz) out\n```\n\nThe gateway serves `ws://HOST:PORT/v1/realtime` (a subset of the OpenAI Realtime events) and `POST /v1/chat/completions`.\n\n- **Full duplex (default).** Send audio continuously, silence included: the model decides by itself when you have finished, and stops when you talk over it.\n- **Half duplex.** Set `session.turn_detection` to `null` (or `{\"type\": \"none\"}`). The gateway then only collects audio: `input_audio_buffer.commit` ends your turn and `response.create` asks for the reply, as in the OpenAI Realtime API with turn detection off. `response.cancel` stops a reply.\n- **Typed text.** In either mode, send `conversation.item.create` with a user message (`{\"type\": \"input_text\", \"text\": \"...\"}`), then `response.create`. The reply is spoken as usual.\n\n| Direction | Event | Notes |\n|---|---|---|\n| client → server | `session.update` | `session.instructions` (system prompt, optional), `session.turn_detection` (`{\"type\": \"server_vad\"}` by default, `null` for half duplex), `session.extra_body.language`: `\"en\"` or `\"zh\"` |\n| client → server | `input_audio_buffer.append` | `audio`: base64 PCM, 16 kHz mono; `format`: `\"pcm16\"` (default) or `\"pcm_f32le\"` |\n| client → server | `input_audio_buffer.commit`, `input_audio_buffer.clear` | end the turn / drop the buffered audio (in full duplex, `commit` ends the turn at once) |\n| client → server | `conversation.item.create` | a user message: `input_text`, or `input_audio` (base64 PCM16, 16 kHz) |\n| client → server | `response.create`, `response.cancel` | reply to what was committed or typed / stop the current reply |\n| server → client | `input_audio_buffer.speech_started` | full duplex: the user started speaking (stop playback: barge-in) |\n| server → client | `input_audio_buffer.committed`, `input_audio_buffer.cleared`, `conversation.item.created`, `error` | |\n| server → client | `response.created`, `response.output_text.delta`, `response.output_audio.delta`, `response.output_audio.done`, `response.done` | audio is base64 PCM16, 24 kHz mono |\n| client → server | `conversation.item.create` (`function_call_output`) | a tool result: `call_id`, `output` |\n| server → client | `response.output_item.added`, `response.function_call_arguments.done`, `response.output_item.done` | a tool call: `call_id`, `name`, `arguments` |\n\n**Chat completions.** `POST /v1/chat/completions` takes OpenAI-style `messages`: user content as text, `input_audio` (`{\"data\": base64, \"format\": \"wav\"}`) or both; earlier user and assistant turns are kept as history. `modalities` is `[\"text\", \"audio\"]` (default) or `[\"text\"]`. With `stream: true` the reply comes as SSE chunks with `delta.content` and `delta.audio.data` (base64 WAV pieces, 24 kHz); otherwise as `message.content` and `message.audio.data`. With `[\"text\"]` the thinker reasons first and the answer comes as text only, without waiting for the voice.\n\n```bash\ncurl -s localhost:8000/v1/chat/completions -H 'Content-Type: application/json' \\\n  -d '{\"messages\": [{\"role\": \"user\", \"content\": \"What is 17 times 23?\"}], \"modalities\": [\"text\"]}'\n```\n\n**Pictures (vision).** `input_image_buffer.append {\"image\": \"data:image/jpeg;base64,...\"}` sends a picture or a camera frame; the newest one goes with what is said or typed next, for 10 s (`input_image_buffer.clear` drops it). A camera can instead attach about one frame per second as `\"video_frames\": [base64_jpeg]` inside `input_audio_buffer.append`. In chat completions, put an `image_url` part in the user message. The vision encoder (`vision/visual.safetensors`, the base model's, 0.9 GB; `serve.sh` lays `vision/` over `thinker/` with symlinks, so `thinker/` stays the plain speech model and `--no-vision` starts without pictures) and its vLLM code (`djv/`, loaded by `serve.sh`) add about 1 GB of GPU memory.\n\n**Voice cloning.** Put a 3–12 s recording of one speaker in `voices/` as `clone_<name>.wav` (or start with `--voices DIR`) and ask for it with `session.update {\"session\": {\"voice\": \"clone_<name>\"}}` (`\"voice\"` in chat completions). Only clone your own voice or a voice you have permission to use.\n\n**Tools (function calling).** Declare tools in `session.update` (`\"tools\": [{\"type\": \"function\", \"name\": ..., \"description\": ..., \"parameters\": {...}}]`, as in the OpenAI Realtime API). With tools declared, nothing is spoken until the thinker has decided, so the reply never guesses a result. If it calls a tool, the reply says one short line (\"Let me check.\"), sends `response.function_call_arguments.done` (`call_id`, `name`, `arguments` as a JSON string) and ends. Send the result with `conversation.item.create {\"item\": {\"type\": \"function_call_output\", \"call_id\": ..., \"output\": ...}}`: the answer, written from the result, follows as a new response by itself (a `response.create` sent after the result is accepted and ignored). Several tools in a row work the same way. Chat completions take `tools` too: a call comes back as `message.tool_calls` with `finish_reason: \"tool_calls\"`; send the result as a `role: \"tool\"` message and ask again. Full-Duplex-Bench v3 (tool calling) Pass@1 with this gateway: the 49% on the card was measured with the official scoring and its LLM judge on an earlier build; on the rule-only scoring this gateway gets 42% against 38% for that build (100 scenarios).\n\n**Live mode.** `bash serve.sh --live` also starts the Live gateway (`live/`) on port P+3. It serves the OpenAI GPT-Live session protocol at `ws://HOST:P+3/v1/live/sessions` and a fuller OpenAI Realtime endpoint at `ws://HOST:P+3/v1/realtime` (server-side Silero VAD, OpenAI function-call items, input transcripts) that LiveKit Agents and Pipecat connect to as they would to OpenAI, e.g. `openai.realtime.RealtimeModel(base_url=\"http://HOST:P+3/v1\", api_key=\"none\")`. A test page is served at `http://HOST:P+3/`. It transcribes what the user says with Qwen3-ASR-0.6B (about 2 GB on the same GPU, downloaded from Hugging Face on first start; `--live-asr DIR` uses a local copy, e.g. one downloaded from ModelScope). [Details](https://github.com/adventists-ai/sophon-realtime#live-mode-openai-gpt-live-compatible)\n\n## Settings\n\nAll gateway settings are environment variables with the released defaults built in (see the top of `gateway.py`). The ones most people touch:\n\n| Variable | Default | Meaning |\n|---|---|---|\n| `VOICE` | `chelsie` | voice of Sophon-TTS-Flash |\n| `SYSF` | `prompts/system_en.txt` | default system prompt (a session can override it with `session.instructions`) |\n| `TURN_THRS` | `0.7,0.6,0.5,0.35,0.25,0.15` | how sure the model must be that the user has finished, at 0.2 / 0.35 / 0.5 / 0.8 / 1.3 / 2.0 s of silence. Higher values: fewer early replies, slower turn-taking (`0.95,0.85,0.7,0.5,0.35,0.25` is the careful setting). |\n| `SPEC_AT` | `0.05` | seconds of silence after which a reply is prepared (it is only played once the turn is taken) |\n| `LONG_HOLD`, `LONG_S` | `0.5`, `6` | after a user turn longer than `LONG_S` seconds the first sound waits `LONG_HOLD` seconds: a long, multi-sentence turn often goes on after a pause, and a reply withdrawn inside this window is never heard. `LONG_HOLD=0` turns it off. |\n| `MINW` | `6` | after the first clause of a reply, a clause is at least this many words (fewer joins in the voice) |\n| `QUIET` | `0.8` | while audio is still playing the gateway waits for the thought in silence; a filler such as \"Let me ...\" is only spoken when the voice would otherwise stop within this many seconds |\n| `SPEAK_MODEL` | `sophon-identity` (set by `serve.sh`) | LoRA used for the speaker's requests; empty = the base weights |\n| `TH` | `2` | `2`: think in the background on every turn. `0.7`: let the model skip thinking on easy turns. |\n\n## How it speaks\n\nThe speaker writes the reply clause by clause while the thinker is still reasoning, and its text goes to the speech model as it is written: the first sound comes about 0.1 s after the model takes the turn, and a reply is one continuous utterance. Until the thought is complete, a clause that opens with a bare verdict or states a number is checked as a whole before any of it is spoken, and is held if the thought does not support it yet.\n\nMeasured on this package (one H100, defaults): Big Bench Audio, 150-question sample, 94.7 % judged on the spoken reply and 97.3 % on the reply text; first sound 0.6 s after short everyday questions. Full-benchmark numbers for this build will be added here.\n\n## One GPU or two\n\nOn one 80 GB card the speech model and the 27B share the GPU. That works out of the box; with a second GPU for the speech model (`--tts-gpu`) the first audio comes earlier, because the two no longer compete for compute.\n\n## Other builds\n\n- [Sophon-Realtime-v2-29B-4bit](https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B-4bit): the same system with 4-bit weights, about 27 GB of GPU memory instead of 77 GB, same command.\n- [Sophon-Realtime-v2-29B-MLX](https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B-MLX): Apple-silicon Macs, with its own MLX engine, about 23 GB of memory.\n- [Sophon-Realtime-v2-29B-GGUF](https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B-GGUF): GGUF files and a patch for llama.cpp (CUDA or Metal), Q4_K_M or Q8_0, about 33 GB on one GPU.\n\n## Sound tags (optional)\n\nSophon-TTS-Flash can laugh, sigh and stress a word when the text carries a tag: `[laughter]`, `[sigh]`, `[breath]`, `<strong>word</strong>`. With the tag prompt the model writes such tags itself where they fit (a joke, good news, a tired user, a correction), and the gateway passes them to the speech model:\n\n```bash\nTAGS=1 SYSF=prompts/system_en_tags.txt SYS_ZH=\"$(cat prompts/system_zh_tags.txt)\" bash serve.sh --gpu 0 --port 8000\n```\n\nOff by default. Measured on the full-precision release: Big Bench Audio (150 questions) 96 % with the tag prompt and 96 % without it, same first-audio latency; on 8 emotional turns per language the model tagged 1 (English) and 3 (Chinese) replies.\n\n## Evaluating on Big Bench Audio\n\n`eval/` holds the scripts behind our Big Bench Audio numbers, so you can check them on your own GPU. Each question is spoken into the realtime gateway at real-time speed; the spoken reply is transcribed with Whisper large-v3-turbo and graded by GPT-4.1 with a strict prompt (no clear final answer, or two conflicting answers, counts as wrong).\n\n```bash\nbash serve.sh --gpu 0 --port 8000          # in another terminal\npip install -r eval/requirements.txt\nOPENAI_API_KEY=... bash eval/run_bba.sh ws://127.0.0.1:8000/v1/realtime runs/bba 1000 12\n```\n\nThe run downloads the dataset from the Hub, resumes if interrupted, and also records the thinking stream of every reply. See `eval/README.md` for the individual steps.\n\n## Files\n\nThis repository holds everything needed to run it:\n\n| Path | What it is |\n|---|---|\n| `thinker/` | DuplexJev-27B (DuplexJev v2.0): the ears and the brain. Same files as [adventists-ai/DuplexJev-27B](https://huggingface.co/adventists-ai/DuplexJev-27B). |\n| `vision/` | The picture reader: the base model's vision encoder (`visual.safetensors`, 0.9 GB) and its configs. `serve.sh` lays it over `thinker/` (symlinks in the logs directory); `--no-vision` leaves it out. |\n| `talker/` | Sophon-TTS-Flash: the voice (served by stock vLLM-Omni). |\n| `plugins/` | A small patch for the speech server: text is streamed into it while it is being written, so a reply is one continuous synthesis. Loaded by `serve.sh`. |\n| `adapters/identity/` | A LoRA used for the speaker's requests only: the model knows its name, its maker, its licence and what it is built on. On by default; `bash serve.sh --no-identity` starts without it. |\n| `gateway.py` | The real-time gateway: turn-taking, barge-in, the thinker / speaker co-working loop, character-level streaming into the speech model. |\n| `prompts/` | System prompts; `about.txt` holds the facts the thinker is given about the model itself (edit it together with your own identity adapter, or delete it). |\n| `serve.sh`, `warmup.py` | One command that starts the three processes and warms them up. |\n| `client_example.py` | Minimal client. |\n| `djv/` | The vLLM model code for DuplexJev with vision (the same as `duplexjev-vllm` 0.6.0 on PyPI), put on the thinker's path by `serve.sh`. |\n| `live/` | The Live gateway (GPT-Live protocol and a full OpenAI Realtime endpoint for LiveKit / Pipecat), started by `serve.sh --live`. Includes the Silero VAD model (MIT). |\n\n## License\n\nApache-2.0. Built on Qwen3.8-27B; see the model cards of [DuplexJev-27B](https://huggingface.co/adventists-ai/DuplexJev-27B) for details.\n",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "adventists-ai/DuplexJev-27B"
+      ],
+      "variants": [],
+      "score": 34,
+      "topic_scores": {
+        "speech_models": 32
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: voice cloning, speech-to-speech, full duplex speech",
+        "declares license apache-2.0",
+        "community likes 51"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "LingoIITGN/Manushya-7B",
+      "author": "LingoIITGN",
+      "created_at": "2026-12-08",
+      "last_modified": "2026-12-08",
+      "pipeline_tag": "audio-to-audio",
+      "tags": [
+        "moshi",
+        "full-duplex",
+        "speech-to-speech",
+        "hindi",
+        "conversational-ai",
+        "indian-languages",
+        "audio-to-audio",
+        "hi",
+        "arxiv:2410.00037",
+        "base_model:kyutai/moshiko-pytorch-bf16",
+        "base_model:finetune:kyutai/moshiko-pytorch-bf16",
+        "license:cc-by-4.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "moshi",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/LingoIITGN/Manushya-7B",
+      "card_text": "---\nlicense: cc-by-4.0\nlanguage:\n- hi\nbase_model:\n- kyutai/moshiko-pytorch-bf16\npipeline_tag: audio-to-audio\ntags:\n- moshi\n- full-duplex\n- speech-to-speech\n- hindi\n- conversational-ai\n- indian-languages\n---\n\n# Manushya-7B\n\nManushya-7B is a **7.7B** full-duplex Hindi speech-to-speech dialogue model built on the [Moshi](https://github.com/kyutai-labs/moshi) architecture. It listens while it speaks: overlaps, backchannels, pauses, and turn-taking are ordinary next-token predictions over parallel user and model streams.\n\n## Model Details\n\n### Model Description\n\n- **Developed by:** Indrayudh Mandal, Vandan Raval and Dr. Mayank Singh at Lingo Research Group, IIT Gandhinagar\n- **Shared by:** Lingo Research Group, IITGN (`LingoIITGN`)\n- **Model type:** Full-duplex speech-to-speech dialogue (Temporal + Depth Transformer, ~7.7B parameters)\n- **Language(s):** Hindi (`hi`)\n- **License:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)\n- **Tokenizer:** Hindi SentencePiece, 32,000 tokens \n- **Audio codec:** Mimi (frozen), 24 kHz → 12.5 Hz, 8 RVQ codebooks\n\n### Model Sources\n\n- **Repository:** Coming soon\n- **Paper:** Coming soon  \n  *Manushya-7B: Full-Duplex Spoken Dialogue in Hindi* (Lingo Research Group, IITGN)\n- **Demo:** Coming soon\n\n## Files\n\n| File | Description |\n|---|---|\n| `model_bf16.safetensors` | LM weights, bf16 (~15.3 GB; preferred on A100 / H100 / H200 / L40S) |\n| `model_fp16.safetensors` (soon) | Same weights cast to fp16 (for GPUs without bf16, e.g. V100 32 GB) |\n| `mimi.safetensors` | Frozen Mimi audio codec |\n| `tokenizer_hindi.model` | Hindi SentencePiece (32k) |\n| `config.json` | Architecture and generation config |\n\n## Uses\n\n### Direct Use\n\nResearch and prototyping of real-time or offline Hindi spoken dialogue: stream user audio into the model and play back the model audio stream (full duplex).\n\n### Downstream Use\n\nFurther finetuning for domain-specific Hindi assistants, telephony-style service dialogue, or the same Moshi duplex recipe on other Indian languages.\n\n### Out-of-Scope Use\n\nDo **not** use this model to:\n\n- Imitate real people, clone voices, or produce deceptive synthetic speech\n- Run automated calls that do not disclose they are AI\n- Commit fraud, social engineering, or unauthorized surveillance\n- Make safety-critical decisions without a human in the loop\n\n## Bias, Risks, and Limitations\n\n- Pretraining audio is Creative Commons YouTube conversation curated via speaker separation; dialect, accent, and domain coverage are uneven, and uploaders’ licences do not equal individual speaker consent.\n- Finetuning use an IndicVoices subset (CC BY 4.0).\n- Reply quality on scripted service calls remains modest, the model can still be incomplete, off-topic, or repetitive.\n- Full-duplex timing is imperfect; turn-taking and user-interruption categories are not yet reported at scale.\n- Automatic judges and VAD-based metrics do not replace human evaluation.\n\n### Recommendations\n\nKeep a human in the loop for user-facing deployments. Disclose AI use in calls. Respect speaker privacy; removal requests for web-sourced recordings can be sent to the contact below.\n\n## Evaluation\n\n### Testing Data, Factors & Metrics\n\nPaired comparison with [JoshTalksAI/Human-1](https://huggingface.co/JoshTalksAI/Human-1) (**revision `73af99e`**) under identical inputs, decoding, streaming harness, and seed on one H200 (bf16).\n\n- **Listening tests:** speaker-disjoint held-out IndicVoices (bandwidth-restored); mined/scored with IndicFDB / Full-Duplex-Bench VAD rules (backchannel n = 40; pause handling n = 9). Success = model never takes the floor while the user holds it.\n- **Service calls:** 9 scripted Hindi customer dialogues × 4 samples = 36 dialogues / 204 model turns. Customer audio: Gemini 3.8 Flash TTS (voice Kore). Replies: Gemini 3.8 Flash ASR + judge (temperature 0; system identity hidden). Strong reply = score ≥ 4; looping = repetition ratio > 0.4.\n- **Statistics:** two-sided exact McNemar (listening); two-sided Fisher exact (turn counts); 95% Wilson intervals.\n\n### Results\n\n| Metric | Human-1 | Manushya-7B | n | p |\n|---|---:|---:|---:|---:|\n| Backchannel success (%) ↑ | 55.0 [39.8, 69.3] | **95.0** [83.5, 98.6] | 40 | **0.00014** |\n| Pause-handling success (%) ↑ | 66.7 [35.4, 87.9] | **88.9** [56.5, 98.0] | 9 | 0.63 |\n| Service-call turn score (1–5) ↑ | 1.72 | **1.74** | 204 turns | — |\n| Service-call dialogue score (1–5) ↑ | 1.42 | **1.50** | 36 dial. | — |\n| Strong replies, score ≥ 4 (%) ↑ | 7.8 [4.9, 12.4] | **10.8** [7.2, 15.8] | 204 | 0.39 |\n| Looping replies (%) ↓ | 2.5 [1.1, 5.6] | **1.5** [0.5, 4.2] | 204 | 0.72 |\n\nManushya-7B also produced more perfect replies (score 5): **8** vs **4**. Backchannel gain is significant under exact McNemar on discordant pairs.\n\n## Environmental Impact\n\n- **Hardware Type:** 8× NVIDIA H200 (141 GB HBM3e)\n- **Hours used:** 75 wall-clock hours (600 H200 GPU-hours)\n- **Compute Region:** India\n\n## Citation\n\n**BibTeX / APA:** Coming soon\n\nPlease also cite Moshi:\n\n```bibtex\n@article{defossez2024moshi,\n  title={Moshi: a speech-text foundation model for real-time dialogue},\n  author={D{\\'e}fossez, Alexandre and Mazar{\\'e}, Laurent and Orsini, Manu and others},\n  journal={arXiv preprint arXiv:2410.00037},\n  year={2024}\n}\n```\n\nUpstream / data credits as required by licence: Moshi (CC BY 4.0), IndicVoices (CC BY 4.0), Mimi, and the curation pipeline components (DialogueSidon / Sidon, Indic-Transcribe, etc.).\n\n## Model Card Contact\n\n- Email: **indrayudhmandal2010@gmail.com**\n- Or open a thread on the [Discussions](https://huggingface.co/LingoIITGN/Manushya-7B/discussions) tab of this model page",
+      "arxiv_ids": [
+        "2410.00037"
+      ],
+      "datasets": [],
+      "base_models": [
+        "kyutai/moshiko-pytorch-bf16"
+      ],
+      "variants": [],
+      "score": 34,
+      "topic_scores": {
+        "speech_models": 31
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: speech-to-speech, speech dialogue, full duplex speech",
+        "model card links an arXiv paper",
+        "declares license cc-by-4.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "adventists-ai/Sophon-Realtime-v2-29B-4bit",
+      "author": "adventists-ai",
+      "created_at": "2026-12-05",
+      "last_modified": "2026-12-09",
+      "pipeline_tag": "audio-to-audio",
+      "tags": [
+        "vllm",
+        "onnx",
+        "safetensors",
+        "sophon_realtime",
+        "full-duplex",
+        "speech-to-speech",
+        "realtime",
+        "voice-agent",
+        "reasoning",
+        "sophon-realtime",
+        "4-bit",
+        "audio-to-audio",
+        "en",
+        "zh",
+        "ja",
+        "ko",
+        "de",
+        "fr",
+        "es",
+        "ru",
+        "it",
+        "pt",
+        "vi",
+        "th",
+        "ar",
+        "yue",
+        "base_model:adventists-ai/Sophon-Realtime-v2-29B",
+        "base_model:quantized:adventists-ai/Sophon-Realtime-v2-29B",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "downloads": 4,
+      "likes": 2,
+      "trending_score": 0.0,
+      "library_name": "vllm",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B-4bit",
+      "card_text": "---\nlicense: apache-2.0\nlanguage: [en, zh, ja, ko, de, fr, es, ru, it, pt, vi, th, ar, yue]\npipeline_tag: audio-to-audio\nbase_model:\n- adventists-ai/Sophon-Realtime-v2-29B\nbase_model_relation: quantized\ntags: [full-duplex, speech-to-speech, realtime, voice-agent, reasoning, sophon-realtime, 4-bit]\nlibrary_name: vllm\n---\n\n<p align=\"center\">\n  <img src=\"https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B/resolve/main/assets/card/banner_v2_en.png\" alt=\"Sophon-Realtime v2: the open voice model that thinks while it talks\" width=\"880\">\n</p>\n\n<p align=\"center\">\n  <b>The 4-bit build of Sophon-Realtime v2: the open full-duplex voice model that thinks while it talks, on one 32 GB GPU.</b>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://huggingface.co/spaces/adventists-ai/Sophon-Realtime-v2\"><img src=\"https://img.shields.io/badge/%F0%9F%A4%97%20Try%20it-Hugging%20Face%20Spaces-22D3A6\" alt=\"Try it on Hugging Face Spaces\"></a>\n  <a href=\"https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B\"><img src=\"https://img.shields.io/badge/%F0%9F%A4%97%20full%20precision-v2--29B-yellow\" alt=\"Full-precision build\"></a>\n  <a href=\"https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B-MLX\"><img src=\"https://img.shields.io/badge/%F0%9F%A4%97%20Mac%20(MLX)-Hugging%20Face-yellow\" alt=\"Mac build\"></a>\n  <a href=\"https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B-GGUF\"><img src=\"https://img.shields.io/badge/%F0%9F%A4%97%20GGUF%20(llama.cpp)-Hugging%20Face-yellow\" alt=\"GGUF build for llama.cpp\"></a>\n  <a href=\"https://github.com/adventists-ai/sophon-realtime\"><img src=\"https://img.shields.io/badge/GitHub-sophon--realtime-black?logo=github\" alt=\"GitHub\"></a>\n  <img src=\"https://img.shields.io/badge/license-Apache--2.0-blue\" alt=\"Apache-2.0\">\n</p>\n\n<p align=\"center\">\n  <img src=\"https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B/resolve/main/assets/card/bba_en.png\" width=\"100%\" alt=\"Big Bench Audio: Sophon-Realtime v2 97.1, ahead of every OpenAI realtime voice model\">\n</p>\n\n<sub>Scores of the full-precision release; this build's own measurements are under [Measured](#measured).</sub>\n\n# Sophon-Realtime v2 (29B), 4-bit\n\nFull-duplex voice model that thinks while it speaks. One 27B weight hears the user directly (no speech-to-text step on the input path), decides when to take the turn, starts speaking as soon as the user stops, and reasons in the background while it talks; the conclusion is spoken once the thinking has arrived.\n\nThis is the 4-bit version of [Sophon-Realtime-v2-29B](https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B): the 27B and the speech model are quantized to 4 bits (weights only, int4, group 128, compressed-tensors format), everything else is identical. It needs about 27 GB of GPU memory instead of 77 GB.\n\n\nThis repository holds everything needed to run it:\n\n| Path | What it is |\n|---|---|\n| `thinker/` | DuplexJev-27B (DuplexJev v2.0), 4-bit (GPTQ; the audio encoder, the connector, the embeddings and the output layer stay in bf16). 18 GB. |\n| `vision/` | The picture reader: the base model's vision encoder (`visual.safetensors`, 0.9 GB) and its configs. `serve.sh` lays it over `thinker/` (symlinks in the logs directory); `--no-vision` leaves it out. |\n| `talker/` | Sophon-TTS-Flash, 4-bit (the 28 decoder layers; served by stock vLLM-Omni). 2.3 GB. |\n| `gateway.py` | The real-time gateway: turn-taking, barge-in, and the thinker / speaker co-working loop. |\n| `serve.sh`, `warmup.py` | One command that starts the three processes and warms them up. |\n| `client_example.py` | Minimal client. |\n| `djv/` | The vLLM model code for DuplexJev with vision (the same as `duplexjev-vllm` 0.6.0 on PyPI), put on the thinker's path by `serve.sh`. |\n| `live/` | The Live gateway (GPT-Live protocol and a full OpenAI Realtime endpoint for LiveKit / Pipecat), started by `serve.sh --live`. Includes the Silero VAD model (MIT). |\n\n## How it works: speak early, commit late\n\nOne 27B model listens, decides when the user has finished, thinks and speaks. The speaker is free to talk but not free to commit: it opens right away and holds any verdict or number until the reasoning has it.\n\n<details>\n<summary><b>Click to open: architecture, the five rules, pacing, a controlled comparison, what did not work, and fine-tuning notes</b></summary>\n\n<br>\n\n![One brain, three roles](https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B/resolve/main/assets/how/arch_en.png)\n\n- **Turn judge.** The model itself classifies the user's audio as finished, still talking, back-channel or hesitating, and keeps listening while it talks, so it tells a barge-in from an \"mm-hm\".\n- **Thinking stream.** Reasons straight from the audio, starting at the user's pause, before the turn is confirmed; discarded if the user goes on.\n- **Speaking stream.** Reads the latest reasoning before every clause; text flows into the speech model character by character.\n\n![One reply, step by step](https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B/resolve/main/assets/how/timeline_en.png)\n\nSide by side, without any policy, the speaker commits before the reasoning has arrived: 87% on Big Bench Audio, against 97.5% for the same weights when they think first. Five rules close the gap: think from the pause, never wait to start speaking, speak from what has arrived, commit only after thinking, and judge only what is heard.\n\n![Pacing](https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B/resolve/main/assets/how/pacing_en.png)\n\nThe next clause is written only when less than 1.2 s of audio is left to play (`LEAD` in the gateway), so writing is held to the speed of speech and the whole reply becomes thinking time.\n\n![Controlled comparison](https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B/resolve/main/assets/how/controlled_en.png)\n\n![How we got here](https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B/resolve/main/assets/how/road_en.png)\n\n![Fine-tuning notes](https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B/resolve/main/assets/how/finetune_en.png)\n\nIf you adapt the model: keep each training sample's reasoning consistent with its answer, and mix in trajectories of the whole system on reasoning questions as replay.\n\nFigures from the Sophon-Realtime v2 technical report, *Speak Early, Commit Late*. The controlled comparison is a separate run from the headline score.\n\n</details>\n\n## Quick start\n\nRequirements: Linux, Python 3.12, [uv](https://docs.astral.sh/uv/), and either one GPU with 32 GB of memory or two GPUs with 24 GB each (`--tts-gpu 1`). Measured use: 27B 21.2 GB, speech model 4.3 + 1.6 GB, 27.1 GB in total. It does not fit on a single 24 GB card.\n\nTested on an H100 only (memory use as above); it has not been run on consumer GPUs yet, so speed there is unknown. Reports are welcome.\n\n```bash\n# 1. download (about 21 GB)\nhf download adventists-ai/Sophon-Realtime-v2-29B-4bit --local-dir Sophon-Realtime-v2-29B-4bit\ncd Sophon-Realtime-v2-29B-4bit\n\n# 2. environment\nuv venv --python 3.12 venv && source venv/bin/activate\nuv pip install vllm==0.30.0 --torch-backend=auto\nuv pip install vllm-omni==0.30.0\nuv pip install duplexjev-vllm==0.6.0 aiohttp numpy\n\n# 3. start (ready in about 4 minutes)\nbash serve.sh --gpu 0 --port 8000                 # one 32 GB card\nbash serve.sh --gpu 0 --tts-gpu 1 --port 8000     # two 24 GB cards\n```\n\nFrom ModelScope (mainland China):\n\n```bash\nmodelscope download --model AdventistsAI/Sophon-Realtime-v2-29B-4bit --local_dir Sophon-Realtime-v2-29B-4bit\nexport UV_DEFAULT_INDEX=https://pypi.tuna.tsinghua.edu.cn/simple     # then the same three `uv pip install` lines\n```\n\n`serve.sh` warms the models up with one spoken exchange and then prints `Sophon-Realtime v2 is ready: ws://0.0.0.0:8000/v1/realtime`. Logs go to `logs/`. Ctrl-C stops all three processes.\n\nOptions: `--gpu N`, `--port P` (the thinker and the speech model use P+1 and P+2 on localhost), `--tts-gpu M` to put the speech model on a second GPU (first audio is faster that way, see below), `--root DIR`, `--logs DIR`, `--no-warmup`, `--no-vision`, `--live`. For small cards there are `--thinker-kv GB` and `--tts-mem GB` (see the 4-bit repository).\n\n## Talking to it\n\n```bash\nuv pip install websockets soundfile\npython client_example.py question.wav            # 16 kHz mono wav in, reply.wav (24 kHz) out\n```\n\nThe gateway serves `ws://HOST:PORT/v1/realtime` (a subset of the OpenAI Realtime events) and `POST /v1/chat/completions`.\n\n- **Full duplex (default).** Send audio continuously, silence included: the model decides by itself when you have finished, and stops when you talk over it.\n- **Half duplex.** Set `session.turn_detection` to `null` (or `{\"type\": \"none\"}`). The gateway then only collects audio: `input_audio_buffer.commit` ends your turn and `response.create` asks for the reply, as in the OpenAI Realtime API with turn detection off. `response.cancel` stops a reply.\n- **Typed text.** In either mode, send `conversation.item.create` with a user message (`{\"type\": \"input_text\", \"text\": \"...\"}`), then `response.create`. The reply is spoken as usual.\n\n| Direction | Event | Notes |\n|---|---|---|\n| client → server | `session.update` | `session.instructions` (system prompt, optional), `session.turn_detection` (`{\"type\": \"server_vad\"}` by default, `null` for half duplex), `session.extra_body.language`: `\"en\"` or `\"zh\"` |\n| client → server | `input_audio_buffer.append` | `audio`: base64 PCM, 16 kHz mono; `format`: `\"pcm16\"` (default) or `\"pcm_f32le\"` |\n| client → server | `input_audio_buffer.commit`, `input_audio_buffer.clear` | end the turn / drop the buffered audio (in full duplex, `commit` ends the turn at once) |\n| client → server | `conversation.item.create` | a user message: `input_text`, or `input_audio` (base64 PCM16, 16 kHz) |\n| client → server | `response.create`, `response.cancel` | reply to what was committed or typed / stop the current reply |\n| server → client | `input_audio_buffer.speech_started` | full duplex: the user started speaking (stop playback: barge-in) |\n| server → client | `input_audio_buffer.committed`, `input_audio_buffer.cleared`, `conversation.item.created`, `error` | |\n| server → client | `response.created`, `response.output_text.delta`, `response.output_audio.delta`, `response.output_audio.done`, `response.done` | audio is base64 PCM16, 24 kHz mono |\n| client → server | `conversation.item.create` (`function_call_output`) | a tool result: `call_id`, `output` |\n| server → client | `response.output_item.added`, `response.function_call_arguments.done`, `response.output_item.done` | a tool call: `call_id`, `name`, `arguments` |\n\n**Chat completions.** `POST /v1/chat/completions` takes OpenAI-style `messages`: user content as text, `input_audio` (`{\"data\": base64, \"format\": \"wav\"}`) or both; earlier user and assistant turns are kept as history. `modalities` is `[\"text\", \"audio\"]` (default) or `[\"text\"]`. With `stream: true` the reply comes as SSE chunks with `delta.content` and `delta.audio.data` (base64 WAV pieces, 24 kHz); otherwise as `message.content` and `message.audio.data`. With `[\"text\"]` the thinker reasons first and the answer comes as text only, without waiting for the voice.\n\n```bash\ncurl -s localhost:8000/v1/chat/completions -H 'Content-Type: application/json' \\\n  -d '{\"messages\": [{\"role\": \"user\", \"content\": \"What is 17 times 23?\"}], \"modalities\": [\"text\"]}'\n```\n\n**Pictures (vision).** `input_image_buffer.append {\"image\": \"data:image/jpeg;base64,...\"}` sends a picture or a camera frame; the newest one goes with what is said or typed next, for 10 s (`input_image_buffer.clear` drops it). A camera can instead attach about one frame per second as `\"video_frames\": [base64_jpeg]` inside `input_audio_buffer.append`. In chat completions, put an `image_url` part in the user message. The vision encoder (`vision/visual.safetensors`, the base model's, 0.9 GB; `serve.sh` lays `vision/` over `thinker/` with symlinks, so `thinker/` stays the plain speech model and `--no-vision` starts without pictures) and its vLLM code (`djv/`, loaded by `serve.sh`) add about 1 GB of GPU memory.\n\n**Voice cloning.** Put a 3–12 s recording of one speaker in `voices/` as `clone_<name>.wav` (or start with `--voices DIR`) and ask for it with `session.update {\"session\": {\"voice\": \"clone_<name>\"}}` (`\"voice\"` in chat completions). Only clone your own voice or a voice you have permission to use.\n\n**Tools (function calling).** Declare tools in `session.update` (`\"tools\": [{\"type\": \"function\", \"name\": ..., \"description\": ..., \"parameters\": {...}}]`, as in the OpenAI Realtime API). With tools declared, nothing is spoken until the thinker has decided, so the reply never guesses a result. If it calls a tool, the reply says one short line (\"Let me check.\"), sends `response.function_call_arguments.done` (`call_id`, `name`, `arguments` as a JSON string) and ends. Send the result with `conversation.item.create {\"item\": {\"type\": \"function_call_output\", \"call_id\": ..., \"output\": ...}}`: the answer, written from the result, follows as a new response by itself (a `response.create` sent after the result is accepted and ignored). Several tools in a row work the same way. Chat completions take `tools` too: a call comes back as `message.tool_calls` with `finish_reason: \"tool_calls\"`; send the result as a `role: \"tool\"` message and ask again. Full-Duplex-Bench v3 (tool calling) Pass@1 with this gateway: the 49% on the card was measured with the official scoring and its LLM judge on an earlier build; on the rule-only scoring this gateway gets 42% against 38% for that build (100 scenarios).\n\n**Live mode.** `bash serve.sh --live` also starts the Live gateway (`live/`) on port P+3. It serves the OpenAI GPT-Live session protocol at `ws://HOST:P+3/v1/live/sessions` and a fuller OpenAI Realtime endpoint at `ws://HOST:P+3/v1/realtime` (server-side Silero VAD, OpenAI function-call items, input transcripts) that LiveKit Agents and Pipecat connect to as they would to OpenAI, e.g. `openai.realtime.RealtimeModel(base_url=\"http://HOST:P+3/v1\", api_key=\"none\")`. A test page is served at `http://HOST:P+3/`. It transcribes what the user says with Qwen3-ASR-0.6B (about 2 GB on the same GPU, downloaded from Hugging Face on first start; `--live-asr DIR` uses a local copy, e.g. one downloaded from ModelScope). [Details](https://github.com/adventists-ai/sophon-realtime#live-mode-openai-gpt-live-compatible)\n\n## Settings\n\nAll gateway settings are environment variables with the released defaults built in (see the top of `gateway.py`). The ones most people touch:\n\n| Variable | Default | Meaning |\n|---|---|---|\n| `VOICE` | `chelsie` | voice of Sophon-TTS-Flash |\n| `SYSF` | `prompts/system_en.txt` | default system prompt (a session can override it with `session.instructions`) |\n| `TURN_THRS` | `0.7,0.6,0.5,0.35,0.25,0.15` | how sure the model must be that the user has finished, at 0.2 / 0.35 / 0.5 / 0.8 / 1.3 / 2.0 s of silence. Higher values: fewer early replies, slower turn-taking (`0.95,0.85,0.7,0.5,0.35,0.25` is the careful setting). |\n| `TH` | `2` | `2`: think in the background on every turn. `0.7`: let the model skip thinking on easy turns. |\n\n## Sound tags (optional)\n\nSophon-TTS-Flash can laugh, sigh and stress a word when the text carries a tag: `[laughter]`, `[sigh]`, `[breath]`, `<strong>word</strong>`. With the tag prompt the model writes such tags itself where they fit (a joke, good news, a tired user, a correction), and the gateway passes them to the speech model:\n\n```bash\nTAGS=1 SYSF=prompts/system_en_tags.txt SYS_ZH=\"$(cat prompts/system_zh_tags.txt)\" bash serve.sh --gpu 0 --port 8000\n```\n\nOff by default. Measured on the full-precision release: Big Bench Audio (150 questions) 96 % with the tag prompt and 96 % without it, same first-audio latency; on 8 emotional turns per language the model tagged 1 (English) and 3 (Chinese) replies.\n\n## Memory settings\n\n`serve.sh` sees the 4-bit weights and uses small-card defaults: a fixed 2 GB KV cache for the 27B (`--thinker-kv 2`), 8 concurrent sequences (`--max-seqs 8`, enough for two to four conversations) and a 3.4 GB budget for the first stage of the speech model (`--tts-mem 3.4`). All three can be changed on the command line.\n\n## Measured\n\nThis package as downloaded, `bash serve.sh --gpu 0` on one data-center GPU (both models on the same card), released defaults. Self-measured. Speech is streamed in at real-time speed; times run from the end of the user's speech to the first sound of the reply.\n\n| Test | Result |\n|---|---|\n| Start | ready 200 s after `bash serve.sh`; 27.1 GB of GPU memory |\n| 30 short everyday questions, English | first sound median **0.96 s**, P90 1.29 s |\n| 20 short everyday questions, Chinese | median **0.90 s** |\n| One conversation of 30 turns (English) / 20 turns (Chinese) | median 1.08 s / 0.84 s per turn |\n| 2 / 4 / 8 / 16 conversations at once | median 1.13 / 1.02 / 1.17 / 1.73 s; P90 1.3 / 1.4 / 1.7 / 4.2 s |\n| Big Bench Audio, 333 questions (one third of the set), spoken reply judged | **93 %** correct (92.8 and 93.7 on two judge passes); first sound median 0.89 s, P90 1.25 s |\n| Full-Duplex-Bench v1.0, 727 samples | handled correctly **96.0** on average: pause handling 87.5 (Candor) and 96.4 (synthetic), backchannel 96.4, turn-taking 100 (latency 1.41 s), user interruption 100 (latency 1.16 s) |\n\nBig Bench Audio here is the whole product chain: the question audio is streamed in, the model decides when to answer, the spoken reply is transcribed and judged by GPT-4.1 with a strict prompt. The full-precision release scores 97 % with the same method, so 4 bits cost about 4 points on hard reasoning questions; everyday latency is the same.\n\n## Evaluating on Big Bench Audio\n\n`eval/` holds the scripts behind our Big Bench Audio numbers, so you can check them on your own GPU. Each question is spoken into the realtime gateway at real-time speed; the spoken reply is transcribed with Whisper large-v3-turbo and graded by GPT-4.1 with a strict prompt (no clear final answer, or two conflicting answers, counts as wrong). The same scripts work for this 4-bit package.\n\n```bash\nbash serve.sh --gpu 0 --port 8000          # in another terminal\npip install -r eval/requirements.txt\nOPENAI_API_KEY=... bash eval/run_bba.sh ws://127.0.0.1:8000/v1/realtime runs/bba 1000 12\n```\n\nThe run downloads the dataset from the Hub, resumes if interrupted, and also records the thinking stream of every reply. See `eval/README.md` for the individual steps.\n\n## License\n\nApache-2.0. Built on Qwen3.8-27B; see the model cards of [DuplexJev-27B](https://huggingface.co/adventists-ai/DuplexJev-27B) for details.\n",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "adventists-ai/Sophon-Realtime-v2-29B"
+      ],
+      "variants": [
+        "adventists-ai/Sophon-Realtime-v2-29B-GGUF"
+      ],
+      "score": 33,
+      "topic_scores": {
+        "speech_models": 32
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: voice cloning, speech-to-speech, full duplex speech",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "WeReCooking/Haru-4B-WebGPU",
+      "author": "WeReCooking",
+      "created_at": "2026-12-08",
+      "last_modified": "2026-12-08",
+      "pipeline_tag": "audio-to-audio",
+      "tags": [
+        "webgpu",
+        "wgsl",
+        "full-duplex",
+        "speech-to-speech",
+        "int8",
+        "audio-to-audio",
+        "en",
+        "base_model:higurashi-ai/Haru-4B",
+        "base_model:finetune:higurashi-ai/Haru-4B",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "webgpu",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/WeReCooking/Haru-4B-WebGPU",
+      "card_text": "---\nlicense: apache-2.0\nbase_model: higurashi-ai/Haru-4B\nlibrary_name: webgpu\npipeline_tag: audio-to-audio\nlanguage:\n- en\ntags:\n- webgpu\n- wgsl\n- full-duplex\n- speech-to-speech\n- int8\n---\n\n# Haru-4B for WebGPU (int8 pack)\n\n[higurashi-ai/Haru-4B](https://huggingface.co/higurashi-ai/Haru-4B) ([code](https://github.com/higurashi-ai/Haru), Apache-2.0) repacked for a browser engine written in WGSL.\nThis is **not** a PyTorch/ONNX/GGUF checkpoint: it is a flat binary pack read by `haru/engine.js` of the\n[Avatar Forcing WebGPU Space](https://huggingface.co/spaces/WeReCooking/AvatarForcing-WebGPU) (Premium switch, `haru-bench.html` for timing).\nAll credit for the model goes to **higurashi-ai** (Haru-4B), which embeds Microsoft's VibeVoice acoustic tokenizer (MIT) and a Qwen3.5 backbone (Apache-2.0).\nThis pack keeps the Apache-2.0 licence of the source weights.\n\n## Files\n\n| file | content |\n|---|---|\n| `manifest.json` | tensor table (name, shard, offset, bytes, type, shape), shard SHA-256, model constants |\n| `w000.bin` ... `w011.bin` | 12 shards of at most ~480 MB, 5.28 GB in all |\n| `vocab.json` | the 127,817 kept output/input tokens (ASCII-only, English) with their strings, original ids, PAD/EOP/EOS ids |\n| `cards.json` | ChatML system cards (persona, relationship, situation) of the Space's faces, already tokenized |\n| `en_ref_prepared.wav` | reference voice, 30 s, 24 kHz: `en_ref.wav` of [hugging-apps/haru-4b](https://huggingface.co/spaces/hugging-apps/haru-4b) (LibriVox, *Jacob's Room*, public domain) trimmed like `haru.audio.prepare_reference` |\n\n## What was changed\n\n| part | storage | math |\n|---|---|---|\n| 32 decoder layers (24 gated DeltaNet + 8 attention): q/k/v/o, in_proj qkv/z, out_proj, MLP | int8, symmetric, group 32 along K, f16 scale | f32 accumulation |\n| GDN `in_proj_a/b`, `A_log`, `dt_bias`, conv1d, all norms | f32 | f32 |\n| tied embedding / output head | rows of the 127,817 ASCII-only tokens as int8 g32 (the original has 248,320 rows); PAD and EOP rows kept in f32 | f32 for the PAD/EOP decision |\n| MeanFlow head | int8 g32 (latent_proj and final proj f16); the constant part of its conditioning is precomputed for guidance 1.0 .. 2.0 in f32 | f32 |\n| audio projectors | f16 | f32 |\n| codec encoder / decoder (687 M) | dense matrices int8 g32, depthwise / stem / head convs f32 | f32 |\n\nWhy not 4 bit: round-to-nearest 4-bit destroys this model (hidden-state SNR below 1 dB in any class of matrices, measured on the original golden run); 8 bit with group 32 is the floor.\nQuantization error per matrix: mean 44.8 dB SNR, worst 40.8 dB over 294 int8 matrices (`quant_err` in the build log).\n\n## Verification\n\nMeasured with the engine in headless Chromium on SwiftShader (software WebGPU, correct but ~1000x slower than a GPU) against the original higurashi-ai PyTorch run (bf16, CPU), golden run A: preset card, `en_ref.wav`, seed 0, 503 prompt positions + 98 live frames, teacher-forced (inputs = the original's token / model latent / user latent / head noise).\n\n| check | result | target |\n|---|---|---|\n| hidden state (final norm) SNR, 98 frames | mean 27.4 dB, median 28.8 dB, 5 late frames at 8-13 dB (outlier-channel dominated; the head latent on those frames is still 8-28 dB) | >= 20 dB |\n| PAD-EOP margin (turn-taking signal) | bias +0.022, mean abs error 0.105 | <= 0.2 |\n| best-token agreement with the original (bf16 logits) | 98/98 | >= 0.99 |\n| logits on shared tokens, mean abs error | 0.42 | |\n| MeanFlow head latent SNR (original noise) | mean 25.4 dB | >= 18 dB |\n| residual after layers 0 / 3 / 15 / 31 | 32.6 / 45.4 / 47.3 / 27.1 dB | |\n| first 8 prompt positions (card tokens), final hidden | 18-39 dB | |\n| codec decoder vs fp32 codec, 10 frames | 32.3-46 dB (first three frames 32.3-32.7, just under the 33 dB target) | >= 33 dB |\n| codec encoder vs fp32 codec, 10 frames | 26-52 dB (26-29 dB on near-silent frames, 50-52 dB on speech) | >= 30 dB |\n| reference-voice encode | 48-50 dB | |\n| free-running 8 frames from the post-prompt state, full pipeline | finite audio, speech-level output from frame 4, PAD/EOP tokens identical to the original for the first 2 frames, then a different (sampled) trajectory | plausibility only |\n\nNot verified: real GPU speed (use `haru-bench.html` in the Space), conversations longer than 100 frames, other languages (the output vocabulary is ASCII-only), echo with loudspeakers.\n\n\n## Reproduce\n\n`pack_weights.py` (in the Space repository, `haru/tools/`) turns `model.safetensors` of higurashi-ai/Haru-4B into these shards.\n",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "higurashi-ai/Haru-4B"
+      ],
+      "variants": [],
+      "score": 27,
+      "topic_scores": {
+        "speech_models": 26
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: speech-to-speech, full duplex speech",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "audio-cpp/audio.cpp-gguf",
+      "author": "audio-cpp",
+      "created_at": "2026-07-14",
+      "last_modified": "2026-12-08",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "audio.cpp",
+        "gguf",
+        "quantized",
+        "text-to-speech",
+        "automatic-speech-recognition",
+        "voice-conversion",
+        "text-to-audio",
+        "audio-to-audio",
+        "source-separation",
+        "speaker-diarization",
+        "speech",
+        "base_model:ACE-Music/Ace-Step1.5",
+        "base_model:quantized:ACE-Music/Ace-Step1.5",
+        "license:other",
+        "region:us"
+      ],
+      "downloads": 10461640,
+      "likes": 347,
+      "trending_score": 0.0,
+      "library_name": "audio.cpp",
+      "license": "other",
+      "gated": false,
+      "url": "https://huggingface.co/audio-cpp/audio.cpp-gguf",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "myned-ai/pocket-tts-greek",
+        "KittenML/kitten-tts-2-mini",
+        "KittenML/kitten-tts-mini-0.8",
+        "ASLP-lab/YingMusic-Singer-Plus",
+        "Ekam/Libra-TTS",
+        "kobimusic/dettato",
+        "kobimusic/dettato-evidence",
+        "kobimusic/dettato-grouper",
+        "kobimusic/dettato-drums",
+        "gradium/phonon-40m-fr",
+        "gradium/phonon-40m-multilingual",
+        "Reson8/Rumble-2-Flash",
+        "ASLP-lab/M5-TTS-50M-VoiceClone",
+        "ASLP-lab/M5-TTS-50M-CustomVoice",
+        "ASLP-lab/M5-TTS-Audio-Tokenizer",
+        "ibm-granite/granite-speech-5.0-2b",
+        "VoxDance-Lab/VoxMel-0.6B",
+        "charactr/vocos-mel-24khz",
+        "alibabasglab/MossFormer2_SR_48K",
+        "alibabasglab/MossFormer2_SE_48K",
+        "alibabasglab/MossFormer2_SS_16K",
+        "oruk/orukeet",
+        "HeartMuLa/MuLaCover",
+        "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+        "MiniMaxAI/MiniMax-H3",
+        "ACE-Step/Ace-Step1.5",
+        "ACE-Step/acestep-v15-base",
+        "Aratako/Irodori-TTS-500M-v3",
+        "Aratako/Irodori-TTS-600M-v3-VoiceDesign",
+        "Aratako/Irodori-TTS-v4.1-Small",
+        "Aratako/MioCodec-25Hz-44.1kHz-v2",
+        "Aratako/MioTTS-1.7B",
+        "Aratako/Semantic-DACVAE-Japanese-32dim",
+        "Banafo/Kroko-ASR",
+        "ConwayResearch/Underdog-Bark-3.0",
+        "dots-studio/dots.tts-mf",
+        "dots-studio/dots.tts-soar",
+        "FermionResearch/Phonon-2",
+        "fishaudio/s2-pro",
+        "FunAudioLLM/Fun-ASR-Nano-2512-hf",
+        "ai-sage/GigaAM-Multilingual",
+        "ai-sage/GigaAM-Multilingual-v2",
+        "ai-sage/GigaAM-v3",
+        "HeartMuLa/HeartCodec-oss-20260123",
+        "HeartMuLa/HeartMuLa-oss-3B",
+        "HeartMuLa/HeartMuLaGen",
+        "IndexTeam/IndexTTS-2",
+        "IndexTeam/IndexTTS-2.5",
+        "ASLP-lab/MeanVC2",
+        "OpenBMB/VoxCPM2",
+        "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano",
+        "OpenMOSS-Team/MOSS-Audio-Tokenizer-v2",
+        "OpenMOSS-Team/MOSS-TTS-Local-Transformer-v1.5",
+        "OpenMOSS-Team/MOSS-TTS-Nano-100M",
+        "Qwen/Qwen3-ASR-0.6B",
+        "Qwen/Qwen3-ASR-1.7B-hf",
+        "Qwen/Qwen3-ForcedAligner-0.6B",
+        "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+        "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+        "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "Qwen/Qwen3-TTS-Tokenizer-12Hz",
+        "ResembleAI/chatterbox",
+        "RMSnow/Vevo2",
+        "bosonai/higgs-audio-v3-stt",
+        "bosonai/higgs-audio-v3-tts-4b",
+        "k2-fsa/OmniVoice",
+        "KaleComputer/kale-tts-1-nano",
+        "KaleComputer/kale-tts-1-tiny",
+        "KittenML/kitten-tts-2",
+        "kyutai/pocket-tts",
+        "llm-jp/llm-jp-3-150m",
+        "microsoft/VibeVoice-1.5B",
+        "microsoft/VibeVoice-ASR",
+        "microsoft/VibeVoice-ASR-Streaming-7B",
+        "mistralai/Voxtral-Mini-4B-Realtime-2602",
+        "mlx-community/SeedVC-MLX",
+        "mlx-community/mel-roformer-mlx",
+        "mlx-community/supertonic-3-mlx",
+        "mlx-community/wavlm-base-plus-mlx",
+        "MuScriptor/muscriptor-small",
+        "neuphonic/neutts-2e",
+        "syvai/hviske-v5.3",
+        "nvidia/diar_sortformer_4spk-v1",
+        "nvidia/magpie_tts_multilingual_357m",
+        "nvidia/nemotron-3.5-asr-streaming-0.6b",
+        "nvidia/parakeet-tdt-0.6b-v3",
+        "nvidia/personaplex-7b-v1",
+        "owensong/Inflect-Micro-v2",
+        "stabilityai/stable-audio-3-medium",
+        "stabilityai/stable-audio-3-small-music",
+        "stabilityai/stable-audio-3-small-sfx",
+        "third-intelligence/Haas-ja-v1.0"
+      ],
+      "variants": [],
+      "score": 24,
+      "topic_scores": {
+        "generative_music_audio": 14,
+        "speech_models": 8
+      },
+      "matched_topics": [
+        "Generative Music & Audio",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-audio",
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), automatic speech recognition",
+        "declares license other",
+        "community likes 347"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "Dev4IC/jazz-groove-small-kd200",
+      "author": "Dev4IC",
+      "created_at": "2026-12-08",
+      "last_modified": "2026-12-08",
+      "pipeline_tag": "text-to-audio",
+      "tags": [
+        "safetensors",
+        "musicgen",
+        "audio-continuation",
+        "music-generation",
+        "jazz",
+        "text-to-audio",
+        "base_model:facebook/musicgen-small",
+        "base_model:finetune:facebook/musicgen-small",
+        "license:cc-by-nc-4.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "cc-by-nc-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/Dev4IC/jazz-groove-small-kd200",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "facebook/musicgen-small"
+      ],
+      "variants": [],
+      "score": 24,
+      "topic_scores": {
+        "generative_music_audio": 23
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: music generation, text-to-audio (pipeline tag), musicgen",
+        "declares license cc-by-nc-4.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "NCYG/drama3-gemma4-e2b-v4",
+      "author": "NCYG",
+      "created_at": "2026-12-08",
+      "last_modified": "2026-12-08",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "tts",
+        "text-to-speech",
+        "voice-cloning",
+        "multi-speaker",
+        "speech-synthesis",
+        "distillation",
+        "gemma-4",
+        "drama-3",
+        "zh",
+        "en",
+        "ja",
+        "base_model:fishaudio/drama-3",
+        "base_model:finetune:fishaudio/drama-3",
+        "license:other",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "other",
+      "gated": false,
+      "url": "https://huggingface.co/NCYG/drama3-gemma4-e2b-v4",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "fishaudio/drama-3",
+        "google/gemma-4-E2B"
+      ],
+      "variants": [],
+      "score": 23,
+      "topic_scores": {
+        "speech_models": 22
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: speech synthesis, text-to-speech (pipeline tag), voice cloning",
+        "declares license other"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "cstr/qwen3-asr-0.6b-GGUF",
+      "author": "cstr",
+      "created_at": "2026-04-08",
+      "last_modified": "2026-12-08",
+      "pipeline_tag": "automatic-speech-recognition",
+      "tags": [
+        "ggml",
+        "gguf",
+        "audio",
+        "speech-recognition",
+        "transcription",
+        "qwen3",
+        "speech-llm",
+        "multilingual",
+        "automatic-speech-recognition",
+        "ar",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fa",
+        "fi",
+        "fil",
+        "fr",
+        "hi",
+        "hu",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "mk",
+        "ms",
+        "nl",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sv",
+        "th",
+        "tr",
+        "vi",
+        "yue",
+        "zh",
+        "base_model:Qwen/Qwen3-ASR-0.6B",
+        "base_model:quantized:Qwen/Qwen3-ASR-0.6B",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "downloads": 9515,
+      "likes": 4,
+      "trending_score": 0.0,
+      "library_name": "ggml",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/cstr/qwen3-asr-0.6b-GGUF",
+      "card_text": "---\nlicense: apache-2.0\nlanguage:\n- ar\n- cs\n- da\n- de\n- el\n- en\n- es\n- fa\n- fi\n- fil\n- fr\n- hi\n- hu\n- id\n- it\n- ja\n- ko\n- mk\n- ms\n- nl\n- pl\n- pt\n- ro\n- ru\n- sv\n- th\n- tr\n- vi\n- yue\n- zh\npipeline_tag: automatic-speech-recognition\ntags:\n- audio\n- speech-recognition\n- transcription\n- ggml\n- gguf\n- qwen3\n- speech-llm\n- multilingual\nlibrary_name: ggml\nbase_model: Qwen/Qwen3-ASR-0.6B\n---\n\n# Qwen3-ASR 0.6B — GGUF (ggml-quantised)\n\nGGUF / ggml conversions of [`Qwen/Qwen3-ASR-0.6B`](https://huggingface.co/Qwen/Qwen3-ASR-0.6B) for use with the `qwen3-asr-main` CLI from **[CrispStrobe/CrispASR](https://github.com/CrispStrobe/CrispASR)**.\n\nQwen3-ASR 0.6B is Alibaba's **speech-LLM** ASR model:\n\n- **30 languages + 22 Chinese dialects** with automatic language detection\n- **6.42 % avg WER** on the HuggingFace [Open ASR Leaderboard](https://huggingface.co/spaces/hf-audio/open_asr_leaderboard)\n- **Apache-2.0** licence\n- **Speech-LLM architecture**: Whisper-style audio encoder (2D-conv subsampler + 18-layer Transformer + projector head, 896 → 1024) feeds frames into a stock **Qwen3 0.6B LLM** (28 layers, GQA 16/8, head_dim=128, Q-norm/K-norm, SwiGLU, RoPE θ=1e6) via embedding splice at `<|audio_pad|>` placeholder positions in a ChatML prompt. The LLM autoregressively generates the transcript.\n\nThis is the **first speech-LLM** in the CrispASR family — every other model in the set uses a dedicated CTC / transducer / encoder-decoder. The Qwen3-ASR runtime ships with a persistent KV cache so per-token decode is O(1) in cache size, not O(N) full re-forwards.\n\n## Files\n\n| File | Size | Notes |\n| --- | ---: | --- |\n| `qwen3-asr-0.6b.gguf`        | 1.88 GB | F16 |\n| `qwen3-asr-0.6b-q8_0.gguf`   | 961 MB  | Q8_0, near-lossless |\n| `qwen3-asr-0.6b-q4_k.gguf`   | 669 MB  | **Q4_K — recommended default**, faster than realtime on a 4-core CPU |\n| `qwen3-asr-0.6b-q4_k-imatrix.gguf` | 669 MB | Q4_K, **importance-matrix calibrated** — see below. |\n| `qwen3-asr-0.6b-q3_k-imatrix.gguf` | 585 MB | Q3_K + imatrix — smallest variant; re-made 2026-12-08 with the current recipe (mean error 0.148 vs F16 0.111 on the 41-clip set; the previous file scored 0.334 with 8 empty outputs). Noticeably weaker than Q4_K on Arabic, Korean, Russian and German. |\n| `qwen3-asr-0.6b-en-de.imatrix.gguf` | 913 KB | The importance matrix itself (CC0 Common Voice EN+DE calibration), for reproducibility / re-quantising other sizes. |\n\nAll quantisations produce the correct transcript on `samples/jfk.wav`:\n> And so, my fellow Americans, ask not what your country can do for you; ask what you can do for your country.\n\n### 2026-12-08 — Q4_K re-quantized (more precision on sensitive tensors)\n\n`qwen3-asr-0.6b-q4_k.gguf` was replaced by a re-quantization of the same F16 with CrispASR's new Qwen3-ASR recipe: the LLM `attn_v` and `ffn_down` matrices at Q6_K instead of Q4_K, and the audio encoder's input and output projections (`audio.conv_out`, `proj1`, `proj2`) at F16. Everything else is unchanged. The file grows to 669 MB (sha256 `968e5695eaa8a6cafa2da1e080869072fdba8f3509c4b8dc1f489d519629bc91`).\n\nWhy: the 4-bit LLM weights cost noticeable accuracy against the F16 on the same clips, and in other Qwen3-ASR models they made the file return empty transcripts with the model's own language detection.\n\nMeasured on 42 clips (FLEURS test, first 4 files in each of 10 languages, `jfk.wav`, and a 3-minute English recording), CER for zh/yue/ja and WER otherwise, language auto-detected:\n\n| | F16 | previous Q4_K | current Q4_K |\n|---|---|---|---|\n| mean error, 41 short clips | 0.112 | 0.137 | 0.121 |\n| 3-minute recording | 0.071 | 0.071 | 0.076 |\n| empty transcripts | 0 | 0 | 0 |\n\nIt passed CrispASR's re-quantization gate against the F16: no empty output, mean within 0.02, every language the model handles within 0.10, long-form within 0.05. Run: CrispASR heavy-cpu [48053563450](https://github.com/CrispStrobe/CrispASR/actions/runs/48053563450). The previous Q4_K is still available at revision `58bd3202`.\n\n### 2026-07 rebake — audio tower now Q8_0 (fixes long-audio repetition loops)\n\nThe sub-Q8 quantisations were re-baked with the 18-layer **audio encoder kept\nat Q8_0** (previously Q4_0/Q4_K like the LLM body; ~90 MB larger per file).\nDiff-harness analysis on a real 145 s clip\n([CrispASR #218](https://github.com/CrispStrobe/CrispASR/issues/218)) showed\nsub-8-bit encoder weights compound per-block drift (block 0 cos 0.9996 → block\n17 cos 0.973 vs the bf16 reference) until greedy decode flips into repetition\nloops (\"hey, hey, hey, …\") or an empty \"language none\" answer on long audio.\nWith the Q8_0 tower the encoder output is back at cos ≈ 0.9997 and the full\n145 s clip transcribes cleanly in one pass — matching the bf16 reference — with\nno repetition post-processing needed. Q8_0 / F16 files were never affected.\n\n### About the imatrix variant\n\n`-q4_k-imatrix.gguf` is a Q4_K build quantised with an **importance\nmatrix**: per-column activation statistics\ncollected by running real audio through the F16 model\n(`CRISPASR_IMATRIX_OUT`), so the quantiser spends precision on the columns the\nmodel actually uses (the same idea as llama.cpp's `llama-imatrix`, but computed\nfrom **audio** rather than a text corpus).\n\n2026-12-08: re-made with the current Q4_K recipe (LLM `attn_v`/`ffn_down` Q6_K, audio front F16) and the same importance matrix. Word/character error over the 41 short clips used for the Q4_K gate (lower is better):\n\n| file | mean error | long-form clip |\n| --- | ---: | ---: |\n| F16 | 0.111 | 0.071 |\n| `q4_k.gguf` (current) | 0.129 | 0.084 |\n| previous `q4_k-imatrix.gguf` | 0.123 | 0.089 |\n| **`q4_k-imatrix.gguf` (current)** | **0.116** | **0.084** |\n\nThe logit-cosine comparison below was measured with the previous recipe.\n\nCalibrated on a **CC0 [Mozilla Common Voice](https://commonvoice.mozilla.org)**\nEnglish + German sample, published at\n[`cstr/crispasr-imatrix-calib`](https://huggingface.co/datasets/cstr/crispasr-imatrix-calib).\nMeasured with the `tools/imatrix_ab.py` A/B harness (prefill first-token-logit\ncosine vs the F16 gold, held-out clips):\n\n| | mean cos vs F16 | delta |\n| --- | ---: | ---: |\n| Q4_K (same recipe, no imatrix) | 0.890 | — |\n| **Q4_K + imatrix** | **0.941** | **+0.051** (every EN/DE clip improved; DE most) |\n\nSo the imatrix recovers a good part of the quantisation's logit error at no\nsize cost. **Calibration language coverage matters** — an English-only corpus\nmade the imatrix *worse*; the EN+DE mix is what produced the gains above.\n\n**Long-form caveat:** the calibration corpus is short utterances. On long\nsingle-pass audio (`--chunk-seconds 0`, several minutes in one prompt) the\nimatrix variants can still drift into repetition where the plain `-q4_k.gguf`\nstays clean (seen with the previous recipe; the current file matched the plain Q4_K on the one long clip measured) — for long-form use prefer `-q4_k.gguf` or `-q8_0.gguf`.\n\nThe mel filterbank from `WhisperFeatureExtractor` is **baked into the GGUF** as `audio.mel_filters` (along with `audio.mel_window`), so the C++ runtime computes the log-mel spectrogram natively without needing torch / librosa / scipy at inference time.\n\n## Quick Start\n\n```bash\n# 1. Build the runtime\ngit clone https://github.com/CrispStrobe/CrispASR\ncd CrispASR\ncmake -B build -DCMAKE_BUILD_TYPE=Release\ncmake --build build -j$(nproc) --target qwen3-asr-main\n\n# 2. Download a quantisation\nhuggingface-cli download cstr/qwen3-asr-0.6b-GGUF \\\n    qwen3-asr-0.6b-q4_k.gguf --local-dir .\n\n# 3. Transcribe\n./build/bin/qwen3-asr-main \\\n    -m qwen3-asr-0.6b-q4_k.gguf \\\n    -f your-audio.wav -t 8\n```\n\nAudio must be 16 kHz mono 16-bit PCM WAV. Pre-convert with:\n```bash\nffmpeg -i input.mp3 -ar 16000 -ac 1 -c:a pcm_s16le output.wav\n```\n\n## Performance\n\nMeasured on `samples/jfk.wav` (11 seconds), Apple-class 4-core CPU:\n\n| Variant | Mel | Encoder | Prefill | Decode/tok | **Total** |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| F16  | 250 ms | 2660 ms | 3032 ms | 151 ms | 10.3 s |\n| Q8_0 | 236 ms | 2459 ms | 2840 ms | 137 ms |  9.5 s |\n| **Q4_K** | 246 ms | 2851 ms | 2721 ms | **118 ms** | **9.3 s** |\n\nQ4_K runs **slightly faster than realtime** with no quality loss on this clip.\n\n## Architecture\n\n| Component | Details |\n| --- | --- |\n| Audio encoder | 18-layer Whisper-style pre-LN Transformer, d=896, heads=14, head_dim=64, FFN=3584 |\n| Conv subsampler | 3 × Conv2D stride-2 (1→480→480→480), then linear (480·16=7680 → 896). Output frame rate ~13 frames / second of audio (~77 ms / frame) |\n| Projector | ln_post → proj1 (896→896) → GELU → proj2 (896→1024) |\n| LLM | Qwen3 0.6B: 28 layers, hidden=1024, **16 Q heads / 8 KV heads (GQA)**, head_dim=128, FFN=3072, SwiGLU, RMSNorm, **per-head Q-norm / K-norm**, NEOX-style RoPE θ=1e6 |\n| Vocab | 151 936 tokens (Qwen2 BPE, GPT-2 byte encoding) |\n| Audio | 16 kHz mono, 128 mel bins, n_fft=400, hop=160, win=400 (matches `WhisperFeatureExtractor`) |\n| Audio injection | `<|audio_pad|>` placeholder positions in ChatML prompt get their token embedding replaced with the encoder output frames |\n| Parameters | ~900 M |\n\n## Implementation notes (correctness)\n\nThe C++ runtime is verified to F16 numerical precision against the PyTorch reference at every architectural boundary on `samples/jfk.wav`:\n\n| Stage | Diff metric | Result |\n| --- | --- | --- |\n| Conv front-end (per-chunk Conv2D + flatten + linear) | max abs vs `conv_out.npy` | 1.43e-4 |\n| Full audio encoder (18 layers + projector) | per-row cosine sim vs `proj2_out.npy` | mean 1.000000, min 0.999999 |\n| Qwen3 LLM forward (28 layers, no audio) | per-position cosine sim vs `llm_logits.npy` | mean 0.999999, top-1 9/9 |\n| End-to-end (audio → spliced embeds → LLM → greedy decode) | reproduced reference token sequence | 26 / 26 |\n| Mel filterbank (C++ STFT vs `WhisperFeatureExtractor`) | max abs vs `mel_input.npy` | 2.2e-2 |\n\n### Bugs that would have been hours of debugging\n\nA few non-obvious gotchas the port had to handle:\n\n1. **`ggml_permute` semantics** are inverted from the obvious reading: `permute(t, p0, p1, p2, p3)` means \"source axis i goes to NEW position `p_i`\", not \"new axis i comes from source axis `p_i`\".\n2. **PyTorch hooks fire pre-GELU** when registered on an `nn.Conv2d` module — the `F.gelu` is applied externally in the forward function.\n3. **`cu_seqlens` is GPU-only**: `eager_attention_forward` (used on CPU) **ignores** `cu_seqlens` and does standard full self-attention. The \"windowed attention\" path only kicks in for FlashAttention2 on GPU. **Don't apply the windowed mask on CPU** — the reference produces full-attention output.\n4. **`WhisperFeatureExtractor.mel_filters` shape is `(n_freqs=201, n_mels=128)`**, not `(n_mels, n_freqs)` as the parameter ordering might suggest.\n5. **Qwen3 attention output width** is `hd × n_q_heads = 2048`, not `d_model = 1024`. The o_proj is `(2048 → 1024)`, so the attention output is reshaped to `(2048, T)` before o_proj.\n6. **mrope sidestep**: Qwen3-ASR uses interleaved multi-modal RoPE with `mrope_section=[24,20,20]`. For text-only or 1D-position input (which includes our spliced audio frames), the three mrope sections all receive identical position_ids and **collapse to standard 1D RoPE**. The simpler RoPE matches the reference perfectly for our use case.\n\nSee [`qwen3-asr-todo.md`](https://github.com/CrispStrobe/CrispASR/blob/main/qwen3-asr-todo.md) in the runtime repo for the complete work log.\n\n## How this was made\n\n1. The HF safetensors model was converted to GGUF F16 by [`models/convert-qwen3-asr-to-gguf.py`](https://github.com/CrispStrobe/CrispASR/blob/main/models/convert-qwen3-asr-to-gguf.py). All 612 tensors map cleanly. The mel filterbank (from `WhisperFeatureExtractor.mel_filters`) and Hann window are baked into the GGUF as `audio.mel_filters` / `audio.mel_window`.\n2. Quantised variants are produced by `crispasr-quantize` (the same llama.cpp-style quantiser used for the other GGUF releases in this family).\n3. Inference is implemented in [`src/qwen3_asr.{h,cpp}`](https://github.com/CrispStrobe/CrispASR/blob/main/src/qwen3_asr.cpp): the encoder and the LLM each run as one ggml graph, with a persistent F32 KV cache `(head_dim, max_ctx, n_kv_heads, n_layers)` shared between prefill and per-token decode steps.\n\n## Reference implementation\n\n[`predict-woo/qwen3-asr.cpp`](https://github.com/predict-woo/qwen3-asr.cpp) (MIT) was read for architecture discovery and tensor name mapping. **No source code was vendored** — the CrispASR runtime is a re-implementation in this repo's existing FastConformer / cohere-style ggml infrastructure, sharing structures with the four other ASR runtimes in the family.\n\n## Supported languages\n\n`ar cs da de el en es fa fi fil fr hi hu id it ja ko mk ms nl pl pt ro ru sv th tr vi yue zh` plus 22 Chinese dialects (auto-detected at inference time).\n\n## Attribution\n\n- **Original model**: [`Qwen/Qwen3-ASR-0.6B`](https://huggingface.co/Qwen/Qwen3-ASR-0.6B) (Apache-2.0). Alibaba Cloud Qwen team.\n- **GGUF conversion + ggml runtime**: [CrispStrobe/CrispASR](https://github.com/CrispStrobe/CrispASR) — community contribution.\n- **Reference implementation**: [predict-woo/qwen3-asr.cpp](https://github.com/predict-woo/qwen3-asr.cpp) (MIT) — used for architecture discovery only, no code vendored.\n\n## Related\n\n- C++ runtime: **[CrispStrobe/CrispASR](https://github.com/CrispStrobe/CrispASR)**\n- Sister releases in the same family:\n  - [`cstr/cohere-transcribe-03-2026-GGUF`](https://huggingface.co/cstr/cohere-transcribe-03-2026-GGUF) — Cohere Transcribe 2B (Open ASR Leaderboard #1)\n  - [`cstr/parakeet-tdt-0.6b-v3-GGUF`](https://huggingface.co/cstr/parakeet-tdt-0.6b-v3-GGUF) — Parakeet TDT 600M (free word timestamps)\n  - [`cstr/canary-1b-v2-GGUF`](https://huggingface.co/cstr/canary-1b-v2-GGUF) — Canary 978M (speech translation)\n  - [`cstr/canary-ctc-aligner-GGUF`](https://huggingface.co/cstr/canary-ctc-aligner-GGUF) — universal multilingual forced aligner\n\n## License\n\nApache-2.0, inherited from the base model.\n\n## Provenance and EU AI Act Art. 53 note\n\n- **Upstream model:** [Qwen/Qwen3-ASR-0.6B](https://huggingface.co/Qwen/Qwen3-ASR-0.6B) — published by `Qwen`.\n- **Upstream licence:** `apache-2.0`. This repository redistributes under the same terms; it grants no rights the upstream licence does not.\n- **What was done here:** format conversion and/or quantisation only (GGUF/GGML). No training, no fine-tuning, no merging, no distillation, no change to architecture, vocabulary or capability. Only the numeric representation of the upstream weights differs.\n- **Training data:** documented — where it is documented at all — by the upstream provider; see the upstream model card. No training data was used, added or selected by this repository.\n- **Provider status:** under Regulation (EU) 2024/1689 the upstream authors remain the provider of this model. Converting the serialisation format does not make this repository the provider of a new general-purpose AI model, and no such claim is made. Questions about training content, copyright policy or model capability belong upstream.\n",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "Qwen/Qwen3-ASR-0.6B"
+      ],
+      "variants": [],
+      "score": 20,
+      "topic_scores": {
+        "audio_language_models": 14,
+        "speech_models": 5
+      },
+      "matched_topics": [
+        "Audio & Speech Language Models",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Audio & Speech Language Models: speech llm",
+        "Speech Generation, Recognition & Dialogue: automatic speech recognition (pipeline tag), speech translation",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "adventists-ai/DuplexJev-27B",
+      "author": "adventists-ai",
+      "created_at": "2026-12-05",
+      "last_modified": "2026-12-08",
+      "pipeline_tag": "audio-text-to-text",
+      "tags": [
+        "vllm",
+        "safetensors",
+        "ultravox",
+        "duplexjev",
+        "speech-to-decision",
+        "full-duplex",
+        "paralinguistics",
+        "prosody",
+        "turn-detection",
+        "multilingual",
+        "speech-llm",
+        "audio-text-to-text",
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "vi",
+        "th",
+        "ar",
+        "ru",
+        "yue",
+        "arxiv:2610.02638",
+        "base_model:Qwen/Qwen3.8-27B",
+        "base_model:finetune:Qwen/Qwen3.8-27B",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "downloads": 89,
+      "likes": 4,
+      "trending_score": 0.0,
+      "library_name": "vllm",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/adventists-ai/DuplexJev-27B",
+      "card_text": "---\nlicense: apache-2.0\nlanguage:\n- zh\n- en\n- ja\n- ko\n- vi\n- th\n- ar\n- ru\n- yue\nlibrary_name: vllm\npipeline_tag: audio-text-to-text\nbase_model:\n- Qwen/Qwen3.8-27B\ntags:\n- duplexjev\n- speech-to-decision\n- full-duplex\n- paralinguistics\n- prosody\n- turn-detection\n- multilingual\n- speech-llm\n- vllm\n---\n\n# DuplexJev-27B (v2.0)\n\n**Raw speech in, typed decisions out.** Has the user finished? Which word did they stress? Are they annoyed, laughing,\nwhispering? DuplexJev answers each question as a single-token distribution, with no transcription and no decoding, and\nmany questions about the same clip share one forward pass. It is the hearing layer for full-duplex voice agents.\n\n**v2.0 is a new generation**: a 27B hybrid backbone that hears more than our previous 32B, on one 80 GB GPU, now under\n**Apache-2.0**.\n\n<p>\n<a href=\"https://github.com/adventists-ai/duplexjev\"><img src=\"https://img.shields.io/badge/GitHub-duplexjev-181717?logo=github\" alt=\"GitHub\"></a>\n<a href=\"https://arxiv.org/abs/2610.02638\"><img src=\"https://img.shields.io/badge/arXiv-2610.02638-b31b1b\" alt=\"arXiv\"></a>\n<a href=\"https://pypi.org/project/duplexjev-vllm/\"><img src=\"https://img.shields.io/pypi/v/duplexjev-vllm?label=duplexjev-vllm\" alt=\"duplexjev-vllm\"></a>\n<a href=\"https://www.modelscope.cn/models/AdventistsAI/DuplexJev-27B\"><img src=\"https://img.shields.io/badge/ModelScope-mirror-624aff\" alt=\"ModelScope\"></a>\n<a href=\"https://huggingface.co/collections/adventists-ai/duplexjev-6acc69e95e4fc69acd09adaf\"><img src=\"https://img.shields.io/badge/%F0%9F%A4%97-DuplexJev%20family-yellow\" alt=\"Collection\"></a>\n</p>\n\n![DuplexJev-27B v2.0 vs DuplexJev-32B-Para v1.5](assets/duplexjev_v2_vs_v15.png)\n\n## Quick start\n\n```bash\npip install \"vllm[audio]>=0.29\" \"duplexjev-vllm>=0.5\" duplexjev\nhf download adventists-ai/DuplexJev-27B --local-dir DuplexJev-27B\nvllm serve ./DuplexJev-27B --max-model-len 4096 \\\n  --chat-template ./DuplexJev-27B/chat_template_cowork.jinja --chat-template-content-format string\nduplexjev quick call.wav --vllm http://localhost:8000/v1   # turn, gender, emotion, … in one call\n```\n\nWrite your own decision as one line of text (a question + options); see [writing questions](https://github.com/adventists-ai/duplexjev/blob/main/docs/questions.md).\n\n## v2.0 vs the previous generation\n\nSame harness and test items for both columns (single-token readout, PyTorch; % correct unless marked).\n\n| | 32B-Para v1.5 | **27B v2.0** |\n|---|---:|---:|\n| gender / emotion (800 each) | 93.0 / 89.0 | **98.0 / 89.6** |\n| Easy-Turn* | 95.3 | **95.8** |\n| **meaning from stress**: StressTest / StressPresso | 85.3 / 89.1 | **86.7 / 90.6** |\n| DEBATE held-out (zh): stress / pause | 90.7 / 81.4 | **96.0 / 86.1** |\n| neutral speech → \"no word is stressed\": zh / en / en-synthetic | 98.0 / 77.9 / 98.1 | **99.7 / 92.0 / 98.9** |\n| minimal pairs (zh): neutral / stressed | 92.9 / 37.4 | **97.1 / 47.3** |\n| MSPB, all six prosody tasks (160 items) | 71.3 | **91.9** |\n| EMO-pack, mean of CREMA-D / ESD-en / ESD-zh | 88.1 | **88.8** |\n| **LISTEN** (EACL 2026), mean of the 4 audio-only conditions, full set | 37.6 | **38.2** |\n| MMSU (5,000 items) | 68.4 † | **75.5** |\n\n- \\* Easy-Turn is in-domain (its training split is in the mix).\n- † v1.3 (the last 32B version measured on the full MMSU set).\n\n## Turn-taking\n\n**LiveKit [eot-bench](https://github.com/livekit/eot-bench)** (validation set, decision 0.2 s into each pause, with the\nassistant's previous message, fast mode, official metrics). False cut-offs when the agent may wait at most\n300 / 600 ms (lower is better):\n\n| | English | Chinese |\n|---|---:|---:|\n| LiveKit Turn Detector v1 | 9.9 / 4.5% | 20.6 / 8.7% |\n| DuplexJev-32B-Para v1.5 | 17.7 / 7.0% | 41.0 / 13.3% |\n| **DuplexJev-27B v2.0** | **16.7 / 7.2%** | **35.0 / 11.7%** |\n| Smart Turn v3.2 | 35.2 / 14.8% | 42.9 / 13.2% |\n\neot-bench audio is not in our training data.\n\n**Pipecat [Smart Turn v3.2](https://huggingface.co/datasets/pipecat-ai/smart-turn-data-v3.2-test) test set**\n(English + Chinese, 8,749 clips, accuracy at threshold 0.5):\n\n| | all | English | Chinese |\n|---|---:|---:|---:|\n| Smart Turn v3.2 | — | 94.7 | 90.5 |\n| DuplexJev-32B-Para v1.5 | 94.4 | — | 94.6 |\n| **DuplexJev-27B v2.0** | **95.1** | **95.2** | **94.6** |\n\nThe Smart Turn v3.2 *training* set is in our training mix, so this is an in-distribution result.\n\n## Talking and reasoning (chat mode)\n\nWith the system prompt below, DuplexJev-27B answers spoken questions in natural speech-ready text and reasons out\nloud before giving a choice. Plain mode (no thinking), 300 sampled items per set, typed input:\n\n| BBH | MMSU | OpenBookQA | IFEval (prompt-level strict) |\n|---:|---:|---:|---:|\n| 78.0 | 74.7 | 89.3 | 63.0 |\n\nRecommended system prompt:\n\n```\nYou are a voice assistant. You hear the user's speech directly, and your reply will be spoken aloud. Talk like a person in conversation, paying attention to the user's emotion. For small talk and simple questions, answer in one or two natural sentences. When the user asks something that needs reasoning, calculation or a choice between options, do not state the answer first: walk through the steps out loud as you work them out, and only at the end give the conclusion as \"So the answer is\" followed by the option letter or word. If the user asks for a particular length, format, language or style, follow it. Write only the words to be spoken: no parenthetical notes, emoji or markdown.\n```\n\n## Serve with vLLM\n\n```bash\npip install \"vllm[audio]>=0.29\" \"duplexjev-vllm>=0.5\"\nhf download adventists-ai/DuplexJev-27B --local-dir DuplexJev-27B\nvllm serve ./DuplexJev-27B --max-model-len 4096 \\\n  --chat-template ./DuplexJev-27B/chat_template_cowork.jinja --chat-template-content-format string\n```\n\nAll numbers on this card were measured with this chat template. ModelScope mirror: `modelscope download --model AdventistsAI/DuplexJev-27B --local_dir DuplexJev-27B`.\n\nThe prompt format is the same as for the 32B models; see\n[`examples/vllm_client.py`](https://github.com/adventists-ai/duplexjev/blob/main/examples/vllm_client.py). Example:\n\n```\nThe user said: <|audio|>\n\nIs there laughter in this audio?\n\nOptions:\nA. Yes\nB. No\n\nAnswer with the letter only.\n```\n\nAlways offer a \"none\" option for stress and non-verbal questions; the model was trained with it.\nAudio is read at its true length (`\"audio_full_length\": true` in `config.json`).\n\n## Limitations\n\n- Non-verbal and emotion training audio is mostly acted; scores on natural conversation are lower.\n- Accent answers describe how someone sounds, not where they are from; do not use them to make decisions about people.\n- Emotion labels come from acted corpora; do not use the outputs to make decisions about individuals.\n- Speaker judgments are coarse and must not be used to identify or verify people.\n- Asked about itself, it may describe abilities (seeing images, speaking) that this checkpoint does not have on its\n  own: it takes speech and text and replies in text.\n\n## License\n\n**Apache-2.0** for the weights in this repository.\n\n- Base models keep their licences: Qwen3.8-27B and Qwen3-ASR-0.6B are Apache-2.0 (Alibaba Cloud). The vision encoder\n  and MTP head of Qwen3.8-27B are not included.\n\n## Citation\n\n```bibtex\n@misc{jin2026duplexjev,\n  title         = {Batched Speech Decisions Without Decoding: Single-Token Supervision Lets a Frozen {LLM} Hear Beyond the Transcript},\n  author        = {Jin, Jie and Ma, Ziyin and Yin, Min and Chen, Jinyu and Song, Haigang and Pang, Zhikun and Zhang, Xiaowen},\n  year          = {2026},\n  eprint        = {2610.02638},\n  archivePrefix = {arXiv},\n  note          = {Submitted to IEEE ICASSP 2027}\n}\n```\n\nBuilt by [Adventists.ai](https://github.com/adventists-ai/duplexjev). Claude (Anthropic) assisted with code.\n",
+      "arxiv_ids": [
+        "2610.02638"
+      ],
+      "datasets": [],
+      "base_models": [
+        "Qwen/Qwen3.8-27B"
+      ],
+      "variants": [],
+      "score": 19,
+      "topic_scores": {
+        "audio_language_models": 14,
+        "audio_understanding_reasoning": 2
+      },
+      "matched_topics": [
+        "Audio & Speech Language Models",
+        "Audio Understanding & Reasoning"
+      ],
+      "reasons": [
+        "Audio & Speech Language Models: speech llm",
+        "model card links an arXiv paper",
+        "Audio Understanding & Reasoning: audio-text (pipeline tag)",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "gradium/phonon-31m-en",
+      "author": "gradium",
+      "created_at": "2026-10-19",
+      "last_modified": "2026-12-08",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "transformers",
+        "safetensors",
+        "gguf",
+        "gradium_phonon_tts",
+        "text-to-audio",
+        "text-to-speech",
+        "tts",
+        "streaming",
+        "on-device",
+        "phonon",
+        "en",
+        "license:apache-2.0",
+        "endpoints_compatible",
+        "region:us"
+      ],
+      "downloads": 435448,
+      "likes": 195,
+      "trending_score": 0.0,
+      "library_name": "transformers",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/gradium/phonon-31m-en",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 18,
+      "topic_scores": {
+        "generative_music_audio": 14,
+        "speech_models": 2
+      },
+      "matched_topics": [
+        "Generative Music & Audio",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-audio",
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag)",
+        "declares license apache-2.0",
+        "community likes 195"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "gradium/phonon-40m-multilingual",
+      "author": "gradium",
+      "created_at": "2026-10-19",
+      "last_modified": "2026-12-08",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "transformers",
+        "safetensors",
+        "gguf",
+        "gradium_phonon_tts",
+        "text-to-audio",
+        "text-to-speech",
+        "tts",
+        "streaming",
+        "on-device",
+        "phonon",
+        "en",
+        "fr",
+        "de",
+        "es",
+        "pt",
+        "license:cc-by-nc-4.0",
+        "endpoints_compatible",
+        "region:us"
+      ],
+      "downloads": 28370,
+      "likes": 159,
+      "trending_score": 0.0,
+      "library_name": "transformers",
+      "license": "cc-by-nc-4.0",
+      "gated": true,
+      "url": "https://huggingface.co/gradium/phonon-40m-multilingual",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 18,
+      "topic_scores": {
+        "generative_music_audio": 14,
+        "speech_models": 2
+      },
+      "matched_topics": [
+        "Generative Music & Audio",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-audio",
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag)",
+        "declares license cc-by-nc-4.0",
+        "community likes 159"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "gradium/phonon-40m-en",
+      "author": "gradium",
+      "created_at": "2026-10-19",
+      "last_modified": "2026-12-08",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "transformers",
+        "safetensors",
+        "gguf",
+        "gradium_phonon_tts",
+        "text-to-audio",
+        "text-to-speech",
+        "tts",
+        "streaming",
+        "on-device",
+        "phonon",
+        "en",
+        "license:cc-by-nc-4.0",
+        "endpoints_compatible",
+        "region:us"
+      ],
+      "downloads": 14643,
+      "likes": 144,
+      "trending_score": 0.0,
+      "library_name": "transformers",
+      "license": "cc-by-nc-4.0",
+      "gated": true,
+      "url": "https://huggingface.co/gradium/phonon-40m-en",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 18,
+      "topic_scores": {
+        "generative_music_audio": 14,
+        "speech_models": 2
+      },
+      "matched_topics": [
+        "Generative Music & Audio",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-audio",
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag)",
+        "declares license cc-by-nc-4.0",
+        "community likes 144"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "gradium/phonon-40m-de",
+      "author": "gradium",
+      "created_at": "2026-10-19",
+      "last_modified": "2026-12-08",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "transformers",
+        "safetensors",
+        "gguf",
+        "gradium_phonon_tts",
+        "text-to-audio",
+        "text-to-speech",
+        "tts",
+        "streaming",
+        "on-device",
+        "phonon",
+        "de",
+        "license:cc-by-nc-4.0",
+        "endpoints_compatible",
+        "region:us"
+      ],
+      "downloads": 92136,
+      "likes": 100,
+      "trending_score": 0.0,
+      "library_name": "transformers",
+      "license": "cc-by-nc-4.0",
+      "gated": true,
+      "url": "https://huggingface.co/gradium/phonon-40m-de",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 18,
+      "topic_scores": {
+        "generative_music_audio": 14,
+        "speech_models": 2
+      },
+      "matched_topics": [
+        "Generative Music & Audio",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-audio",
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag)",
+        "declares license cc-by-nc-4.0",
+        "community likes 100"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "gradium/phonon-40m-fr",
+      "author": "gradium",
+      "created_at": "2026-10-19",
+      "last_modified": "2026-12-08",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "transformers",
+        "safetensors",
+        "gguf",
+        "gradium_phonon_tts",
+        "text-to-audio",
+        "text-to-speech",
+        "tts",
+        "streaming",
+        "on-device",
+        "phonon",
+        "fr",
+        "license:cc-by-nc-4.0",
+        "endpoints_compatible",
+        "region:us"
+      ],
+      "downloads": 25111,
+      "likes": 67,
+      "trending_score": 0.0,
+      "library_name": "transformers",
+      "license": "cc-by-nc-4.0",
+      "gated": true,
+      "url": "https://huggingface.co/gradium/phonon-40m-fr",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 18,
+      "topic_scores": {
+        "generative_music_audio": 14,
+        "speech_models": 2
+      },
+      "matched_topics": [
+        "Generative Music & Audio",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-audio",
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag)",
+        "declares license cc-by-nc-4.0",
+        "community likes 67"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "gradium/phonon-40m-es",
+      "author": "gradium",
+      "created_at": "2026-10-19",
+      "last_modified": "2026-12-08",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "transformers",
+        "safetensors",
+        "gguf",
+        "gradium_phonon_tts",
+        "text-to-audio",
+        "text-to-speech",
+        "tts",
+        "streaming",
+        "on-device",
+        "phonon",
+        "es",
+        "license:cc-by-nc-4.0",
+        "endpoints_compatible",
+        "region:us"
+      ],
+      "downloads": 30384,
+      "likes": 56,
+      "trending_score": 0.0,
+      "library_name": "transformers",
+      "license": "cc-by-nc-4.0",
+      "gated": true,
+      "url": "https://huggingface.co/gradium/phonon-40m-es",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 18,
+      "topic_scores": {
+        "generative_music_audio": 14,
+        "speech_models": 2
+      },
+      "matched_topics": [
+        "Generative Music & Audio",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-audio",
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag)",
+        "declares license cc-by-nc-4.0",
+        "community likes 56"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "gradium/phonon-40m-pt",
+      "author": "gradium",
+      "created_at": "2026-10-19",
+      "last_modified": "2026-12-08",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "transformers",
+        "safetensors",
+        "gguf",
+        "gradium_phonon_tts",
+        "text-to-audio",
+        "text-to-speech",
+        "tts",
+        "streaming",
+        "on-device",
+        "phonon",
+        "pt",
+        "license:cc-by-nc-4.0",
+        "endpoints_compatible",
+        "region:us"
+      ],
+      "downloads": 12763,
+      "likes": 39,
+      "trending_score": 0.0,
+      "library_name": "transformers",
+      "license": "cc-by-nc-4.0",
+      "gated": true,
+      "url": "https://huggingface.co/gradium/phonon-40m-pt",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 18,
+      "topic_scores": {
+        "generative_music_audio": 14,
+        "speech_models": 2
+      },
+      "matched_topics": [
+        "Generative Music & Audio",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-audio",
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag)",
+        "declares license cc-by-nc-4.0",
+        "community likes 39"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "google/magenta-realtime-3",
+      "author": "google",
+      "created_at": "2026-12-07",
+      "last_modified": "2026-12-07",
+      "pipeline_tag": "audio-to-audio",
+      "tags": [
+        "magenta-realtime-3",
+        "tflite",
+        "text-to-audio",
+        "audio-to-audio",
+        "arxiv:2508.04651",
+        "arxiv:2508.05207",
+        "arxiv:2205.01917",
+        "arxiv:2208.12415",
+        "license:cc-by-4.0",
+        "region:us"
+      ],
+      "downloads": 15,
+      "likes": 32,
+      "trending_score": 0.0,
+      "library_name": "magenta-realtime-3",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/google/magenta-realtime-3",
+      "card_text": "",
+      "arxiv_ids": [
+        "2508.04651",
+        "2508.05207",
+        "2205.01917",
+        "2208.12415"
+      ],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 18,
+      "topic_scores": {
+        "generative_music_audio": 14
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-audio",
+        "model card links an arXiv paper",
+        "declares license cc-by-4.0",
+        "community likes 32"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "infosave/VoXtream3-cmf",
+      "author": "infosave",
+      "created_at": "2026-12-08",
+      "last_modified": "2026-12-08",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "cortiq",
+        "cmf",
+        "text-to-speech",
+        "voice-cloning",
+        "zero-shot",
+        "multilingual",
+        "cpu",
+        "af",
+        "am",
+        "as",
+        "az",
+        "ba",
+        "be",
+        "bg",
+        "bn",
+        "bs",
+        "ca",
+        "cs",
+        "cy",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "eu",
+        "fa",
+        "fi",
+        "fr",
+        "ga",
+        "gn",
+        "gu",
+        "hi",
+        "hr",
+        "hu",
+        "hy",
+        "id",
+        "is",
+        "it",
+        "ka",
+        "kk",
+        "kn",
+        "ko",
+        "ku",
+        "ky",
+        "lt",
+        "lv",
+        "mi",
+        "mk",
+        "ml",
+        "mr",
+        "ms",
+        "nb",
+        "ne",
+        "nl",
+        "om",
+        "or",
+        "pa",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sd",
+        "sk",
+        "sl",
+        "sq",
+        "sr",
+        "sv",
+        "sw",
+        "ta",
+        "te",
+        "ti",
+        "tr",
+        "tt",
+        "ug",
+        "uk",
+        "ur",
+        "uz",
+        "vi",
+        "arxiv:2612.07804",
+        "base_model:herimor/voxtream3",
+        "base_model:quantized:herimor/voxtream3",
+        "license:cc-by-nc-4.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "cortiq",
+      "license": "cc-by-nc-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/infosave/VoXtream3-cmf",
+      "card_text": "",
+      "arxiv_ids": [
+        "2612.07804"
+      ],
+      "datasets": [],
+      "base_models": [
+        "herimor/voxtream3"
+      ],
+      "variants": [],
+      "score": 17,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "model card links an arXiv paper",
+        "declares license cc-by-nc-4.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "inseong00/ACMAudio",
+      "author": "inseong00",
+      "created_at": "2026-05-20",
+      "last_modified": "2026-12-08",
+      "pipeline_tag": "text-to-audio",
+      "tags": [
+        "pytorch",
+        "video-to-audio",
+        "audio-generation",
+        "foley",
+        "flow-matching",
+        "aaai2027",
+        "text-to-audio",
+        "arxiv:2612.10648",
+        "license:cc-by-nc-4.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "pytorch",
+      "license": "cc-by-nc-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/inseong00/ACMAudio",
+      "card_text": "",
+      "arxiv_ids": [
+        "2612.10648"
+      ],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 16,
+      "topic_scores": {
+        "generative_music_audio": 13
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: audio generation, text-to-audio (pipeline tag)",
+        "model card links an arXiv paper",
+        "declares license cc-by-nc-4.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "Synapsr/komz-tts-max-v0.1",
+      "author": "Synapsr",
+      "created_at": "2026-12-06",
+      "last_modified": "2026-12-08",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "qwen-tts",
+        "safetensors",
+        "qwen3_tts",
+        "breton",
+        "br",
+        "text-to-speech",
+        "tts",
+        "voice-cloning",
+        "zero-shot-tts",
+        "komz-tts",
+        "qwen3-tts",
+        "dialects",
+        "kltg",
+        "24khz",
+        "fr",
+        "base_model:Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "base_model:finetune:Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "license:apache-2.0",
+        "model-index",
+        "region:us"
+      ],
+      "downloads": 33,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "qwen-tts",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/Synapsr/komz-tts-max-v0.1",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+      ],
+      "variants": [],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "ZhangXinWhut/BiMTokenizer",
+      "author": "ZhangXinWhut",
+      "created_at": "2026-08-26",
+      "last_modified": "2026-12-08",
+      "pipeline_tag": "audio-to-audio",
+      "tags": [
+        "audio",
+        "speech",
+        "neural-audio-codec",
+        "speech-tokenization",
+        "mamba",
+        "librispeech",
+        "emilia",
+        "audio-to-audio",
+        "arxiv:2609.00562",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "downloads": 28,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/ZhangXinWhut/BiMTokenizer",
+      "card_text": "",
+      "arxiv_ids": [
+        "2609.00562"
+      ],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 15,
+      "topic_scores": {
+        "generative_music_audio": 12
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: neural audio codec",
+        "model card links an arXiv paper",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "PolyAI/Dialog-DCN-1-30B-A3B-W4A16",
+      "author": "PolyAI",
+      "created_at": "2026-12-07",
+      "last_modified": "2026-12-08",
+      "pipeline_tag": "audio-classification",
+      "tags": [
+        "transformers",
+        "safetensors",
+        "qwen3_omni_moe",
+        "text-to-audio",
+        "audio",
+        "speech",
+        "decision-model",
+        "decisions",
+        "voice-agents",
+        "qwen3-omni",
+        "gptq",
+        "compressed-tensors",
+        "w4a16",
+        "4-bit",
+        "audio-classification",
+        "base_model:PolyAI/Dialog-DCN-1-30B-A3B",
+        "base_model:quantized:PolyAI/Dialog-DCN-1-30B-A3B",
+        "license:apache-2.0",
+        "endpoints_compatible",
+        "region:us"
+      ],
+      "downloads": 5,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "transformers",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/PolyAI/Dialog-DCN-1-30B-A3B-W4A16",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "PolyAI/Dialog-DCN-1-30B-A3B"
+      ],
+      "variants": [],
+      "score": 15,
+      "topic_scores": {
+        "generative_music_audio": 14
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-audio",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "NidAll/VoXtream3-ComfyUI",
+      "author": "NidAll",
+      "created_at": "2026-12-08",
+      "last_modified": "2026-12-08",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "comfyui",
+        "text-to-speech",
+        "voice-cloning",
+        "multilingual",
+        "voxtream3",
+        "safetensors",
+        "base_model:herimor/voxtream3",
+        "base_model:finetune:herimor/voxtream3",
+        "license:cc-by-nc-4.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "cc-by-nc-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/NidAll/VoXtream3-ComfyUI",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "herimor/voxtream3"
+      ],
+      "variants": [],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license cc-by-nc-4.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "eroq-ai/eroq-voice-one",
+      "author": "eroq-ai",
+      "created_at": "2026-12-08",
+      "last_modified": "2026-12-08",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "eroq",
+        "text-to-speech",
+        "voice-cloning",
+        "expressive-tts",
+        "multilingual",
+        "license:other",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "other",
+      "gated": false,
+      "url": "https://huggingface.co/eroq-ai/eroq-voice-one",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license other"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "RheinMetal/PocketTTS-ZH-6L-ONNX",
+      "author": "RheinMetal",
+      "created_at": "2026-12-08",
+      "last_modified": "2026-12-08",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "onnxruntime",
+        "onnx",
+        "text-to-speech",
+        "mandarin",
+        "voice-cloning",
+        "cpu",
+        "zh",
+        "base_model:hustfyb/PocketTTS-ZH-6L",
+        "base_model:quantized:hustfyb/PocketTTS-ZH-6L",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "onnxruntime",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/RheinMetal/PocketTTS-ZH-6L-ONNX",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "hustfyb/PocketTTS-ZH-6L",
+        "kyutai/pocket-tts"
+      ],
+      "variants": [],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "mradermacher/komz-tts-max-v1-GGUF",
+      "author": "mradermacher",
+      "created_at": "2026-12-08",
+      "last_modified": "2026-12-08",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "transformers",
+        "gguf",
+        "breton",
+        "br",
+        "text-to-speech",
+        "tts",
+        "voice-cloning",
+        "zero-shot-tts",
+        "komz-tts",
+        "qwen3-tts",
+        "dialects",
+        "kltg",
+        "24khz",
+        "fr",
+        "base_model:Synapsr/komz-tts-max-v0.1",
+        "base_model:quantized:Synapsr/komz-tts-max-v0.1",
+        "license:apache-2.0",
+        "endpoints_compatible",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "transformers",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/mradermacher/komz-tts-max-v1-GGUF",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "Synapsr/komz-tts-max-v0.1"
+      ],
+      "variants": [],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "Synapsr/komz-tts-mini-v0.2",
+      "author": "Synapsr",
+      "created_at": "2026-12-06",
+      "last_modified": "2026-12-08",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "pocket-tts",
+        "safetensors",
+        "breton",
+        "br",
+        "text-to-speech",
+        "tts",
+        "voice-cloning",
+        "zero-shot-tts",
+        "komz-tts",
+        "kyutai",
+        "mimi",
+        "cpu",
+        "mobile",
+        "edge",
+        "24khz",
+        "base_model:kyutai/pocket-tts",
+        "base_model:finetune:kyutai/pocket-tts",
+        "license:cc-by-4.0",
+        "model-index",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "pocket-tts",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/Synapsr/komz-tts-mini-v0.2",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "kyutai/pocket-tts"
+      ],
+      "variants": [
+        "Synapsr/komz-tts-mini-v0.1"
+      ],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license cc-by-4.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "akborimranfortest/voicetwin-engine",
+      "author": "akborimranfortest",
+      "created_at": "2026-12-08",
+      "last_modified": "2026-12-08",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "onnxruntime",
+        "onnx",
+        "text-to-speech",
+        "voice-cloning",
+        "onnxruntime-web",
+        "webgpu",
+        "en",
+        "base_model:ResembleAI/chatterbox-turbo-ONNX",
+        "base_model:quantized:ResembleAI/chatterbox-turbo-ONNX",
+        "license:mit",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "onnxruntime",
+      "license": "mit",
+      "gated": false,
+      "url": "https://huggingface.co/akborimranfortest/voicetwin-engine",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "ResembleAI/chatterbox-turbo-ONNX"
+      ],
+      "variants": [],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license mit"
+      ],
+      "is_new": true
+    }
+  ]
+}
