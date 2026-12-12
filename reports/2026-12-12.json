@@ -1,0 +1,1816 @@
+{
+  "generated_at": "2026-12-12",
+  "window_start": "2026-12-05",
+  "source_counts": {
+    "arxiv": 94,
+    "semantic_scholar": 76
+  },
+  "errors": [
+    "Semantic Scholar / Evaluation, Alignment, Safety & Copyright: HTTP Error 429: "
+  ],
+  "papers": [
+    {
+      "source": "arxiv",
+      "source_id": "2612.16135",
+      "title": "AudioMixdown: Specialize with Multi-Reward RL, Then Distill into One Video-to-Audio Generative Model",
+      "abstract": "Reinforcement learning (RL) with reward models improves pretrained image and video generative models, but a general-purpose video-to-audio (V2A) generative model must serve various audio domains that may disagree on what to reward. Some rewards apply to only one audio domain. A shared reward can be valued in opposite directions in different domains. Domains also need different amounts of RL training. We introduce AudioMixdown, a post-training recipe built on this observation and the final video-to-audio model it produces. We train one expert per audio domain from the same pretrained weights, each with diffusion RL on its own mix of general and domain-specific rewards, and keep a checkpoint at its own step. We then distill the domain experts into a single student model by routed on-policy distillation: the student generates its own samples and, at every sampler timestep, matches the velocity of the expert for each sample's domain. In our experiments, the distilled model preserves most of the experts' gains in their domains, resulting in a unified model that improves on the base model in every expert's audio domain. We apply the proposed recipe to AudioX for sound effects, instrument music, and background music video-to-audio generation, exploring an effective recipe to keep RL affordable on the 2.2B-parameter model. The resulting AudioMixdown model improves on its base model on almost every metric in each input mode, including metrics never used as rewards, and outperforms PrismAudio, the prior RL-trained video-to-audio model, on most evaluation metrics.",
+      "authors": [
+        "Sichen Zhu",
+        "Leslie Famularo",
+        "Andrea Fanelli"
+      ],
+      "published": "2026-12-10",
+      "updated": "2026-12-10",
+      "url": "https://arxiv.org/abs/2612.16135",
+      "pdf_url": "https://arxiv.org/pdf/2612.16135v1",
+      "doi": "",
+      "venue": "",
+      "categories": [
+        "cs.CV",
+        "cs.SD"
+      ],
+      "code_urls": [],
+      "sources": [
+        "arxiv",
+        "semantic_scholar"
+      ],
+      "score": 6,
+      "topic_scores": {
+        "generative_music_audio": 5
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: audio generation",
+        "found in multiple academic sources"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.15798",
+      "title": "Beyond the Homogeneity Wall: A System-Level Perspective on Emerging Accelerators for Heterogeneous Agent Serving Clusters",
+      "abstract": "Over the past three years, academic researchers have proposed more than 150 accelerator designs for AI inference, and 48 hardware vendors and startups have announced approximately 500 accelerators. Few studies, however, examine how these accelerators perform in large, interconnected serving systems. We present QuettaSim, a composable framework for cluster-scale LLM serving simulation that enables system-level evaluation of existing and emerging accelerators. QuettaSim extrapolates from a small set of kernel-level measurements to predict end-to-end latency, throughput, power, and cost for realistic multi-turn workloads. It explores parallelization strategies, hierarchical KV caching, PD/AF/PDAF disaggregation, and speculative decoding. We validate QuettaSim using more than 10,000 profiling runs covering 16 device types from five vendors, measurements from a production-scale 96-GPU cluster, and real human-agent traces spanning six task types and multiple modalities, including language, image, video, and speech generation. We then use published specifications to simulate more than 100 types of commercially available and emerging accelerators. Our simulations identify a performance limit for clusters built from a single hardware type today, which we call the homogeneity wall. Heterogeneous deployments can surpass this limit by assigning different devices to the serving stages they execute most efficiently.",
+      "authors": [
+        "Haoran Wu",
+        "Can Xiao",
+        "Hanzhang Shen",
+        "Keran Zheng",
+        "Youhe Jiang",
+        "Zeyu Cao",
+        "Kevin Wong",
+        "Cheuk Hang Lau",
+        "Zhiwen Mo",
+        "Yu Gao",
+        "Songqi Wang",
+        "Jiayi Nie",
+        "Jianyi Cheng",
+        "Robert Mullins",
+        "Ilia Shumailov",
+        "Aaron Zhao"
+      ],
+      "published": "2026-12-09",
+      "updated": "2026-12-09",
+      "url": "https://arxiv.org/abs/2612.15798",
+      "pdf_url": "https://arxiv.org/pdf/2612.15798v1",
+      "doi": "",
+      "venue": "",
+      "categories": [
+        "cs.AR",
+        "cs.DC"
+      ],
+      "code_urls": [],
+      "sources": [
+        "arxiv",
+        "semantic_scholar"
+      ],
+      "score": 6,
+      "topic_scores": {
+        "speech_models": 5
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: speech generation",
+        "found in multiple academic sources"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "semantic_scholar",
+      "source_id": "fe8ac0651a4419d1ff7f8677991df25492e80c3a",
+      "title": "Adaptive Structured Filter Pruning for Lightweight Deepfake Audio Detection",
+      "abstract": "Neural text‐to‐speech, voice conversion, and vocoder synthesis now produce highly convincing audio deepfakes that threaten speaker verification and media forensics systems. Although accurate countermeasures exist, they rely on computationally demanding architectures that limit their deployment in resource‐constrained environments. Generic compression techniques often discard task‐relevant features because they fail to account for the class‐discriminative contribution of individual convolutional filters. To address this limitation, we propose task‐aware adaptive structured filter pruning, a framework for audio deepfake countermeasures that performs data‐driven channel selection. Per‐filter importance is scored using a weighted composite of gradient sensitivity ( α = 0.35), activation variance ( β = 0.3), and discriminative power ( γ = 0.35), followed by reconstruction and recovery fine‐tuning. Because the network operates on spectrograms, retaining filters identified as task‐critical by validation data preserves the spectral structures carrying spoofing artifacts. Results across the ASVspoof 2019, 2021, and In‐the‐Wild datasets demonstrate a 60.7% parameter compression and memory footprint at a structured sparsity level of 40%. This compression incurs only modest degradation in detection accuracy. For example, the equal error rate increases from 10.0% to 12.9% on the ASVspoof 2019 benchmark. These results provide evidence of improved computational efficiency, indicating the potential suitability of the pruned model for resource‐constrained applications.",
+      "authors": [
+        "Naeem Khan",
+        "H. Manzoor",
+        "Ali Javed",
+        "Junaid Mir",
+        "M. Yousaf",
+        "Sajjad Hussain",
+        "A. Zoha"
+      ],
+      "published": "2026-12-09",
+      "updated": "2026-12-09",
+      "url": "https://www.semanticscholar.org/paper/fe8ac0651a4419d1ff7f8677991df25492e80c3a",
+      "pdf_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/aisy.70654",
+      "doi": "10.1002/aisy.70654",
+      "venue": "Advanced Intelligent Systems",
+      "categories": [],
+      "code_urls": [],
+      "sources": [
+        "semantic_scholar"
+      ],
+      "score": 6,
+      "topic_scores": {
+        "evaluation_alignment_safety": 6
+      },
+      "matched_topics": [
+        "Evaluation, Alignment, Safety & Copyright"
+      ],
+      "reasons": [
+        "Evaluation, Alignment, Safety & Copyright: audio deepfake"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "semantic_scholar",
+      "source_id": "72c13e19a6ee9aa91aa7cb92a37f3e2dd0b7f2d1",
+      "title": "A reparação civil por danos morais na era da inteligência artificial: uma análise da responsabilidade por deepfakes e clonagem de voz no ordenamento jurídico brasileiro",
+      "abstract": "This paper aims to analyze the legal grounds for civil liability for moral damages arising from the misuse of deepfakes and voice cloning through artificial intelligence systems within the Brazilian legal system. It starts from the premise that, despite the absence of fully consolidated specific legislation, personality rights, the general civil liability clause of the Civil Code, the Marco Civil da Internet and the General Data Protection Law provide sufficient grounds to support reparation for victims. A qualitative, exploratory and bibliographic methodology is used, through a review of legal doctrine, legislation, case law and scientific articles. The requirements of civil liability applicable to the creator, the disseminator and digital platforms are examined, as well as the impact of the Brazilian Federal Supreme Court's decision on Topic 987 of general repercussion and of the bills currently before Congress. It is concluded that victim protection depends on the systematic coordination of the different existing regulatory microsystems, in a genuine dialogue of sources.",
+      "authors": [
+        "Wagner Diniz dos Santos",
+        "Mayara Ferraz Fonseca",
+        "Isabelle de Quintal"
+      ],
+      "published": "2026-12-09",
+      "updated": "2026-12-09",
+      "url": "https://www.semanticscholar.org/paper/72c13e19a6ee9aa91aa7cb92a37f3e2dd0b7f2d1",
+      "pdf_url": "https://www.periodicos.unc.br/index.php/acaddir/article/download/6483/2840",
+      "doi": "10.24302/acaddir.v8.6483",
+      "venue": "Academia de Direito",
+      "categories": [],
+      "code_urls": [],
+      "sources": [
+        "semantic_scholar"
+      ],
+      "score": 6,
+      "topic_scores": {
+        "speech_models": 6
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: voice cloning"
+      ],
+      "is_new": true
+    }
+  ],
+  "models": [
+    {
+      "repo_id": "ACE-Music/ACE-Music-V1-Flash",
+      "author": "ACE-Music",
+      "created_at": "2026-12-11",
+      "last_modified": "2026-12-11",
+      "pipeline_tag": "text-to-audio",
+      "tags": [
+        "ace-music",
+        "safetensors",
+        "music",
+        "music-generation",
+        "song-generation",
+        "text-to-music",
+        "looped-transformer",
+        "text-to-audio",
+        "en",
+        "zh",
+        "ja",
+        "ko",
+        "es",
+        "pt",
+        "fr",
+        "de",
+        "ru",
+        "it",
+        "th",
+        "vi",
+        "id",
+        "sv",
+        "pl",
+        "ms",
+        "uk",
+        "ro",
+        "tl",
+        "hu",
+        "tr",
+        "da",
+        "cs",
+        "hi",
+        "nl",
+        "sr",
+        "af",
+        "bg",
+        "no",
+        "el",
+        "base_model:Qwen/Qwen3.5-2B-Base",
+        "base_model:finetune:Qwen/Qwen3.5-2B-Base",
+        "license:other",
+        "region:us"
+      ],
+      "downloads": 35,
+      "likes": 270,
+      "trending_score": 0.0,
+      "library_name": "ace-music",
+      "license": "other",
+      "gated": false,
+      "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+      "card_text": "---\nlicense: other\nlicense_name: ace-music-v1-flash-community-license\nlicense_link: LICENSE\nlibrary_name: ace-music\npipeline_tag: text-to-audio\nbase_model: Qwen/Qwen3.5-2B-Base\nlanguage:\n  - en\n  - zh\n  - ja\n  - ko\n  - es\n  - pt\n  - fr\n  - de\n  - ru\n  - it\n  - th\n  - vi\n  - id\n  - sv\n  - pl\n  - ms\n  - uk\n  - ro\n  - tl\n  - hu\n  - tr\n  - da\n  - cs\n  - hi\n  - nl\n  - sr\n  - af\n  - bg\n  - no\n  - el\ntags:\n  - music\n  - music-generation\n  - song-generation\n  - text-to-music\n  - looped-transformer\n---\n\n<p align=\"center\"><img src=\"assets/flash-logo.jpg\" alt=\"ACE Music v1 Flash\" width=\"160\"></p>\n<h1 align=\"center\">ACE Music V1 Flash</h1>\n<h3 align=\"center\">Loop Is All You Need for SOTA Music Generation</h3>\n<p align=\"center\">\n    <a href=\"https://github.com/ACE-Music/ACE-Music-V1-Flash\"><img src=\"https://img.shields.io/badge/GitHub-code-181717?logo=github&logoColor=white\" alt=\"GitHub\"></a>\n    <a href=\"https://huggingface.co/spaces/ACE-Music/ACE-Music-V1-Flash\"><img src=\"https://img.shields.io/badge/Hugging%20Face-Space-FFD21E?logo=huggingface&logoColor=black\" alt=\"Hugging Face Space\"></a>\n    <a href=\"https://acemusic.ai\"><img src=\"https://img.shields.io/badge/ACE%20Music-acemusic.ai-111111\" alt=\"ACE Music\"></a>\n    <a href=\"https://acemusic.ai/acemusic-v1-flash/\"><img src=\"https://img.shields.io/badge/Project-page-2EA44F\" alt=\"Project page\"></a>\n    <a href=\"https://modelscope.cn/models/acemusic/ACE-Music-V1-Flash\"><img src=\"https://img.shields.io/badge/ModelScope-model-624AFF?logo=modelscope&logoColor=white\" alt=\"ModelScope\"></a>\n    <a href=\"https://discord.gg/PeWDxrkdj7\"><img src=\"https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white\" alt=\"Discord\"></a>\n</p>\n\n**ACE Music v1 Flash** is the edition of ACE Music v1 trained specifically for local inference; ACE Music v1 is ranked first on [AA](https://artificialanalysis.ai/music/leaderboard/vocals). Flash combines fast inference with the highest scores for song quality and prompt adherence among the open-weight models we compared on [WSB](https://huggingface.co/datasets/m-a-p/WildSongBench) and [ASB](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/RESULTS.md#ace-song-bench-asb). It is built on [Qwen3.5 2B](https://huggingface.co/Qwen/Qwen3.5-2B-Base) modified into a **looped transformer**, and it streams whole songs on your own machine faster than they play. This repository holds the weights; the program that runs them is in the [code repository](https://github.com/ACE-Music/ACE-Music-V1-Flash). To try it without installing anything, go to [acemusic.ai](https://acemusic.ai/acemusic-v1-flash/).\n\n<p align=\"center\">\n  <img src=\"assets/overview.png\" alt=\"WildSongBench overall index against time to first audio for eleven systems: Flash is the fastest, and every system except Mureka 9 is both slower and lower\" width=\"56%\">\n  <a href=\"https://artificialanalysis.ai/music/leaderboard/vocals\"><img src=\"assets/aa-vocal-leaderboard.png\" alt=\"Artificial Analysis vocal leaderboard, 3 December 2026: the hosted ACE Music v1 is first with Elo 1158\" width=\"41%\"></a>\n</p>\n\n- 🎤 **A whole song from one prompt.** Up to 10 minutes of 48 kHz stereo, sung in 30 languages or instrumental, from a description and optional lyrics.\n- ⚡ **You hear it while it is written.** First audio after 4.4 s on an RTX 5090 and 10.7 s on an M5 Max; a 3 min 40 s song is finished in 55 s.\n- 💻 **Your hardware is enough.** Apple silicon, NVIDIA, AMD, Vulkan or CPU, down to an 8 GB laptop GPU.\n- 🎼 **The score is yours to edit.** Flash can write melody and chords in ABC notation first, follow your changes, and cover a song you give it.\n- 🧰 **One program for every use.** `acemusic` is a desktop app, a web page, a command line, a background service with an HTTP API, and an agent skill.\n\n## Quick start\n\n**Download the app.** The [latest release](https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest) has installers for macOS, Windows and Linux. The first launch picks the configuration for your GPU and downloads the models from this repository.\n\n**Or install from a terminal.** One line installs the program, its Python environment and the models for your GPU:\n\n```sh\ncurl -fsSL https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest/download/install.sh | sh    # macOS (Apple silicon), Linux (x86-64)\n```\n\n```powershell\nirm https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest/download/install.ps1 | iex         # Windows\n```\n\nThen make a song from one of the 200 built-in examples, or from your own description:\n\n```sh\nacemusic run --example 009 -o duet.flac\nacemusic run \"your description of the song\" --lyrics-file lyrics.txt -o song.flac\n```\n\nThe first run starts a background service. Open http://127.0.0.1:23765 for the page: it plays the song as it arrives, shows its score and keeps every version. The [install guide](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/INSTALL.md) covers what each machine needs (about 13 GB of disk, from 8 GB of GPU memory) and installing from source.\n\n## Evaluation\n\n<p align=\"center\">\n  <img src=\"assets/quality.svg\" alt=\"SongBench mean on WildSongBench for ten open-weight models: Flash is highest at 6.582, then YuE2 at 6.494\" width=\"49%\">\n  <img src=\"assets/control.svg\" alt=\"Q3O prompt adherence on WildSongBench for ten open-weight models: Flash is highest at 4.791, then YuE2 at 4.682\" width=\"49%\">\n</p>\n\n- **Overall.** On WildSongBench, Flash has the fastest first audio and the highest overall index of any open-weight model: 83.28, averaging the quality and text-alignment indices computed as in the YuE2 paper. Only Mureka 9 scores higher (83.94), and it takes 16 s to start.\n- **Quality.** On WildSongBench, the benchmark of the YuE2 paper, Flash has the highest SongBench score of the open-weight models: 6.582, ahead of YuE2 at 6.494.\n- **Control.** Flash also follows its prompt most closely: 4.791 on Q3O, where Qwen3-Omni rates how well each song matches its description. No system in the YuE2 paper's tables, hosted or open, scores higher.\n- **Speed.** Every machine we measured writes a song faster than it plays, from 8 times faster on an RTX 5090 to 1.2 times on a 16 GB Radeon.\n\n**WildSongBench, 192 prompts** (94 Chinese, 98 English). Each model gets only the description and the lyrics; two songs per prompt, and the one with the lower phoneme error rate is scored, as in the YuE2 paper.\n\n| Model | SongBench mus. | SongBench mean | SongEval mean | PQ | MuLan | AllMusicCaps | Q3O | PER ↓ |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| Flash | **5.743** | **6.582** | **4.291** | 8.205 | 0.449 | **0.433** | **4.791** | 0.0949 |\n| Flash, with score | 5.659 | 6.517 | 4.273 | 8.218 | 0.452 | 0.431 | 4.729 | **0.0812** |\n| YuE2, with score | 5.652 | 6.494 | 4.235 | **8.285** | **0.496** | 0.419 | 4.682 | 0.0830 |\n\n[Results](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/RESULTS.md) has every table, including ACE Song Bench and all rows of the YuE2 paper. [Reproduce the results](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/REPRODUCE.md) lists the prompts, seeds and scorers.\n\n## Architecture\n\n**The looped transformer.** The language model is Qwen3.5 2B with its 24 layers used as 32, in the prelude–recurrent block–coda layout of Towards Looped Models Done Right. The middle 8 layers, the recurrent block, run twice per token by default; the same weights support one, two or three passes. Flash gets the depth of a larger model for the weights and memory of a smaller one, which is what lets it run on a laptop.\n\n<p align=\"center\"><img src=\"assets/loop.svg\" alt=\"One token passes the eight prelude layers, the eight recurrent-block layers twice, and the eight coda layers\" width=\"100%\"></p>\n\n**From a prompt to audio.** Three models run in a chain, and the audio is streamed while the song is still being written:\n\n- **The looped language model** writes a plan, an optional score in ABC notation, then 25 music tokens per second.\n- **DSpark**, a draft model, proposes several tokens at once; the language model keeps the ones it would have sampled.\n- **A 2B DiT and a convolutional decoder** turn tokens into audio one 30.72 s window at a time.\n\n<p align=\"center\"><img src=\"assets/pipeline.svg\" alt=\"Description and lyrics pass the language model, the DiT and the audio decoder; streamed windows overlap\" width=\"100%\"></p>\n\n[How it works](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/HOW_IT_WORKS.md) has the details.\n\n## Model files\n\nThis repository is laid out as the models folder the `acemusic` program reads, so a download can be passed to it as `--models` directly. `config.json` at the top lists the folders and what each one is for.\n\n| Folder | Contents | Used by | Size |\n| --- | --- | --- | --- |\n| `lm/` | Language model (BF16), tokenizer and loop weights | Apple silicon (MLX quantizes it as it loads), AMD, NVIDIA with 24 GB or more | 3.9 GB |\n| `lm-int8/` | The same language model with INT8 weights (group size 32) | vLLM on GPUs with 10 to 20 GB | 2.6 GB |\n| `lm-int4/` | The same language model with INT4 weights (group size 32) | vLLM on GPUs with 8 GB or less | 1.9 GB |\n| `lm-fp8/` | The same language model with FP8 weights | 8 GB RTX 40 series (vLLM) | 2.6 GB |\n| `lm-mxfp8/` | The same language model with MXFP8 weights | 8 GB RTX 50 series (vLLM) | 2.6 GB |\n| `drafter/` | Five-layer DSpark draft model that speeds up the language model | Apple silicon; optional on NVIDIA | 3.1 GB |\n| `dit/` | DiT weights, config and text tokenizer | every configuration | 5.9 GB |\n| `decoder/` | Audio decoder weights and description | every configuration | 0.8 GB |\n\nOne language-model folder is enough. The DiT and the decoder are shared by every precision. `acemusic` picks the precision that fits the GPU and falls back to another installed one when the one it wants is missing. The [service guide](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/skills/acemusic/references/service.md#launch-configuration-chosen-for-the-gpu) has the full table.\n\n## Download\n\nThe installer and the app download the models for you. To fetch only what this computer's configuration loads, run:\n\n```sh\nacemusic download\n```\n\nWith the Hugging Face CLI, everything:\n\n```sh\nhf download ACE-Music/ACE-Music-V1-Flash --local-dir models\n```\n\nor only what one configuration needs, for example INT4 on a smaller NVIDIA GPU:\n\n```sh\nhf download ACE-Music/ACE-Music-V1-Flash --local-dir models --include config.json \"lm-int4/*\" \"dit/*\" \"decoder/*\"\n```\n\nThen start the service on that folder:\n\n```sh\nacemusic service start --models ./models\n```\n\nOn NVIDIA, drafting is optional: `acemusic setup --with-drafter` prepares the draft model for the installed language model and enables it at the next service start.\n\n## License\n\nThe weights are released under the [ACE Music v1 Flash Community License Agreement](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE). The language model is derived from Qwen3.5-2B-Base, licensed under the [Apache License 2.0](LICENSE-APACHE-2.0.txt); see Exhibit B of the license. The code in the [code repository](https://github.com/ACE-Music/ACE-Music-V1-Flash) is licensed under the Apache License 2.0.\n\n## Citation\n\n```BibTeX\n@misc{acemusic2026flash,\n\ttitle={ACE Music v1 Flash: Loop Is All You Need for SOTA Music Generation},\n\tauthor={Junmin Gong, Yulin Song, Wenxiao Zhao, Sen Wang, Shengyuan Xu, Jing Guo, Ruibin Yuan, Junyan Jiang},\n\thowpublished={\\url{https://github.com/ACE-Music/ACE-Music-V1-Flash}},\n\tyear={2026},\n\tnote={GitHub repository}\n}\n```\n\nFlash builds on looped transformers, Qwen3.5, DSpark, YuE2, εar-VAE2, SheetSage2, ACE-Step 1.5 and others: see [Acknowledgements and third-party code](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/ACKNOWLEDGEMENTS.md).\n",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "Qwen/Qwen3.5-2B-Base"
+      ],
+      "variants": [],
+      "score": 43,
+      "topic_scores": {
+        "generative_music_audio": 41
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-music, text to music, music generation",
+        "declares license other",
+        "community likes 270"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "mlx-community/ACE-Music-V1-Flash-8bit",
+      "author": "mlx-community",
+      "created_at": "2026-12-12",
+      "last_modified": "2026-12-12",
+      "pipeline_tag": "text-to-audio",
+      "tags": [
+        "mlx",
+        "safetensors",
+        "apple-silicon",
+        "quantized",
+        "8-bit",
+        "music",
+        "music-generation",
+        "song-generation",
+        "text-to-music",
+        "ace-music",
+        "text-to-audio",
+        "en",
+        "zh",
+        "ja",
+        "ko",
+        "es",
+        "pt",
+        "fr",
+        "de",
+        "ru",
+        "it",
+        "th",
+        "vi",
+        "id",
+        "sv",
+        "pl",
+        "ms",
+        "uk",
+        "ro",
+        "tl",
+        "hu",
+        "tr",
+        "da",
+        "cs",
+        "hi",
+        "nl",
+        "sr",
+        "af",
+        "bg",
+        "no",
+        "el",
+        "base_model:ACE-Music/ACE-Music-V1-Flash",
+        "base_model:quantized:ACE-Music/ACE-Music-V1-Flash",
+        "license:other",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 1,
+      "trending_score": 0.0,
+      "library_name": "mlx",
+      "license": "other",
+      "gated": false,
+      "url": "https://huggingface.co/mlx-community/ACE-Music-V1-Flash-8bit",
+      "card_text": "---\nlicense: other\nlicense_name: ace-music-v1-flash-community-license\nlicense_link: LICENSE\nlibrary_name: mlx\npipeline_tag: text-to-audio\nbase_model: ACE-Music/ACE-Music-V1-Flash\nbase_model_relation: quantized\nlanguage:\n  - en\n  - zh\n  - ja\n  - ko\n  - es\n  - pt\n  - fr\n  - de\n  - ru\n  - it\n  - th\n  - vi\n  - id\n  - sv\n  - pl\n  - ms\n  - uk\n  - ro\n  - tl\n  - hu\n  - tr\n  - da\n  - cs\n  - hi\n  - nl\n  - sr\n  - af\n  - bg\n  - no\n  - el\ntags:\n  - mlx\n  - apple-silicon\n  - quantized\n  - 8-bit\n  - music\n  - music-generation\n  - song-generation\n  - text-to-music\n  - ace-music\n---\n\n# ACE Music v1 Flash · MLX 8-bit\n\nBased on **[ACE Music](https://acemusic.ai) v1 Flash** ([ACE-Music/ACE-Music-V1-Flash](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash)), the open-weight song model from [acemusic.ai](https://acemusic.ai).\n\nThis repository is a models folder for Apple silicon, read by the official\n[`acemusic`](https://github.com/ACE-Music/ACE-Music-V1-Flash) program's MLX backend. Its language model is already\nquantized to 8 bits. The official folder ships that model in BF16 and `acemusic` quantizes it every time it\nloads. This copy is quantized once, with the same MLX call `acemusic` runs (`nn.quantize`, affine, group size 64),\nso the songs come out identical. What changes is the download: 1.8 GB less for the same songs.\n\nThis is an unofficial conversion. It is not made, endorsed or validated by ACE Music / TimeDomain, Inc.\n\n| | This repo | Official folder, quantized on load |\n| --- | --- | --- |\n| Language model (`lm/`) | 2.11 GB, 8-bit | 3.93 GB, BF16 |\n| Everything the Mac loads (`lm`, `drafter`, `dit`, `decoder`) | 11.9 GB | 13.7 GB |\n| Song from the same prompt and seed | bit-identical | reference |\n\nPeak memory while loading doesn't change in the default setup: the BF16 drafter, which `acemusic` quantizes as it\nloads, sets the peak (6.47 GiB with either folder). With drafting turned off (`--draft-text 0\n--draft-music 0`), the language model alone peaks at 2.13 GiB here, against 4.23 GiB when it is\nquantized on load. Load time is the same, about 2 s.\n\n`drafter/`, `dit/` and `decoder/` are unchanged copies of the official files, and so is the top-level\n`config.json`, whose component list describes the official repository. `acemusic` quantizes the DSpark\ndrafter to the language model's width as it loads, and its loader reads only the BF16 drafter, so that folder\ncan't be pre-quantized without changing `acemusic`. The 4-bit version is\n[mlx-community/ACE-Music-V1-Flash-4bit](https://huggingface.co/mlx-community/ACE-Music-V1-Flash-4bit).\n\n## Use\n\nInstall `acemusic` from source with the MLX extra\n([install guide](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/INSTALL.md)), download this folder\nand generate a song:\n\n```sh\ngit clone https://github.com/ACE-Music/ACE-Music-V1-Flash && cd ACE-Music-V1-Flash\nuv sync --extra mlx\nhf download mlx-community/ACE-Music-V1-Flash-8bit --local-dir models-mlx-8bit\n\nuv run python -m acemusic.generate --models models-mlx-8bit --bits 8 \\\n  --caption \"Upbeat indie pop song with bright guitars and a female vocal\" \\\n  --lyrics $'[verse]\\nSunlight on the harbor, waves are rolling in\\n[chorus]\\nSing it loud tonight, let the summer begin' \\\n  --duration 30 --seed 7 --out runs\n```\n\nThe song is written to `runs/<session>/music.wav`, 48 kHz stereo. An installed `acemusic` program takes the same\nfolder: `acemusic service start --models models-mlx-8bit --backend mlx --bits 8`. That command wasn't\ntested here.\n\n**Pass `--bits 8`.** The weights are already 8-bit, so another `--bits` value can't change them. The\nlanguage model stays at 8 bits, but `acemusic` would report and use the other width for the drafter.\n\n## How it was checked\n\nConverted from `ACE-Music/ACE-Music-V1-Flash` at revision `5d871e9` and tested with `acemusic` at commit\n`54cc099`, MLX 0.32.5, mlx-lm 0.32.2 and mlx-dspark 0.21.3, on an Apple M4 Pro with 64 GB.\n\n- **Weights.** The language model was loaded through `acemusic`'s own runtime twice: from the official BF16\n  folder, quantized on load, and from this folder. All 924 parameters were equal, and so were the logits of a\n  forward pass.\n- **Songs.** `python -m acemusic.generate` with the command above, from both folders: the same 739 music\n  tokens and a byte-identical 29.6 s `audio.f32` and `music.wav`.\n\nThe conversion script quantizes the stock mlx-lm Qwen3.5 model (24 physical layers, before `acemusic` expands it\ninto the looped layout) and copies every other file unchanged. MLX's quantization kernels can change between\nreleases, so another MLX version may not reproduce these exact bytes.\n\n## License\n\nACE Music v1 Flash is licensed under the [ACE Music v1 Flash Community License Agreement](LICENSE), Copyright\n© 2026 TimeDomain, Inc. All Rights Reserved. These converted weights are a Model Derivative under that agreement\nand are distributed under the same agreement, with its Acceptable Use Policy (Exhibit A). See [NOTICE](NOTICE) for\nthe files that were modified. The language model is derived from Qwen3.5-2B-Base, licensed under the\n[Apache License 2.0](LICENSE-APACHE-2.0.txt).\n\nA product or service built on these weights must show \"ACE Music\" linked to https://acemusic.ai, as Section 3\nof the license describes. Offering music generation as a service needs a separate license from ACE Music\n(Section 4.3).\n\n## Citation\n\n```BibTeX\n@misc{acemusic2026flash,\n\ttitle={ACE Music v1 Flash: Loop Is All You Need for SOTA Music Generation},\n\tauthor={Junmin Gong, Yulin Song, Wenxiao Zhao, Sen Wang, Shengyuan Xu, Jing Guo, Ruibin Yuan, Junyan Jiang},\n\thowpublished={\\url{https://github.com/ACE-Music/ACE-Music-V1-Flash}},\n\tyear={2026},\n\tnote={GitHub repository}\n}\n```\n",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "ACE-Music/ACE-Music-V1-Flash"
+      ],
+      "variants": [
+        "mlx-community/ACE-Music-V1-Flash-4bit"
+      ],
+      "score": 42,
+      "topic_scores": {
+        "generative_music_audio": 41
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-music, text to music, music generation",
+        "declares license other"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "cguldogan/ACE-Music-V1-Flash-MLX-8bit",
+      "author": "cguldogan",
+      "created_at": "2026-12-12",
+      "last_modified": "2026-12-12",
+      "pipeline_tag": "text-to-audio",
+      "tags": [
+        "mlx",
+        "safetensors",
+        "apple-silicon",
+        "quantized",
+        "8-bit",
+        "music",
+        "music-generation",
+        "song-generation",
+        "text-to-music",
+        "ace-music",
+        "text-to-audio",
+        "en",
+        "zh",
+        "ja",
+        "ko",
+        "es",
+        "pt",
+        "fr",
+        "de",
+        "ru",
+        "it",
+        "th",
+        "vi",
+        "id",
+        "sv",
+        "pl",
+        "ms",
+        "uk",
+        "ro",
+        "tl",
+        "hu",
+        "tr",
+        "da",
+        "cs",
+        "hi",
+        "nl",
+        "sr",
+        "af",
+        "bg",
+        "no",
+        "el",
+        "base_model:ACE-Music/ACE-Music-V1-Flash",
+        "base_model:quantized:ACE-Music/ACE-Music-V1-Flash",
+        "license:other",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "mlx",
+      "license": "other",
+      "gated": false,
+      "url": "https://huggingface.co/cguldogan/ACE-Music-V1-Flash-MLX-8bit",
+      "card_text": "---\nlicense: other\nlicense_name: ace-music-v1-flash-community-license\nlicense_link: LICENSE\nlibrary_name: mlx\npipeline_tag: text-to-audio\nbase_model: ACE-Music/ACE-Music-V1-Flash\nbase_model_relation: quantized\nlanguage:\n  - en\n  - zh\n  - ja\n  - ko\n  - es\n  - pt\n  - fr\n  - de\n  - ru\n  - it\n  - th\n  - vi\n  - id\n  - sv\n  - pl\n  - ms\n  - uk\n  - ro\n  - tl\n  - hu\n  - tr\n  - da\n  - cs\n  - hi\n  - nl\n  - sr\n  - af\n  - bg\n  - no\n  - el\ntags:\n  - mlx\n  - apple-silicon\n  - quantized\n  - 8-bit\n  - music\n  - music-generation\n  - song-generation\n  - text-to-music\n  - ace-music\n---\n\n# ACE Music v1 Flash · MLX 8-bit\n\nBased on **[ACE Music](https://acemusic.ai) v1 Flash** ([ACE-Music/ACE-Music-V1-Flash](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash)), the open-weight song model from [acemusic.ai](https://acemusic.ai).\n\nThis repository is a models folder for Apple silicon, read by the official\n[`acemusic`](https://github.com/ACE-Music/ACE-Music-V1-Flash) program's MLX backend. Its language model is already\nquantized to 8 bits. The official folder ships that model in BF16 and `acemusic` quantizes it every time it\nloads. This copy is quantized once, with the same MLX call `acemusic` runs (`nn.quantize`, affine, group size 64),\nso the songs come out identical. What changes is the download: 1.8 GB less for the same songs.\n\nThis is an unofficial conversion. It is not made, endorsed or validated by ACE Music / TimeDomain, Inc.\n\n| | This repo | Official folder, quantized on load |\n| --- | --- | --- |\n| Language model (`lm/`) | 2.11 GB, 8-bit | 3.93 GB, BF16 |\n| Everything the Mac loads (`lm`, `drafter`, `dit`, `decoder`) | 11.9 GB | 13.7 GB |\n| Song from the same prompt and seed | bit-identical | reference |\n\nPeak memory while loading doesn't change in the default setup: the BF16 drafter, which `acemusic` quantizes as it\nloads, sets the peak (6.47 GiB with either folder). With drafting turned off (`--draft-text 0\n--draft-music 0`), the language model alone peaks at 2.13 GiB here, against 4.23 GiB when it is\nquantized on load. Load time is the same, about 2 s.\n\n`drafter/`, `dit/` and `decoder/` are unchanged copies of the official files, and so is the top-level\n`config.json`, whose component list describes the official repository. `acemusic` quantizes the DSpark\ndrafter to the language model's width as it loads, and its loader reads only the BF16 drafter, so that folder\ncan't be pre-quantized without changing `acemusic`. The 4-bit version is\n[cguldogan/ACE-Music-V1-Flash-MLX-4bit](https://huggingface.co/cguldogan/ACE-Music-V1-Flash-MLX-4bit).\n\n## Use\n\nInstall `acemusic` from source with the MLX extra\n([install guide](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/INSTALL.md)), download this folder\nand generate a song:\n\n```sh\ngit clone https://github.com/ACE-Music/ACE-Music-V1-Flash && cd ACE-Music-V1-Flash\nuv sync --extra mlx\nhf download cguldogan/ACE-Music-V1-Flash-MLX-8bit --local-dir models-mlx-8bit\n\nuv run python -m acemusic.generate --models models-mlx-8bit --bits 8 \\\n  --caption \"Upbeat indie pop song with bright guitars and a female vocal\" \\\n  --lyrics $'[verse]\\nSunlight on the harbor, waves are rolling in\\n[chorus]\\nSing it loud tonight, let the summer begin' \\\n  --duration 30 --seed 7 --out runs\n```\n\nThe song is written to `runs/<session>/music.wav`, 48 kHz stereo. An installed `acemusic` program takes the same\nfolder: `acemusic service start --models models-mlx-8bit --backend mlx --bits 8`. That command wasn't\ntested here.\n\n**Pass `--bits 8`.** The weights are already 8-bit, so another `--bits` value can't change them. The\nlanguage model stays at 8 bits, but `acemusic` would report and use the other width for the drafter.\n\n## How it was checked\n\nConverted from `ACE-Music/ACE-Music-V1-Flash` at revision `5d871e9` and tested with `acemusic` at commit\n`54cc099`, MLX 0.32.5, mlx-lm 0.32.2 and mlx-dspark 0.21.3, on an Apple M4 Pro with 64 GB.\n\n- **Weights.** The language model was loaded through `acemusic`'s own runtime twice: from the official BF16\n  folder, quantized on load, and from this folder. All 924 parameters were equal, and so were the logits of a\n  forward pass.\n- **Songs.** `python -m acemusic.generate` with the command above, from both folders: the same 739 music\n  tokens and a byte-identical 29.6 s `audio.f32` and `music.wav`.\n\nThe conversion script quantizes the stock mlx-lm Qwen3.5 model (24 physical layers, before `acemusic` expands it\ninto the looped layout) and copies every other file unchanged. MLX's quantization kernels can change between\nreleases, so another MLX version may not reproduce these exact bytes.\n\n## License\n\nACE Music v1 Flash is licensed under the [ACE Music v1 Flash Community License Agreement](LICENSE), Copyright\n© 2026 TimeDomain, Inc. All Rights Reserved. These converted weights are a Model Derivative under that agreement\nand are distributed under the same agreement, with its Acceptable Use Policy (Exhibit A). See [NOTICE](NOTICE) for\nthe files that were modified. The language model is derived from Qwen3.5-2B-Base, licensed under the\n[Apache License 2.0](LICENSE-APACHE-2.0.txt).\n\nA product or service built on these weights must show \"ACE Music\" linked to https://acemusic.ai, as Section 3\nof the license describes. Offering music generation as a service needs a separate license from ACE Music\n(Section 4.3).\n\n## Citation\n\n```BibTeX\n@misc{acemusic2026flash,\n\ttitle={ACE Music v1 Flash: Loop Is All You Need for SOTA Music Generation},\n\tauthor={Junmin Gong, Yulin Song, Wenxiao Zhao, Sen Wang, Shengyuan Xu, Jing Guo, Ruibin Yuan, Junyan Jiang},\n\thowpublished={\\url{https://github.com/ACE-Music/ACE-Music-V1-Flash}},\n\tyear={2026},\n\tnote={GitHub repository}\n}\n```\n",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "ACE-Music/ACE-Music-V1-Flash"
+      ],
+      "variants": [
+        "cguldogan/ACE-Music-V1-Flash-MLX-4bit"
+      ],
+      "score": 42,
+      "topic_scores": {
+        "generative_music_audio": 41
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-music, text to music, music generation",
+        "declares license other"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "suryatmodulus/ACE-Music-V1-Flash",
+      "author": "suryatmodulus",
+      "created_at": "2026-12-11",
+      "last_modified": "2026-12-11",
+      "pipeline_tag": "text-to-audio",
+      "tags": [
+        "ace-music",
+        "safetensors",
+        "music",
+        "music-generation",
+        "song-generation",
+        "text-to-music",
+        "looped-transformer",
+        "text-to-audio",
+        "en",
+        "zh",
+        "ja",
+        "ko",
+        "es",
+        "pt",
+        "fr",
+        "de",
+        "ru",
+        "it",
+        "th",
+        "vi",
+        "id",
+        "sv",
+        "pl",
+        "ms",
+        "uk",
+        "ro",
+        "tl",
+        "hu",
+        "tr",
+        "da",
+        "cs",
+        "hi",
+        "nl",
+        "sr",
+        "af",
+        "bg",
+        "no",
+        "el",
+        "base_model:Qwen/Qwen3.5-2B-Base",
+        "base_model:finetune:Qwen/Qwen3.5-2B-Base",
+        "license:other",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 1,
+      "trending_score": 0.0,
+      "library_name": "ace-music",
+      "license": "other",
+      "gated": false,
+      "url": "https://huggingface.co/suryatmodulus/ACE-Music-V1-Flash",
+      "card_text": "---\nlicense: other\nlicense_name: ace-music-v1-flash-community-license\nlicense_link: LICENSE\nlibrary_name: ace-music\npipeline_tag: text-to-audio\nbase_model: Qwen/Qwen3.5-2B-Base\nlanguage:\n  - en\n  - zh\n  - ja\n  - ko\n  - es\n  - pt\n  - fr\n  - de\n  - ru\n  - it\n  - th\n  - vi\n  - id\n  - sv\n  - pl\n  - ms\n  - uk\n  - ro\n  - tl\n  - hu\n  - tr\n  - da\n  - cs\n  - hi\n  - nl\n  - sr\n  - af\n  - bg\n  - no\n  - el\ntags:\n  - music\n  - music-generation\n  - song-generation\n  - text-to-music\n  - looped-transformer\n---\n\n<p align=\"center\"><img src=\"assets/flash-logo.jpg\" alt=\"ACE Music v1 Flash\" width=\"160\"></p>\n<h1 align=\"center\">ACE Music V1 Flash</h1>\n<h3 align=\"center\">Loop Is All You Need for SOTA Music Generation</h3>\n<p align=\"center\">\n    <a href=\"https://github.com/ACE-Music/ACE-Music-V1-Flash\"><img src=\"https://img.shields.io/badge/GitHub-code-181717?logo=github&logoColor=white\" alt=\"GitHub\"></a>\n    <a href=\"https://huggingface.co/spaces/ACE-Music/ACE-Music-V1-Flash\"><img src=\"https://img.shields.io/badge/Hugging%20Face-Space-FFD21E?logo=huggingface&logoColor=black\" alt=\"Hugging Face Space\"></a>\n    <a href=\"https://acemusic.ai\"><img src=\"https://img.shields.io/badge/ACE%20Music-acemusic.ai-111111\" alt=\"ACE Music\"></a>\n    <a href=\"https://acemusic.ai/acemusic-v1-flash/\"><img src=\"https://img.shields.io/badge/Project-page-2EA44F\" alt=\"Project page\"></a>\n    <a href=\"https://modelscope.cn/models/acemusic/ACE-Music-V1-Flash\"><img src=\"https://img.shields.io/badge/ModelScope-model-624AFF?logo=modelscope&logoColor=white\" alt=\"ModelScope\"></a>\n    <a href=\"https://discord.gg/PeWDxrkdj7\"><img src=\"https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white\" alt=\"Discord\"></a>\n</p>\n\n**ACE Music v1 Flash** is the edition of ACE Music v1 trained specifically for local inference; ACE Music v1 is ranked first on [AA](https://artificialanalysis.ai/music/leaderboard/vocals). Flash combines fast inference with the highest scores for song quality and prompt adherence among the open-weight models we compared on [WSB](https://huggingface.co/datasets/m-a-p/WildSongBench) and [ASB](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/RESULTS.md#ace-song-bench-asb). It is built on [Qwen3.5 2B](https://huggingface.co/Qwen/Qwen3.5-2B-Base) modified into a **looped transformer**, and it streams whole songs on your own machine faster than they play. This repository holds the weights; the program that runs them is in the [code repository](https://github.com/ACE-Music/ACE-Music-V1-Flash). To try it without installing anything, go to [acemusic.ai](https://acemusic.ai/acemusic-v1-flash/).\n\n<p align=\"center\">\n  <img src=\"assets/overview.png\" alt=\"WildSongBench overall index against time to first audio for eleven systems: Flash is the fastest, and every system except Mureka 9 is both slower and lower\" width=\"56%\">\n  <a href=\"https://artificialanalysis.ai/music/leaderboard/vocals\"><img src=\"assets/aa-vocal-leaderboard.png\" alt=\"Artificial Analysis vocal leaderboard, 3 December 2026: the hosted ACE Music v1 is first with Elo 1158\" width=\"41%\"></a>\n</p>\n\n- 🎤 **A whole song from one prompt.** Up to 10 minutes of 48 kHz stereo, sung in 30 languages or instrumental, from a description and optional lyrics.\n- ⚡ **You hear it while it is written.** First audio after 4.4 s on an RTX 5090 and 10.7 s on an M5 Max; a 3 min 40 s song is finished in 55 s.\n- 💻 **Your hardware is enough.** Apple silicon, NVIDIA, AMD, Vulkan or CPU, down to an 8 GB laptop GPU.\n- 🎼 **The score is yours to edit.** Flash can write melody and chords in ABC notation first, follow your changes, and cover a song you give it.\n- 🧰 **One program for every use.** `acemusic` is a desktop app, a web page, a command line, a background service with an HTTP API, and an agent skill.\n\n## Quick start\n\n**Download the app.** The [latest release](https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest) has installers for macOS, Windows and Linux. The first launch picks the configuration for your GPU and downloads the models from this repository.\n\n**Or install from a terminal.** One line installs the program, its Python environment and the models for your GPU:\n\n```sh\ncurl -fsSL https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest/download/install.sh | sh    # macOS (Apple silicon), Linux (x86-64)\n```\n\n```powershell\nirm https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest/download/install.ps1 | iex         # Windows\n```\n\nThen make a song from one of the 200 built-in examples, or from your own description:\n\n```sh\nacemusic run --example 009 -o duet.flac\nacemusic run \"your description of the song\" --lyrics-file lyrics.txt -o song.flac\n```\n\nThe first run starts a background service. Open http://127.0.0.1:23765 for the page: it plays the song as it arrives, shows its score and keeps every version. The [install guide](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/INSTALL.md) covers what each machine needs (about 13 GB of disk, from 8 GB of GPU memory) and installing from source.\n\n## Evaluation\n\n<p align=\"center\">\n  <img src=\"assets/quality.svg\" alt=\"SongBench mean on WildSongBench for ten open-weight models: Flash is highest at 6.582, then YuE2 at 6.494\" width=\"49%\">\n  <img src=\"assets/control.svg\" alt=\"Q3O prompt adherence on WildSongBench for ten open-weight models: Flash is highest at 4.791, then YuE2 at 4.682\" width=\"49%\">\n</p>\n\n- **Overall.** On WildSongBench, Flash has the fastest first audio and the highest overall index of any open-weight model: 83.28, averaging the quality and text-alignment indices computed as in the YuE2 paper. Only Mureka 9 scores higher (83.94), and it takes 16 s to start.\n- **Quality.** On WildSongBench, the benchmark of the YuE2 paper, Flash has the highest SongBench score of the open-weight models: 6.582, ahead of YuE2 at 6.494.\n- **Control.** Flash also follows its prompt most closely: 4.791 on Q3O, where Qwen3-Omni rates how well each song matches its description. No system in the YuE2 paper's tables, hosted or open, scores higher.\n- **Speed.** Every machine we measured writes a song faster than it plays, from 8 times faster on an RTX 5090 to 1.2 times on a 16 GB Radeon.\n\n**WildSongBench, 192 prompts** (94 Chinese, 98 English). Each model gets only the description and the lyrics; two songs per prompt, and the one with the lower phoneme error rate is scored, as in the YuE2 paper.\n\n| Model | SongBench mus. | SongBench mean | SongEval mean | PQ | MuLan | AllMusicCaps | Q3O | PER ↓ |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| Flash | **5.743** | **6.582** | **4.291** | 8.205 | 0.449 | **0.433** | **4.791** | 0.0949 |\n| Flash, with score | 5.659 | 6.517 | 4.273 | 8.218 | 0.452 | 0.431 | 4.729 | **0.0812** |\n| YuE2, with score | 5.652 | 6.494 | 4.235 | **8.285** | **0.496** | 0.419 | 4.682 | 0.0830 |\n\n[Results](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/RESULTS.md) has every table, including ACE Song Bench and all rows of the YuE2 paper. [Reproduce the results](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/REPRODUCE.md) lists the prompts, seeds and scorers.\n\n## Architecture\n\n**The looped transformer.** The language model is Qwen3.5 2B with its 24 layers used as 32, in the prelude–recurrent block–coda layout of Towards Looped Models Done Right. The middle 8 layers, the recurrent block, run twice per token by default; the same weights support one, two or three passes. Flash gets the depth of a larger model for the weights and memory of a smaller one, which is what lets it run on a laptop.\n\n<p align=\"center\"><img src=\"assets/loop.svg\" alt=\"One token passes the eight prelude layers, the eight recurrent-block layers twice, and the eight coda layers\" width=\"100%\"></p>\n\n**From a prompt to audio.** Three models run in a chain, and the audio is streamed while the song is still being written:\n\n- **The looped language model** writes a plan, an optional score in ABC notation, then 25 music tokens per second.\n- **DSpark**, a draft model, proposes several tokens at once; the language model keeps the ones it would have sampled.\n- **A 2B DiT and a convolutional decoder** turn tokens into audio one 30.72 s window at a time.\n\n<p align=\"center\"><img src=\"assets/pipeline.svg\" alt=\"Description and lyrics pass the language model, the DiT and the audio decoder; streamed windows overlap\" width=\"100%\"></p>\n\n[How it works](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/HOW_IT_WORKS.md) has the details.\n\n## Model files\n\nThis repository is laid out as the models folder the `acemusic` program reads, so a download can be passed to it as `--models` directly. `config.json` at the top lists the folders and what each one is for.\n\n| Folder | Contents | Used by | Size |\n| --- | --- | --- | --- |\n| `lm/` | Language model (BF16), tokenizer and loop weights | Apple silicon (MLX quantizes it as it loads), AMD, NVIDIA with 24 GB or more | 3.9 GB |\n| `lm-int8/` | The same language model with INT8 weights (group size 32) | vLLM on GPUs with 10 to 20 GB | 2.6 GB |\n| `lm-int4/` | The same language model with INT4 weights (group size 32) | vLLM on GPUs with 8 GB or less | 1.9 GB |\n| `lm-fp8/` | The same language model with FP8 weights | 8 GB RTX 40 series (vLLM) | 2.6 GB |\n| `lm-mxfp8/` | The same language model with MXFP8 weights | 8 GB RTX 50 series (vLLM) | 2.6 GB |\n| `drafter/` | Five-layer DSpark draft model that speeds up the language model | Apple silicon; optional on NVIDIA | 3.1 GB |\n| `dit/` | DiT weights, config and text tokenizer | every configuration | 5.9 GB |\n| `decoder/` | Audio decoder weights and description | every configuration | 0.8 GB |\n\nOne language-model folder is enough. The DiT and the decoder are shared by every precision. `acemusic` picks the precision that fits the GPU and falls back to another installed one when the one it wants is missing. The [service guide](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/skills/acemusic/references/service.md#launch-configuration-chosen-for-the-gpu) has the full table.\n\n## Download\n\nThe installer and the app download the models for you. To fetch only what this computer's configuration loads, run:\n\n```sh\nacemusic download\n```\n\nWith the Hugging Face CLI, everything:\n\n```sh\nhf download ACE-Music/ACE-Music-V1-Flash --local-dir models\n```\n\nor only what one configuration needs, for example INT4 on a smaller NVIDIA GPU:\n\n```sh\nhf download ACE-Music/ACE-Music-V1-Flash --local-dir models --include config.json \"lm-int4/*\" \"dit/*\" \"decoder/*\"\n```\n\nThen start the service on that folder:\n\n```sh\nacemusic service start --models ./models\n```\n\nOn NVIDIA, drafting is optional: `acemusic setup --with-drafter` prepares the draft model for the installed language model and enables it at the next service start.\n\n## License\n\nThe weights are released under the [ACE Music v1 Flash Community License Agreement](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE). The language model is derived from Qwen3.5-2B-Base, licensed under the [Apache License 2.0](LICENSE-APACHE-2.0.txt); see Exhibit B of the license. The code in the [code repository](https://github.com/ACE-Music/ACE-Music-V1-Flash) is licensed under the Apache License 2.0.\n\n## Citation\n\n```BibTeX\n@misc{acemusic2026flash,\n\ttitle={ACE Music v1 Flash: Loop Is All You Need for SOTA Music Generation},\n\tauthor={Junmin Gong, Yulin Song, Wenxiao Zhao, Sen Wang, Shengyuan Xu, Jing Guo, Ruibin Yuan, Junyan Jiang},\n\thowpublished={\\url{https://github.com/ACE-Music/ACE-Music-V1-Flash}},\n\tyear={2026},\n\tnote={GitHub repository}\n}\n```\n\nFlash builds on looped transformers, Qwen3.5, DSpark, YuE2, εar-VAE2, SheetSage2, ACE-Step 1.5 and others: see [Acknowledgements and third-party code](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/ACKNOWLEDGEMENTS.md).\n",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "Qwen/Qwen3.5-2B-Base"
+      ],
+      "variants": [],
+      "score": 42,
+      "topic_scores": {
+        "generative_music_audio": 41
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-music, text to music, music generation",
+        "declares license other"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "ml-resources/ACE-Music-V1-Flash",
+      "author": "ml-resources",
+      "created_at": "2026-12-11",
+      "last_modified": "2026-12-11",
+      "pipeline_tag": "text-to-audio",
+      "tags": [
+        "ace-music",
+        "safetensors",
+        "music",
+        "music-generation",
+        "song-generation",
+        "text-to-music",
+        "looped-transformer",
+        "text-to-audio",
+        "en",
+        "zh",
+        "ja",
+        "ko",
+        "es",
+        "pt",
+        "fr",
+        "de",
+        "ru",
+        "it",
+        "th",
+        "vi",
+        "id",
+        "sv",
+        "pl",
+        "ms",
+        "uk",
+        "ro",
+        "tl",
+        "hu",
+        "tr",
+        "da",
+        "cs",
+        "hi",
+        "nl",
+        "sr",
+        "af",
+        "bg",
+        "no",
+        "el",
+        "base_model:Qwen/Qwen3.5-2B-Base",
+        "base_model:finetune:Qwen/Qwen3.5-2B-Base",
+        "license:other",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "ace-music",
+      "license": "other",
+      "gated": false,
+      "url": "https://huggingface.co/ml-resources/ACE-Music-V1-Flash",
+      "card_text": "---\nlicense: other\nlicense_name: ace-music-v1-flash-community-license\nlicense_link: LICENSE\nlibrary_name: ace-music\npipeline_tag: text-to-audio\nbase_model: Qwen/Qwen3.5-2B-Base\nlanguage:\n  - en\n  - zh\n  - ja\n  - ko\n  - es\n  - pt\n  - fr\n  - de\n  - ru\n  - it\n  - th\n  - vi\n  - id\n  - sv\n  - pl\n  - ms\n  - uk\n  - ro\n  - tl\n  - hu\n  - tr\n  - da\n  - cs\n  - hi\n  - nl\n  - sr\n  - af\n  - bg\n  - no\n  - el\ntags:\n  - music\n  - music-generation\n  - song-generation\n  - text-to-music\n  - looped-transformer\n---\n\n<p align=\"center\"><img src=\"assets/flash-logo.jpg\" alt=\"ACE Music v1 Flash\" width=\"160\"></p>\n<h1 align=\"center\">ACE Music V1 Flash</h1>\n<h3 align=\"center\">Loop Is All You Need for SOTA Music Generation</h3>\n<p align=\"center\">\n    <a href=\"https://github.com/ACE-Music/ACE-Music-V1-Flash\"><img src=\"https://img.shields.io/badge/GitHub-code-181717?logo=github&logoColor=white\" alt=\"GitHub\"></a>\n    <a href=\"https://huggingface.co/spaces/ACE-Music/ACE-Music-V1-Flash\"><img src=\"https://img.shields.io/badge/Hugging%20Face-Space-FFD21E?logo=huggingface&logoColor=black\" alt=\"Hugging Face Space\"></a>\n    <a href=\"https://acemusic.ai\"><img src=\"https://img.shields.io/badge/ACE%20Music-acemusic.ai-111111\" alt=\"ACE Music\"></a>\n    <a href=\"https://acemusic.ai/acemusic-v1-flash/\"><img src=\"https://img.shields.io/badge/Project-page-2EA44F\" alt=\"Project page\"></a>\n    <a href=\"https://modelscope.cn/models/acemusic/ACE-Music-V1-Flash\"><img src=\"https://img.shields.io/badge/ModelScope-model-624AFF?logo=modelscope&logoColor=white\" alt=\"ModelScope\"></a>\n    <a href=\"https://discord.gg/PeWDxrkdj7\"><img src=\"https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white\" alt=\"Discord\"></a>\n</p>\n\n**ACE Music v1 Flash** is the edition of ACE Music v1 trained specifically for local inference; ACE Music v1 is ranked first on [AA](https://artificialanalysis.ai/music/leaderboard/vocals). Flash combines fast inference with the highest scores for song quality and prompt adherence among the open-weight models we compared on [WSB](https://huggingface.co/datasets/m-a-p/WildSongBench) and [ASB](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/RESULTS.md#ace-song-bench-asb). It is built on [Qwen3.5 2B](https://huggingface.co/Qwen/Qwen3.5-2B-Base) modified into a **looped transformer**, and it streams whole songs on your own machine faster than they play. This repository holds the weights; the program that runs them is in the [code repository](https://github.com/ACE-Music/ACE-Music-V1-Flash). To try it without installing anything, go to [acemusic.ai](https://acemusic.ai/acemusic-v1-flash/).\n\n<p align=\"center\">\n  <img src=\"assets/overview.png\" alt=\"WildSongBench overall index against time to first audio for eleven systems: Flash is the fastest, and every system except Mureka 9 is both slower and lower\" width=\"56%\">\n  <a href=\"https://artificialanalysis.ai/music/leaderboard/vocals\"><img src=\"assets/aa-vocal-leaderboard.png\" alt=\"Artificial Analysis vocal leaderboard, 3 December 2026: the hosted ACE Music v1 is first with Elo 1158\" width=\"41%\"></a>\n</p>\n\n- 🎤 **A whole song from one prompt.** Up to 10 minutes of 48 kHz stereo, sung in 30 languages or instrumental, from a description and optional lyrics.\n- ⚡ **You hear it while it is written.** First audio after 4.4 s on an RTX 5090 and 10.7 s on an M5 Max; a 3 min 40 s song is finished in 55 s.\n- 💻 **Your hardware is enough.** Apple silicon, NVIDIA, AMD, Vulkan or CPU, down to an 8 GB laptop GPU.\n- 🎼 **The score is yours to edit.** Flash can write melody and chords in ABC notation first, follow your changes, and cover a song you give it.\n- 🧰 **One program for every use.** `acemusic` is a desktop app, a web page, a command line, a background service with an HTTP API, and an agent skill.\n\n## Quick start\n\n**Download the app.** The [latest release](https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest) has installers for macOS, Windows and Linux. The first launch picks the configuration for your GPU and downloads the models from this repository.\n\n**Or install from a terminal.** One line installs the program, its Python environment and the models for your GPU:\n\n```sh\ncurl -fsSL https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest/download/install.sh | sh    # macOS (Apple silicon), Linux (x86-64)\n```\n\n```powershell\nirm https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest/download/install.ps1 | iex         # Windows\n```\n\nThen make a song from one of the 200 built-in examples, or from your own description:\n\n```sh\nacemusic run --example 009 -o duet.flac\nacemusic run \"your description of the song\" --lyrics-file lyrics.txt -o song.flac\n```\n\nThe first run starts a background service. Open http://127.0.0.1:23765 for the page: it plays the song as it arrives, shows its score and keeps every version. The [install guide](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/INSTALL.md) covers what each machine needs (about 13 GB of disk, from 8 GB of GPU memory) and installing from source.\n\n## Evaluation\n\n<p align=\"center\">\n  <img src=\"assets/quality.svg\" alt=\"SongBench mean on WildSongBench for ten open-weight models: Flash is highest at 6.582, then YuE2 at 6.494\" width=\"49%\">\n  <img src=\"assets/control.svg\" alt=\"Q3O prompt adherence on WildSongBench for ten open-weight models: Flash is highest at 4.791, then YuE2 at 4.682\" width=\"49%\">\n</p>\n\n- **Overall.** On WildSongBench, Flash has the fastest first audio and the highest overall index of any open-weight model: 83.28, averaging the quality and text-alignment indices computed as in the YuE2 paper. Only Mureka 9 scores higher (83.94), and it takes 16 s to start.\n- **Quality.** On WildSongBench, the benchmark of the YuE2 paper, Flash has the highest SongBench score of the open-weight models: 6.582, ahead of YuE2 at 6.494.\n- **Control.** Flash also follows its prompt most closely: 4.791 on Q3O, where Qwen3-Omni rates how well each song matches its description. No system in the YuE2 paper's tables, hosted or open, scores higher.\n- **Speed.** Every machine we measured writes a song faster than it plays, from 8 times faster on an RTX 5090 to 1.2 times on a 16 GB Radeon.\n\n**WildSongBench, 192 prompts** (94 Chinese, 98 English). Each model gets only the description and the lyrics; two songs per prompt, and the one with the lower phoneme error rate is scored, as in the YuE2 paper.\n\n| Model | SongBench mus. | SongBench mean | SongEval mean | PQ | MuLan | AllMusicCaps | Q3O | PER ↓ |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| Flash | **5.743** | **6.582** | **4.291** | 8.205 | 0.449 | **0.433** | **4.791** | 0.0949 |\n| Flash, with score | 5.659 | 6.517 | 4.273 | 8.218 | 0.452 | 0.431 | 4.729 | **0.0812** |\n| YuE2, with score | 5.652 | 6.494 | 4.235 | **8.285** | **0.496** | 0.419 | 4.682 | 0.0830 |\n\n[Results](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/RESULTS.md) has every table, including ACE Song Bench and all rows of the YuE2 paper. [Reproduce the results](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/REPRODUCE.md) lists the prompts, seeds and scorers.\n\n## Architecture\n\n**The looped transformer.** The language model is Qwen3.5 2B with its 24 layers used as 32, in the prelude–recurrent block–coda layout of Towards Looped Models Done Right. The middle 8 layers, the recurrent block, run twice per token by default; the same weights support one, two or three passes. Flash gets the depth of a larger model for the weights and memory of a smaller one, which is what lets it run on a laptop.\n\n<p align=\"center\"><img src=\"assets/loop.svg\" alt=\"One token passes the eight prelude layers, the eight recurrent-block layers twice, and the eight coda layers\" width=\"100%\"></p>\n\n**From a prompt to audio.** Three models run in a chain, and the audio is streamed while the song is still being written:\n\n- **The looped language model** writes a plan, an optional score in ABC notation, then 25 music tokens per second.\n- **DSpark**, a draft model, proposes several tokens at once; the language model keeps the ones it would have sampled.\n- **A 2B DiT and a convolutional decoder** turn tokens into audio one 30.72 s window at a time.\n\n<p align=\"center\"><img src=\"assets/pipeline.svg\" alt=\"Description and lyrics pass the language model, the DiT and the audio decoder; streamed windows overlap\" width=\"100%\"></p>\n\n[How it works](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/HOW_IT_WORKS.md) has the details.\n\n## Model files\n\nThis repository is laid out as the models folder the `acemusic` program reads, so a download can be passed to it as `--models` directly. `config.json` at the top lists the folders and what each one is for.\n\n| Folder | Contents | Used by | Size |\n| --- | --- | --- | --- |\n| `lm/` | Language model (BF16), tokenizer and loop weights | Apple silicon (MLX quantizes it as it loads), AMD, NVIDIA with 24 GB or more | 3.9 GB |\n| `lm-int8/` | The same language model with INT8 weights (group size 32) | vLLM on GPUs with 10 to 20 GB | 2.6 GB |\n| `lm-int4/` | The same language model with INT4 weights (group size 32) | vLLM on GPUs with 8 GB or less | 1.9 GB |\n| `lm-fp8/` | The same language model with FP8 weights | 8 GB RTX 40 series (vLLM) | 2.6 GB |\n| `lm-mxfp8/` | The same language model with MXFP8 weights | 8 GB RTX 50 series (vLLM) | 2.6 GB |\n| `drafter/` | Five-layer DSpark draft model that speeds up the language model | Apple silicon; optional on NVIDIA | 3.1 GB |\n| `dit/` | DiT weights, config and text tokenizer | every configuration | 5.9 GB |\n| `decoder/` | Audio decoder weights and description | every configuration | 0.8 GB |\n\nOne language-model folder is enough. The DiT and the decoder are shared by every precision. `acemusic` picks the precision that fits the GPU and falls back to another installed one when the one it wants is missing. The [service guide](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/skills/acemusic/references/service.md#launch-configuration-chosen-for-the-gpu) has the full table.\n\n## Download\n\nThe installer and the app download the models for you. To fetch only what this computer's configuration loads, run:\n\n```sh\nacemusic download\n```\n\nWith the Hugging Face CLI, everything:\n\n```sh\nhf download ACE-Music/ACE-Music-V1-Flash --local-dir models\n```\n\nor only what one configuration needs, for example INT4 on a smaller NVIDIA GPU:\n\n```sh\nhf download ACE-Music/ACE-Music-V1-Flash --local-dir models --include config.json \"lm-int4/*\" \"dit/*\" \"decoder/*\"\n```\n\nThen start the service on that folder:\n\n```sh\nacemusic service start --models ./models\n```\n\nOn NVIDIA, drafting is optional: `acemusic setup --with-drafter` prepares the draft model for the installed language model and enables it at the next service start.\n\n## License\n\nThe weights are released under the [ACE Music v1 Flash Community License Agreement](LICENSE). The language model is derived from Qwen3.5-2B-Base, licensed under the [Apache License 2.0](LICENSE-APACHE-2.0.txt); see Exhibit B of the license. The code in the [code repository](https://github.com/ACE-Music/ACE-Music-V1-Flash) is licensed under the Apache License 2.0.\n\n## Citation\n\n```BibTeX\n@misc{acemusic2026flash,\n\ttitle={ACE Music v1 Flash: Loop Is All You Need for SOTA Music Generation},\n\tauthor={Junmin Gong, Yulin Song, Wenxiao Zhao, Sen Wang, Shengyuan Xu, Jing Guo, Ruibin Yuan, Junyan Jiang},\n\thowpublished={\\url{https://github.com/ACE-Music/ACE-Music-V1-Flash}},\n\tyear={2026},\n\tnote={GitHub repository}\n}\n```\n\nFlash builds on looped transformers, Qwen3.5, DSpark, YuE2, εar-VAE2, SheetSage2, ACE-Step 1.5 and others: see [Acknowledgements and third-party code](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/ACKNOWLEDGEMENTS.md).\n",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "Qwen/Qwen3.5-2B-Base"
+      ],
+      "variants": [],
+      "score": 42,
+      "topic_scores": {
+        "generative_music_audio": 41
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-music, text to music, music generation",
+        "declares license other"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "Miraz43546/YuE2-RS-FTW-4.6B",
+      "author": "Miraz43546",
+      "created_at": "2026-12-11",
+      "last_modified": "2026-12-11",
+      "pipeline_tag": "text-to-audio",
+      "tags": [
+        "safetensors",
+        "gguf",
+        "yue2",
+        "audio",
+        "music",
+        "music-generation",
+        "song-generation",
+        "text-to-music",
+        "lyrics-to-song",
+        "yue",
+        "comfyui",
+        "local-ai",
+        "depth-upscaling",
+        "block-expansion",
+        "ruach-studio",
+        "suno-alternative",
+        "text-to-audio",
+        "custom_code",
+        "en",
+        "ru",
+        "uk",
+        "zh",
+        "ja",
+        "fr",
+        "it",
+        "el",
+        "pt",
+        "base_model:m-a-p/YuE2-3B",
+        "base_model:finetune:m-a-p/YuE2-3B",
+        "license:cc-by-nc-sa-4.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "cc-by-nc-sa-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/Miraz43546/YuE2-RS-FTW-4.6B",
+      "card_text": "---\nlicense: cc-by-nc-sa-4.0\nbase_model:\n- m-a-p/YuE2-3B\nbase_model_relation: finetune\npipeline_tag: text-to-audio\nlanguage:\n- en\n- ru\n- uk\n- zh\n- ja\n- fr\n- it\n- el\n- pt\ntags:\n- audio\n- music\n- music-generation\n- song-generation\n- text-to-music\n- lyrics-to-song\n- yue2\n- yue\n- gguf\n- comfyui\n- local-ai\n- depth-upscaling\n- block-expansion\n- ruach-studio\n- suno-alternative\n---\n\n# YuE2-RS-FTW-4.6B · an open-source, local lyrics-to-song model: YuE2, grown deeper\n\n> **FTW — Full Tsunami Wave.** Ruach Studio began as a heresy against plastic music: sound pressed flat for the crowd and sold by the minute. We wanted open weights that breathe, and coined our own acronym for it, **OSEM: Open Source, Engaged & Musical**. It names not only the Studio's features but the Breath of the Living Sound: the time and money we invest in the heresy of fine-tuning and growing up the state-of-the-art music model known as YuE2. We strive to become a truly open-source heresy of music.\n>\n> The first fine-tune of YuE2 3B was the **First Wave (FW)**: proof that an open model can be taught to sing like a living band. The second, the **Tsunami Wave (TW)**, poured everything into it: the weight of the low end, the air at the top, the tear in the voice. **Full Tsunami Wave, FTW 4.6B**, is both waves risen into one: a wider and deeper model, taught on the purest lossless we could find and heard through our own decoders tectonically punching the listeners' ears. Not music for the herd: a wave you feel in the chest.\n\n\n**v1, Early Preview** · The weights will be updated in v2.\n\n**28 layers become 38, 3.63 B parameters become 4.64 B, and not one of the original weights is lost on the way.** FTW 4.6B is Ruach Studio's own model, grown in depth from [m-a-p's YuE2-3B](https://huggingface.co/m-a-p/YuE2-3B), the open lyrics-to-song model with no equal, and trained on three RTX 3090s in one home studio. It runs locally on your own GPU, in Ruach Studio, in ComfyUI or from the command line: an open alternative to SUNO, with no account, no cloud and no credits. Not a fine-tune of the 3B: ten new layers that learned; of the original twenty-eight, the score tower's are m-a-p's bit for bit and the sound tower's were only gently polished.\n\n[Ruach Studio](https://github.com/igrbible/Ruach_Studio) · [The model's own page](https://ftw.ruachstudio.art) · [The Ring on the visiting card](https://ruachstudio.art/#ring) · [ComfyUI and GGUF, step by step](https://ruachstudio.art/yue2-comfyui-gguf/) · [Ruach Studio and SUNO, side by side](https://ruachstudio.art/open-source-suno-alternative/) · [Our YuE2 fine-tunes](https://huggingface.co/goldhub/YuE2-RS-Finetunes) · [Our VAE decoder, RS x3](https://huggingface.co/goldhub/YuE2-VAE-RS-x3)\n\n> **FTW 4.6B is truly the open-source killer of the proprietary SUNO.**\n>\n> — Viktor, Ruach Studio\n\n## Listen: the Ring, three takes a card\n\nTwenty style lines and lyrics in nine languages, the same ones SUNO, Musicful and our earlier fine-tunes sang [on the Ring](https://ruachstudio.art/#ring). Three takes of each, the longest first, chosen by ear from the final model: two thirds sung at the preset below (BF16, guidance 2.4 / 1.6), one third from a night of probes (Q8_0, a single guidance of 1.6); raw from the engine, no master, only levelled to −14 LUFS so you can listen through them without touching the volume. Each take's seeds and settings are in [ring/manifest.json](ring/manifest.json).\n\n| | card | language | lengths | listen |\n|---|---|---|---|---|\n| 01 | Rock ballad | ru | 3:07 · 2:43 · 2:17 | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/01-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/01-2.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/01-3.mp3\"></audio> |\n| 02 | Synth-pop | ru | 2:44 · 2:29 · 1:46 | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/02-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/02-2.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/02-3.mp3\"></audio> |\n| 03 | Folk-pop with a bandura | uk | 2:43 · 2:17 · 2:06 | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/03-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/03-2.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/03-3.mp3\"></audio> |\n| 05 | Gospel | en-US | 2:39 · 2:22 · 2:18 | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/05-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/05-2.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/05-3.mp3\"></audio> |\n| 07 | Britpop, a British accent | en-UK | 3:12 · 3:09 · 2:41 | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/07-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/07-2.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/07-3.mp3\"></audio> |\n| 08 | Liquid drum and bass | en-UK | 3:33 · 3:01 · 2:11 | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/08-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/08-2.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/08-3.mp3\"></audio> |\n| 09 | Chicago drill | en | 1:23 · 1:22 · 1:20 | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/09-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/09-2.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/09-3.mp3\"></audio> |\n| 10 | Chicago blues | en | 3:10 · 3:06 · 1:33 | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/10-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/10-2.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/10-3.mp3\"></audio> |\n| 11 | Chanson, a waltz | fr | 1:54 · 1:46 · 1:36 | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/11-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/11-2.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/11-3.mp3\"></audio> |\n| 13 | Pop opera, a tenor | it | 3:15 · 2:59 · 2:09 | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/13-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/13-2.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/13-3.mp3\"></audio> |\n| 15 | Rebetiko, a bouzouki | el | 3:08 · 3:06 · 2:39 | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/15-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/15-2.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/15-3.mp3\"></audio> |\n| 17 | J-pop, an anime opening | ja | 2:19 · 2:16 · 2:11 | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/17-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/17-2.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/17-3.mp3\"></audio> |\n| 18 | City pop | ja | 2:56 · 2:20 · 2:11 | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/18-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/18-2.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/18-3.mp3\"></audio> |\n| 19 | Mandarin ballad | zh | 2:42 · 2:34 · 1:54 | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/19-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/19-2.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/19-3.mp3\"></audio> |\n| 20 | Chinese folk fusion | zh | 3:10 · 3:04 · 2:57 | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/20-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/20-2.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/20-3.mp3\"></audio> |\n| 21 | Fado | pt-PT | 3:16 · 2:34 · 2:12 | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/21-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/21-2.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/21-3.mp3\"></audio> |\n| 22 | Bossa nova | pt-BR | 2:52 · 2:06 · 1:57 | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/22-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/22-2.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/22-3.mp3\"></audio> |\n| 23 | Samba | pt-BR | 2:05 · 1:44 · 1:25 | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/23-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/23-2.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/23-3.mp3\"></audio> |\n| 24 | Duduk, our own field | ru | 3:21 · 3:10 · 2:35 | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/24-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/24-2.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/24-3.mp3\"></audio> |\n| 25 | Industrial metal | ru | 3:00 · 2:53 · 2:42 | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/25-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/25-2.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/main/ring/25-3.mp3\"></audio> |\n\n## What it is\n\n- **Grown, not fine-tuned.** Ten new layers stand after the original layers 2, 5, 7, 10, 13, 16, 19, 21, 24 and 27 of YuE2-3B, each born as a copy of its neighbour with its output projections at zero (block expansion). At step 0 the 4.6B sings byte for byte what the 3B sings; from there only the new layers learned.\n- **Both towers, in turn.** YuE2 has a score tower (AR: the plan of the song and its music tokens) and a sound tower (NAR: flow matching on top of the AR, layer by layer). The new layers learned in both towers first; then their score half was finished alone, with the score itself in its loss, and their sound half on top of the frozen score tower; then the whole sound tower, the original 28 layers too, got a two-epoch polish on 571 hours of public tracks: the new layers at 1e-5 falling to 1e-6, the original ones at a third of that.\n- **No data centre.** Three RTX 3090 (24 GB each), the optimizer in float32 in host RAM, from 11 to 30 November 2026. The first phase read the 6,648 hours of our Tsunami Wave set; the later ones its cleaned public subsets. What the model was told is published whole: [dictionary/FTW-VOCABULARY.md](dictionary/FTW-VOCABULARY.md).\n\n## Files\n\n| file | size | for |\n|---|---|---|\n| `model.safetensors` + `config.json`, tokenizer, `modeling_yue2.py` | 9.3 GB | BF16 in m-a-p's layout: research, conversion, other engines |\n| `YuE2-RS-FTW-4.6B-BF16.gguf` | 9.18 GB | reference quality, 16 GB cards and up |\n| `YuE2-RS-FTW-4.6B-Q8_0.gguf` | 4.88 GB | **recommended** |\n| `YuE2-RS-FTW-4.6B-Q6_K.gguf` | 3.77 GB | 8–12 GB cards |\n\n**Measured loss against BF16**, on 35 held-out tracks the model never trained on (Russian and Hebrew songs, Greek, Russian narration, instrumentals; 60 s each), every quant's weights dequantized into the same network with the same seeds, both towers:\n\n| | score perplexity | music-token perplexity | KL to BF16 per token | sound flow loss | sound error below the signal |\n|---|---|---|---|---|---|\n| Q8_0 | +0.002 % | +0.001 % | 0.00009 nats | +0.005 % | 43 dB |\n| Q6_K | +0.015 % | +0.08 % | 0.001 nats | +0.05 % | 33 dB |\n\nQ8_0 is BF16 by every measure. Q6_K is a hair away: the same plans of the songs, and a sound that differs from BF16's by an error 33 dB below the signal. By ear, in our own words: BF16 is Goliath, Q6_K is David with a sling, a touch more air in the highs only at full volume in headphones. These numbers cover the weights' rounding; the engine's own 8-bit rounding of activations inside quantized matrix products is not in them.\n\nNothing below Q6_K: we do not make, support or advise it.\n\n## Best Inference Practices\n\n1. **Start from the preset «Music · up to 8:00»** in Ruach Studio, or its numbers anywhere else:\n   - guidance 2.4 for the music and 1.6 for the lyrics (dual guidance, see [INTEGRATION.md](INTEGRATION.md)); higher guidance gives a steadier pronunciation;\n   - the score at temperature 0.98, top-p 0.95, top-k 50, repetition 1.005;\n   - the music tokens at temperature 0.92, top-p 0.95, top-k 100, repetition 1.3 over 100 tokens;\n   - 48 denoising steps, multistep solver.\n2. **Decoder: VAE RS x3 v2** ([goldhub/YuE2-VAE-RS-x3](https://huggingface.co/goldhub/YuE2-VAE-RS-x3)), the one we recommend with this model: to our ears it is gentler and less harsh in the highs. VAE RS x3 v1 stays the Studio's default and suits the RS-TW and RS-FW fine-tunes; m-a-p's own VAE works too.\n3. **Style line.** Start with the language, then the genre, the voice, the instruments and the tempo: «Russian, dark folk rock, low male voice, cello and frame drum, 84 BPM». The words the model knows are in the [dictionary](dictionary/FTW-VOCABULARY.md).\n4. **Lyrics.** Section tags stay in English in every language: `[verse]`, `[chorus]`, `[bridge]`. A line is a sung phrase. A stress mark where a word is often misread helps (Russian «пекла́», «погаси́ть»).\n5. **Length.** Up to 8:00, and no lower cap: the model ends a song where the song ends. The engine holds a song to one window of the sound stage, which reaches 7:05–7:59 depending on the prompt.\n6. **Keep the score guard on.** It plans a broken score again before a note of sound is spent.\n7. **Seeds.** A take is two seeds, the music's and the sound's. Keep the music seed of a take you like and change the sound seed for other takes of the same song.\n8. **Choose the quant by your card**: BF16 or Q8_0 from 16 GB, Q8_0 at 12 GB, Q6_K at 8–10 GB with shorter songs.\n\n## Run it\n\n- **Ruach Studio** (local, free, AGPL; Linux, Windows, macOS): the default model from 2.1.0 → [github.com/igrbible/Ruach_Studio](https://github.com/igrbible/Ruach_Studio).\n- **The command line**: [INFERENCE.md](INFERENCE.md).\n- **Your own engine or UI**: [INTEGRATION.md](INTEGRATION.md) and [patches/](patches/).\n\n## ComfyUI\n\nTwo single-file checkpoints in Comfy-Org's own layout, the same shape as `yue2_3b_bf16.safetensors` and `yue2_3b_int8_convrot.safetensors` in [Comfy-Org/YuE2](https://huggingface.co/Comfy-Org/YuE2):\n\n| file | size | for |\n|---|---|---|\n| `comfyui/yue2_rs_ftw_4.6b_bf16.safetensors` | 9.81 GB | BF16, the reference |\n| `comfyui/yue2_rs_ftw_4.6b_int8_convrot.safetensors` | 4.97 GB | int8 ConvRot, made the way Comfy-Org made theirs, for smaller cards |\n\nEach file holds the whole model: the score tower (`text_encoders.*`), the sound tower (`model.diffusion_model.*`), YuE2's standard VAE and the tokenizer. Put one in `ComfyUI/models/checkpoints/`, load it with **Load Checkpoint**, and use it wherever the official YuE2 workflow (`audio_yue2_text2music`) loads `yue2_3b_bf16.safetensors`. SheetSage2 stays Comfy-Org's.\n\n**ComfyUI needs a small patch for now.** ComfyUI's YuE2 support (master of 2 December 2026) builds both towers with 28 layers, whatever the checkpoint holds, and loads with `strict=False`. Given our 38-layer file, it drops ten layers of each tower without an error and runs the wrong network: there is one warning line for the sound tower and nothing visible for the score tower. [`comfyui/comfyui-yue2-depth-from-checkpoint.patch`](comfyui/comfyui-yue2-depth-from-checkpoint.patch) (17 lines in five files) makes ComfyUI read the depth from the checkpoint. Apply it in your ComfyUI folder with `git apply comfyui-yue2-depth-from-checkpoint.patch`. Comfy-Org's own 3B files load exactly as before. We are proposing it upstream and will remove this note once ComfyUI ships it.\n\n**What we checked.** We ran ComfyUI 501d2bc with the patch on CPU, through Load Checkpoint, Load Diffusion Model and Load CLIP alike. Both files load with 38 layers in each tower. For the BF16 file, the score tower's logits, every layer's keys and values, and the sound tower's output match the network the model was trained in, down to float32 rounding (relative differences of 2·10⁻⁷, 1·10⁻⁶ and 2·10⁻⁶). A short song runs through the sampler and the VAE. The int8 file loses no more per weight than Comfy-Org's own int8 3B file does (0.85–0.89 % on average, layer by layer). Its score tower picks the same next token as BF16's (logits 0.2 % apart). Its sound tower lands 5.5 % from BF16's at our probe point, against 2.6 % for Comfy-Org's own 3B pair: ten more layers add up more rounding. If your card holds the BF16 file, take it.\n\n**Memory.** Weights in BF16: 5.3 GB for the score tower (its embedding table and head are 1.5 GB of that), 3.9 GB for the sound tower and 0.5 GB for the VAE. In int8 ConvRot they are 2.7, 2.0 and 0.3 GB. On top of that, the score tower's cache grows by about 0.23 GB per minute of song in BF16, and twice that when the score tower's guidance (`cfg_scale` above 1.0) runs a second branch. ComfyUI moves each tower onto the card when it needs it. The weights are a quarter larger than YuE2-3B's and the cache a third larger, by layer count. Not yet measured on a GPU in ComfyUI: expect the weights above plus the music cache of the song.\n\n**Decoder.** The checkpoint carries YuE2's standard VAE, the one ComfyUI builds. Our decoders, VAE RS x3 v2 (the one we recommend with this model) and v1 (the Studio's default), need a separate ComfyUI patch (issue [#17697](https://github.com/Comfy-Org/ComfyUI/issues/17697)), which you will find in [`VAE-RS/`](https://huggingface.co/goldhub/YuE2-RS-Finetunes/tree/main/VAE-RS) of our fine-tunes' repository.\n\n**Other YuE2 node packs.** Packs that load YuE2 through ComfyUI's own checkpoint loader need the same patch, and nothing else. Packs that load m-a-p's Hugging Face layout take this repository's root as it is, since `config.json` says `num_hidden_layers: 38`. `weights_manifest.json` in m-a-p's format is there for loaders that check it.\n\n## The paper\n\nHow it was grown and trained, what failed on the way, and every measurement, as a technical passport of the model: [paper/FTW-4.6B-PAPER.md](paper/FTW-4.6B-PAPER.md), and the same as one page, [paper/FTW-4.6B-PAPER.html](paper/FTW-4.6B-PAPER.html).\n\n## Licence\n\nCC BY-NC-SA 4.0 ([LICENSE](LICENSE)): free for everything non-commercial, share alike. Its base, m-a-p's YuE2-3B, is CC BY-NC 4.0; their licence and third-party notices travel with it in [base/](base/).\n\n## Commercial use\n\n**Your songs, if you make them as an individual: yes.** A musician, a content creator or a personal user acting in an individual capacity may use our weights free of charge to make songs, and may publish, distribute, sell and license those songs: on streaming services and other commercial platforms, or to clients, and earn from them. You need no licence from us and owe us no fee or royalty. This is the permission m-a-p gives individual creators for YuE2 in their [MODEL_LICENSE](https://github.com/multimodal-art-projection/YuE/blob/main/MODEL_LICENSE) (section «Individual creator permission and academic use», 2026-09-16; the LICENSE in their Hugging Face repositories does not carry it, the one on GitHub does), and we keep it for the models we publish: YuE2-RS-FTW-4.6B, the RS fine-tunes and the VAE-RS decoders, each under its licence as it stands. Every LoRA adapter is left out of this permission, and so are the merges built from adapters: the examples for the 3B in [Ruach_Studio_LoRAs](https://huggingface.co/goldhub/Ruach_Studio_LoRAs) (the duduk, the shofar, a style, a vocal and six voices, each voice trained on one audiobook reader), the same adapters in `loras/` of Ruach_Studio_Models_v2, and the IRA and IRAE merges of [YuE2-3B-Ruach_Studio-IRA-Merge](https://huggingface.co/goldhub/YuE2-3B-Ruach_Studio-IRA-Merge). We give no permission for selling songs made with them.\n\n**A company or an organisation** needs a licence for commercial use: from m-a-p for YuE2 ([their contact](https://github.com/multimodal-art-projection/YuE#contact)), and from us for our weights: write to us in this repository's [Community tab](https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/discussions) or in [GitHub Discussions](https://github.com/igrbible/Ruach_Studio/discussions).\n\n**The weights stay under their licence.** The permission is about the songs, not the files: CC BY-NC-SA 4.0 still binds the weights here. No selling or commercial redistribution of them; credit when you share them, and share-alike.\n\n**Responsible use.** As in m-a-p's terms, the permission holds only for responsible use: nothing illegal, harmful or deceptive, no fraud, harassment or deceptive impersonation. You answer for your inputs and your songs, and for any rights and consent they need. We grant only what is ours to grant: nothing in anyone else's material, and nothing for other authors' models you use beside ours, whose LoRAs, upscalers and the like keep their own terms.\n\n**Credit** for the songs is welcome and never required: the model's name, «Ruach Studio», or the #YuE2 tag.\n\nThis is not legal advice. For a release that matters a lot, ask a lawyer where you live.\n\n## Talk to us\n\nQuestions, ideas and the songs you made are welcome in Ruach Studio's [GitHub Discussions](https://github.com/igrbible/Ruach_Studio/discussions).\n\n| where | what for |\n|---|---|\n| [Q&A](https://github.com/igrbible/Ruach_Studio/discussions/categories/q-a) | questions about the models and the Studio, commercial use among them |\n| [Ideas](https://github.com/igrbible/Ruach_Studio/discussions/categories/ideas) | what the models and the Studio should do next |\n| [Show and tell](https://github.com/igrbible/Ruach_Studio/discussions/categories/show-and-tell) | the songs you made |\n| [Announcements](https://github.com/igrbible/Ruach_Studio/discussions/categories/announcements) | releases and news |\n| [The Studio in your language (#38)](https://github.com/igrbible/Ruach_Studio/discussions/38) | help us check the translations |\n| [This repository's Community tab](https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/discussions) | this card and these files |\n\n## Thanks\n\nTo **m-a-p**, the Multimodal Art Projection team: an open backbone with no equal, so well made that it could be grown deeper on gamer-club GPUs instead of a data centre of thousands of H100s and millions of dollars. This model is theirs as much as ours.\n",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "m-a-p/YuE2-3B"
+      ],
+      "variants": [],
+      "score": 42,
+      "topic_scores": {
+        "generative_music_audio": 41
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-music, text to music, music generation",
+        "declares license cc-by-nc-sa-4.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "WaveCut/ACE-Music-V1-Flash-OrbitQuant-W4A8",
+      "author": "WaveCut",
+      "created_at": "2026-12-11",
+      "last_modified": "2026-12-12",
+      "pipeline_tag": "text-to-audio",
+      "tags": [
+        "safetensors",
+        "music",
+        "text-to-music",
+        "song-generation",
+        "ace-music",
+        "orbitquant",
+        "w4a8",
+        "gptq",
+        "quantized",
+        "text-to-audio",
+        "arxiv:2607.02461",
+        "base_model:ACE-Music/ACE-Music-V1-Flash",
+        "base_model:quantized:ACE-Music/ACE-Music-V1-Flash",
+        "license:other",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "other",
+      "gated": false,
+      "url": "https://huggingface.co/WaveCut/ACE-Music-V1-Flash-OrbitQuant-W4A8",
+      "card_text": "---\nlicense: other\nlicense_name: ace-music-v1-flash-community-license\nlicense_link: LICENSE\nbase_model: ACE-Music/ACE-Music-V1-Flash\nbase_model_relation: quantized\npipeline_tag: text-to-audio\ntags:\n  - music\n  - text-to-music\n  - song-generation\n  - ace-music\n  - orbitquant\n  - w4a8\n  - gptq\n  - quantized\n---\n\n# ACE Music v1 Flash · OrbitQuant W4A8 DiT\n\n**Based on ACE Music v1 Flash by TimeDomain — [ACE Music](https://acemusic.ai).**\n\nThe 2B DiT of [ACE Music v1 Flash](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash) with its 150 backbone\nprojections stored as [OrbitQuant](https://arxiv.org/abs/2607.02461) W4A8: 4-bit rotated Lloyd-Max weights with\nGPTQ rounding, 8-bit absmax activations, fused Triton matmul. It replaces the DiT inside the release's PyTorch\naudio worker. The looped language model, the text encoders and the audio decoder are the release's own.\n\n| | Release DiT (BF16) | **This DiT (W4A8)** |\n| --- | ---: | ---: |\n| DiT backbone weights on the GPU | 3.51 GiB | **1.60 GiB** |\n| DiT process peak (PyTorch allocator) | 4.30 GiB | **2.40 GiB** |\n| Whole song pipeline, GPU memory peak | 9.6–10.3 GiB | **7.5–8.2 GiB** |\n| 234 s song with vocals, wall time | 34.3 s | 33.2 s |\n| 120 s instrumental, wall time | 17.0 s | 17.0 s |\n\nRTX 4090, INT4 language model on vLLM with a 1 GiB KV cache, streamed generation, the same seeds and the same\nmusic tokens in both columns. The song pipeline is bound by the language model, so wall time stays the same;\nthe saving is GPU memory.\n\n## Listen\n\nThe same seed, plan and music tokens rendered by the release DiT and by this one.\n\n| Song | Release DiT (BF16) | OrbitQuant W4A8 DiT |\n| --- | --- | --- |\n| Russian indie pop, female vocals, 3:54 | <audio controls src=\"https://huggingface.co/WaveCut/ACE-Music-V1-Flash-OrbitQuant-W4A8/resolve/main/samples/ru-indie-bf16.mp3\"></audio> | <audio controls src=\"https://huggingface.co/WaveCut/ACE-Music-V1-Flash-OrbitQuant-W4A8/resolve/main/samples/ru-indie-orbitquant.mp3\"></audio> |\n| English synthwave, male baritone, 3:06 | <audio controls src=\"https://huggingface.co/WaveCut/ACE-Music-V1-Flash-OrbitQuant-W4A8/resolve/main/samples/en-synthwave-bf16.mp3\"></audio> | <audio controls src=\"https://huggingface.co/WaveCut/ACE-Music-V1-Flash-OrbitQuant-W4A8/resolve/main/samples/en-synthwave-orbitquant.mp3\"></audio> |\n| Neurofunk instrumental, 2:00 | <audio controls src=\"https://huggingface.co/WaveCut/ACE-Music-V1-Flash-OrbitQuant-W4A8/resolve/main/samples/instr-neurofunk-bf16.mp3\"></audio> | <audio controls src=\"https://huggingface.co/WaveCut/ACE-Music-V1-Flash-OrbitQuant-W4A8/resolve/main/samples/instr-neurofunk-orbitquant.mp3\"></audio> |\n\n## Quality\n\nEach DiT rendered the same recorded sessions (music tokens, conditions, noise) window by window. The table gives\nthe distance from the release DiT with BF16 text encoders: multi-resolution log-mel L1 (lower is closer) and the\nSNR of the DiT latents (higher is closer), over three songs.\n\n| Variant | Log-mel L1, dB | Latent SNR, dB |\n| --- | ---: | ---: |\n| Release default (BF16 DiT, 4-bit text encoders) | 0.24–0.29 | 30–34 |\n| **This DiT, W4A8 GPTQ** | **0.74–0.91** | **20.5–23** |\n| W4A8 with round-to-nearest weights (not published) | 1.7–2.2 | 13–16 |\n| Release DiT, another seed (for scale) | 3.6–5.5 | 3.7–6.3 |\n\nGPTQ cut the mean per-projection reconstruction error from 0.0042 (round-to-nearest) to 0.00076. The remaining\nerror sits mostly in the GDN `out_proj` and attention `o_proj` projections; keeping those in BF16 measured only a\nmarginal gain, so all 150 projections are 4-bit.\n\n## Memory with the release's low-VRAM mode\n\n`ACEMUSIC_LOW_VRAM=1` keeps the text encoders in host memory, lets the DiT and the decoder take turns on the\nGPU and pauses the language model while a window renders. The two savings add up:\n\n| RTX 4090, whole pipeline | GPU memory peak | 234 s song | 120 s instrumental |\n| --- | ---: | ---: | ---: |\n| Release DiT | 9.6–10.3 GiB | 34.3 s | 17.0 s |\n| Release DiT, low-VRAM mode | 7.2–7.3 GiB | 38.4 s | 18.3 s |\n| This DiT | 7.5–8.2 GiB | 33.2 s | 17.0 s |\n| **This DiT, low-VRAM mode** | **6.0 GiB** | 36.9 s | 18.4 s |\n\n`ACEMUSIC_DECODER_HALF=1` on top of that did not lower the peak further.\n\n## RTX 4060 Ti 16 GB\n\nThe same pipeline and songs on an RTX 4060 Ti 16 GB. Memory is the NVML device peak minus the memory the GPU\nheld before the run, so it counts the language model and audio processes with their CUDA contexts.\n\n| RTX 4060 Ti, whole pipeline | GPU memory peak | 234 s song | 119 s instrumental |\n| --- | ---: | ---: | ---: |\n| Release DiT | 9.6 GiB | 73.4 s | 36.4 s |\n| Release DiT, low-VRAM mode | 6.5 GiB | 88.1 s | 43.2 s |\n| **This DiT** | **7.5 GiB** | **72.7 s** | **36.3 s** |\n| This DiT, low-VRAM mode | 5.3 GiB | 78.4 s | 38.8 s |\n\nThe first audio window was ready 10–15 s after the request. Starting the two model processes took 35–37 s with\nwarm compilation caches.\n\n## Use it\n\n1. Install the ACE Music v1 Flash code at the release commit this artifact was built against, then OrbitQuant:\n\n   ```bash\n   git clone https://github.com/ACE-Music/ACE-Music-V1-Flash && cd ACE-Music-V1-Flash\n   git checkout 54cc0996633b726a1d01c7cec9e05816ef9b758e\n   uv sync --extra pytorch --extra vllm --extra encoder-quant\n   uv pip install orbitquant==0.19.1\n   ```\n\n2. Download the release weights (`config.json`, `dit/`, `decoder/` and `lm-int4/` are enough for the command\n   below) and this repository:\n\n   ```bash\n   hf download ACE-Music/ACE-Music-V1-Flash --include \"config.json\" \"dit/*\" \"decoder/*\" \"lm-int4/*\" --local-dir ~/ace/v1-flash\n   hf download WaveCut/ACE-Music-V1-Flash-OrbitQuant-W4A8 --local-dir ~/ace/v1-flash-oq\n   ```\n\n3. Generate from the code checkout. `run_ace_oq.py` takes the arguments of `python -m acemusic.generate` and\n   starts the audio worker with this DiT:\n\n   ```bash\n   ACEMUSIC_SPLIT_VOCAB=1 uv run python ~/ace/v1-flash-oq/run_ace_oq.py --models ~/ace/v1-flash --bits 4 \\\n       --caption \"indie pop rock, clear female vocals, warm guitars, 118 BPM\" \\\n       --lyrics \"$(cat lyrics.txt)\" --out runs\n   ```\n\n   The audio worker log shows `OrbitQuant W4A8 DiT: 150 projections from …`.\n\n`ace_oq.install(path)` is the whole integration: call it in the audio worker process before the release builds\n`AceMusicFlashDiT`, and the 150 projections load from `dit-orbitquant/`; their BF16 weights are never read or\nuploaded. The release DiT file is still read for the text encoders and the layers that stay in BF16.\n\n## What is inside\n\n| Path | Content |\n| --- | --- |\n| `dit-orbitquant/model.safetensors` | the DiT state with the 150 projections packed (691 MB) |\n| `dit-orbitquant/*.json`, `orbitquant_*.safetensors` | OrbitQuant 0.19.1 config, manifest, codebooks and rotations; GPTQ per-layer errors |\n| `ace_oq.py` | the loader, and the refiner query read for packed weights |\n| `ace_oq_worker.py`, `run_ace_oq.py` | start the release's audio worker with the loader installed |\n| `samples/` | the six recordings above |\n| `LICENSE`, `NOTICE` | the ACE Music v1 Flash Community License Agreement and its required notice |\n\nQuantized: `in_proj_qkv`, `in_proj_z` and `out_proj` of the 18 GDN layers; `q_proj`, `k_proj`, `v_proj` and\n`o_proj` of the 6 attention layers; `gate_proj`, `up_proj` and `down_proj` of all 24 MLPs. Kept in BF16: the GDN\ngate projections `in_proj_a` and `in_proj_b`, convolutions, norms, the refiner rows, the text encoders and\neverything outside the backbone. Calibration: GPTQ Hessians from five full sessions (jazz, rap, orchestral,\npunk, ambient) replayed through the streamed 768-frame windows with 15 sampling steps.\n\nThe release's refiner (layers 18–23) reads the query rows of `in_proj_qkv` a second time from the BF16 weight.\nPacked weights have no such weight, so `ace_oq.py` gives each refiner GDN layer an OrbitQuant linear over the\nsame packed rows: a view, no extra memory, bit-identical to the first `key_dim` outputs of the full projection.\n\n## Runtime notes\n\n- CUDA only: the W4A8 matmul is a Triton kernel. Tested on an RTX 4090 with torch 2.14 (CUDA 13.0) and\n  vLLM 0.34 from the release lock file.\n- The eager kernel path is the fastest measured. `ACEMUSIC_COMPILE=1` works with this DiT but gave no speedup\n  on the RTX 4090; CUDA graphs are not supported yet.\n- Results are not bit-identical to the release DiT. With the same seed the plan and the music tokens are the\n  same (the language model is unchanged); the rendering differs as the quality table shows.\n\n## License and attribution\n\nThese weights are a Model Derivative of ACE Music v1 Flash and are distributed under the\n[ACE Music v1 Flash Community License Agreement](LICENSE), with its [Acceptable Use Policy](LICENSE) (for\nexample, no imitation of the voice, name or likeness of a real singer or artist). See [NOTICE](NOTICE) for what was changed.\n\nAny product or service that uses these weights and is available to others must show the text \"ACE Music\" linked\nto [https://acemusic.ai](https://acemusic.ai), as Section 3 of the license describes. Offering them as a service\nwhose main purpose is music generation needs a separate license from TimeDomain (Section 4.3).\n",
+      "arxiv_ids": [
+        "2607.02461"
+      ],
+      "datasets": [],
+      "base_models": [
+        "ACE-Music/ACE-Music-V1-Flash"
+      ],
+      "variants": [],
+      "score": 39,
+      "topic_scores": {
+        "generative_music_audio": 36
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-music, text to music, music generation",
+        "model card links an arXiv paper",
+        "declares license other"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "quantum-suite/MiniMax-Music3-Quantum-MLX",
+      "author": "quantum-suite",
+      "created_at": "2026-12-11",
+      "last_modified": "2026-12-11",
+      "pipeline_tag": "text-to-audio",
+      "tags": [
+        "mlx",
+        "apple-silicon",
+        "music",
+        "text-to-music",
+        "minimax-music3",
+        "quantized",
+        "quantum-suite",
+        "text-to-audio",
+        "base_model:MiniMaxAI/MiniMax-Music3",
+        "base_model:quantized:MiniMaxAI/MiniMax-Music3",
+        "license:other",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "mlx",
+      "license": "other",
+      "gated": false,
+      "url": "https://huggingface.co/quantum-suite/MiniMax-Music3-Quantum-MLX",
+      "card_text": "---\nlicense: other\nlicense_name: minimax-music3-community\nlicense_link: LICENSE\nbase_model: MiniMaxAI/MiniMax-Music3\nbase_model_relation: quantized\nlibrary_name: mlx\npipeline_tag: text-to-audio\ntags:\n- mlx\n- apple-silicon\n- music\n- text-to-music\n- minimax-music3\n- quantized\n- quantum-suite\n---\n\n# MiniMax-Music3 — Quantum MLX\n\nMiniMax-Music3 writes a full song from a description and lyrics: vocals, instruments, up to six minutes, 44.1 kHz stereo. This repository holds\nMLX quantized copies of its weights (8, 6 and 4 bit) for Apple silicon, made for Quantum Music Composer. **This is not an official MiniMax release.**\nThe weights are converted from [MiniMaxAI/MiniMax-Music3](https://huggingface.co/MiniMaxAI/MiniMax-Music3/tree/1b525ccb685ae809f33027c51c351eeb5833cf72).\n\n## Variants\n\n| Variant | Folder | Size of its own files | Download incl. shared files | Peak process memory, 30 s song (measured) |\n|---|---|---|---|---|\n| q8 | `q8/` | 11.8 GB | 12.9 GB | 11.2 GB |\n| q6 | `q6/` | 9.4 GB | 10.5 GB | 9.4 GB |\n| q4 | `q4/` | 7.7 GB | 8.8 GB | 9.2 GB |\n\nThe shared files (`common/`: depth decoder, condition encoder, Flow-VAE decoder, tokenizer, 1.1 GB) are downloaded once. q8 stays closest to the\noriginal; q4 shrinks the language model most and is clearly lossier. The whole repository is 30.0 GB. Recommended unified memory: 16 GB.\n\n## License (summary — read the file `LICENSE`)\n\nMiniMax-Music3 Community License: free to use, copy, modify and distribute with the copyright notice and the licence text. In particular:\na commercial product or service using the model must **show \"MiniMax-Music3\" in its interface**; above US$20 million yearly revenue from such products\nyou need MiniMax's written authorisation; use must follow the Acceptable Use Policy in Exhibit A (no infringement of third-party rights, no impersonation\nwithout consent, no military use, machine-generated content must be disclosed where made public). `NOTICE` has the notices of Qwen3 (Apache-2.0),\nstable-audio-tools (MIT) and DAC (MIT), which the model builds on.\n\n## What's in the repo\n\n```\n.\n├── README.md, LICENSE, NOTICE\n├── common/\n│   ├── depth/        depth decoder (\"local LM\"), 8 bit in every variant\n│   ├── cond/         condition encoder, float32\n│   ├── vocoder/      Flow-VAE decoder, float32\n│   └── tokenizer/    Qwen2 byte-level BPE tokenizer\n├── q8/\n│   ├── quantum-model.json\n│   ├── lm/\n│   └── dit/\n├── q6/\n│   ├── quantum-model.json\n│   ├── lm/\n│   └── dit/\n├── q4/\n│   ├── quantum-model.json\n│   ├── lm/\n│   └── dit/\n```\n\nEach `<variant>/quantum-model.json` is the Quantum Suite manifest of that variant: every file it needs with its size and SHA-256, the source pin and the provenance.\n\n## Usage\n\nThe files are installed and loaded by Quantum Music Composer (part of the Quantum Suite) through its shared model store. They are not a drop-in for\nPyTorch or `diffusers`; for those use the original [MiniMaxAI/MiniMax-Music3](https://huggingface.co/MiniMaxAI/MiniMax-Music3).\n\n## Provenance\n\nUpstream: [MiniMaxAI/MiniMax-Music3](https://huggingface.co/MiniMaxAI/MiniMax-Music3/tree/1b525ccb685ae809f33027c51c351eeb5833cf72) @ `1b525ccb685ae809f33027c51c351eeb5833cf72`. Converter: Quantum Music Composer\n([exalandru/Quantum-Music-Composer](https://github.com/exalandru/Quantum-Music-Composer)) from commit `c233abc4abf3d2bdabead2ae672cc2362a93d685` plus later uncommitted work.\n\n| Upstream file | Upstream SHA-256 |\n|---|---|\n| `language_model/model-00001-of-00004.safetensors` | `1e95924a158b45b67cfad04fa0f0a352e5a263e69338734d7c1d558be776cc98` |\n| `language_model/model-00002-of-00004.safetensors` | `fde2d335eef7eafa268d35e53d4b040ee51d2f3fa727f9855b4c97d88a2892da` |\n| `language_model/model-00003-of-00004.safetensors` | `6549a831637ab678a573047e7fa8fdf966998c4f45330e6eb7573d67f7b9b4c6` |\n| `language_model/model-00004-of-00004.safetensors` | `a1c9865f357b64d3ae9f428fb98a844831e5a0aee9ed17b19bd7f7be32b964a9` |\n| `rvq_depth_decoder/diffusion_pytorch_model.safetensors` | `80e86ab006bb5c8d4f223205045035a1c77b2bb9c3be9a86d7e740bbafe5ddf0` |\n| `transformer/diffusion_pytorch_model-00001-of-00002.safetensors` | `1943baebe93b5d5a57e9e1f603d9cef51a73a55e7a42f52913932dc06dcf10f0` |\n| `transformer/diffusion_pytorch_model-00002-of-00002.safetensors` | `b2f9e29d241e107e5a281f8b369d6db48eee983917df966c56d7b8dd0bd482c2` |\n| `condition_encoder/diffusion_pytorch_model.safetensors` | `83179c5eaa9a68a370affe0c1b96c2179f659ea4175666b31071490a202c2a4d` |\n| `vocoder/diffusion_pytorch_model.safetensors` | `daf0bf0560ea978ce7b5ec3e82f420a44429efef18bdfbe3c714d55ceffbe934` |\n\n## Changes made\n\n- The Linear weights of the language model (36 layers) and of the DiT (36 blocks) are MLX-affine quantized with group size 64 (packed `uint32`\n  weight + `bfloat16` scales and biases): q8 = 8 bits, q6 = 6 bits, q4 = 4 bits for the language model and 6 bits for the DiT (measured: a 4-bit DiT\n  moves the velocity 2-3 times as far as the reference's own bf16 rounding, a 6-bit one 0.5-0.8 times).\n- The depth decoder (the 4-layer local language model; its hidden states condition the DiT directly) is 8 bit in every variant, because 6 and 4 bits\n  moved its hidden states by 1.5x and 6x the reference's own bf16 rounding.\n- `lm_head` is cut to the 16,385 rows the sampler can read (exact: every other id is masked by the reference pipeline). Embeddings, norms and the depth\n  decoder's tables are `bfloat16`; the DiT's norms, biases and 1x1 convolutions, the condition encoder and the Flow-VAE decoder are `float32` and not\n  quantized.\n- Re-sharded; tensor names are the upstream names plus `.scales` / `.biases`. No training, fine-tuning or merging. The rules and their measurements are\n  in the converter's notes (`PORT-NOTES.md`, \"MiniMax Music 3 quantization\").\n\n## License\n\nMiniMax-Music3 Community License (file `LICENSE`, Copyright (c) 2026 MiniMax). See `NOTICE` for the upstream attribution, the statement of changes and\nthe notices of the third-party components.\n",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "MiniMaxAI/MiniMax-Music3"
+      ],
+      "variants": [],
+      "score": 32,
+      "topic_scores": {
+        "generative_music_audio": 31
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-music, text to music, text-to-audio (pipeline tag)",
+        "declares license other"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "HojoAI/Hojo-TTS-Light-V2",
+      "author": "HojoAI",
+      "created_at": "2026-12-11",
+      "last_modified": "2026-12-12",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "onnx",
+        "safetensors",
+        "hojo",
+        "streaming",
+        "voice-cloning",
+        "zero-shot",
+        "flow-matching",
+        "speech-synthesis",
+        "text-to-speech",
+        "en",
+        "zh",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/HojoAI/Hojo-TTS-Light-V2",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 23,
+      "topic_scores": {
+        "speech_models": 22
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: speech synthesis, text-to-speech (pipeline tag), voice cloning",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "TheStinger/Ilaria_RVC",
+      "author": "TheStinger",
+      "created_at": "2026-11-01",
+      "last_modified": "2026-12-11",
+      "pipeline_tag": "audio-to-audio",
+      "tags": [
+        "voice-conversion",
+        "rvc",
+        "audio",
+        "text-to-speech",
+        "audio-to-audio",
+        "en",
+        "license:mit",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 1,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "mit",
+      "gated": false,
+      "url": "https://huggingface.co/TheStinger/Ilaria_RVC",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 21,
+      "topic_scores": {
+        "audio_understanding_reasoning": 10,
+        "speech_models": 10
+      },
+      "matched_topics": [
+        "Audio Understanding & Reasoning",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech",
+        "Audio Understanding & Reasoning: audio-text",
+        "declares license mit"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "Kiraminev/mms-tts-tat-tatartts-120m",
+      "author": "Kiraminev",
+      "created_at": "2026-12-11",
+      "last_modified": "2026-12-11",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "transformers",
+        "safetensors",
+        "vits",
+        "text-to-audio",
+        "mms",
+        "tatar",
+        "text-to-speech",
+        "tt",
+        "dataset:issai/TatarTTS",
+        "arxiv:2305.13516",
+        "base_model:facebook/mms-tts-tat",
+        "base_model:finetune:facebook/mms-tts-tat",
+        "license:cc-by-nc-4.0",
+        "endpoints_compatible",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "transformers",
+      "license": "cc-by-nc-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/Kiraminev/mms-tts-tat-tatartts-120m",
+      "card_text": "",
+      "arxiv_ids": [
+        "2305.13516"
+      ],
+      "datasets": [
+        "issai/TatarTTS"
+      ],
+      "base_models": [
+        "facebook/mms-tts-tat"
+      ],
+      "variants": [],
+      "score": 19,
+      "topic_scores": {
+        "generative_music_audio": 14,
+        "speech_models": 2
+      },
+      "matched_topics": [
+        "Generative Music & Audio",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-audio",
+        "model card links an arXiv paper",
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag)",
+        "declares license cc-by-nc-4.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "YukiHSun/speecht5_finetuned_voxpopuli_nl",
+      "author": "YukiHSun",
+      "created_at": "2026-12-11",
+      "last_modified": "2026-12-11",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "transformers",
+        "tensorboard",
+        "safetensors",
+        "speecht5",
+        "text-to-audio",
+        "generated_from_trainer",
+        "text-to-speech",
+        "nl",
+        "dataset:facebook/voxpopuli",
+        "base_model:microsoft/speecht5_tts",
+        "base_model:finetune:microsoft/speecht5_tts",
+        "license:mit",
+        "endpoints_compatible",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "transformers",
+      "license": "mit",
+      "gated": false,
+      "url": "https://huggingface.co/YukiHSun/speecht5_finetuned_voxpopuli_nl",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [
+        "facebook/voxpopuli"
+      ],
+      "base_models": [
+        "microsoft/speecht5_tts"
+      ],
+      "variants": [],
+      "score": 17,
+      "topic_scores": {
+        "generative_music_audio": 14,
+        "speech_models": 2
+      },
+      "matched_topics": [
+        "Generative Music & Audio",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-audio",
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag)",
+        "declares license mit"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "CollectionStudio/magenta-realtime-3",
+      "author": "CollectionStudio",
+      "created_at": "2026-12-11",
+      "last_modified": "2026-12-11",
+      "pipeline_tag": "audio-to-audio",
+      "tags": [
+        "magenta-realtime-3",
+        "tflite",
+        "text-to-audio",
+        "audio-to-audio",
+        "arxiv:2508.04651",
+        "arxiv:2508.05207",
+        "arxiv:2205.01917",
+        "arxiv:2208.12415",
+        "license:cc-by-4.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "magenta-realtime-3",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/CollectionStudio/magenta-realtime-3",
+      "card_text": "",
+      "arxiv_ids": [
+        "2508.04651",
+        "2508.05207",
+        "2205.01917",
+        "2208.12415"
+      ],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 17,
+      "topic_scores": {
+        "generative_music_audio": 14
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-audio",
+        "model card links an arXiv paper",
+        "declares license cc-by-4.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "Nimaone/pocket-tts-farsi-v2-onnx",
+      "author": "Nimaone",
+      "created_at": "2026-09-16",
+      "last_modified": "2026-12-11",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "onnx",
+        "persian",
+        "tts",
+        "text-to-speech",
+        "voice-cloning",
+        "cpu",
+        "fa",
+        "base_model:mehdi-hf/pocket-tts-farsi-v2",
+        "base_model:quantized:mehdi-hf/pocket-tts-farsi-v2",
+        "license:cc-by-nc-4.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 21,
+      "trending_score": 0.0,
+      "library_name": "onnx",
+      "license": "cc-by-nc-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/Nimaone/pocket-tts-farsi-v2-onnx",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "mehdi-hf/pocket-tts-farsi-v2"
+      ],
+      "variants": [],
+      "score": 16,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license cc-by-nc-4.0",
+        "community likes 21"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "starsimpson/mms-tts-eus",
+      "author": "starsimpson",
+      "created_at": "2026-12-11",
+      "last_modified": "2026-12-11",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "transformers.js",
+        "onnx",
+        "vits",
+        "text-to-audio",
+        "text-to-speech",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "transformers.js",
+      "license": "unknown",
+      "gated": false,
+      "url": "https://huggingface.co/starsimpson/mms-tts-eus",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 16,
+      "topic_scores": {
+        "generative_music_audio": 14,
+        "speech_models": 2
+      },
+      "matched_topics": [
+        "Generative Music & Audio",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-audio",
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag)"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "beyoru/eVi1-TTS-282m-base",
+      "author": "beyoru",
+      "created_at": "2026-12-10",
+      "last_modified": "2026-12-12",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "pytorch",
+        "safetensors",
+        "vietnamese",
+        "text-to-speech",
+        "tts",
+        "voice-cloning",
+        "zero-shot",
+        "vi",
+        "dataset:beyoru/eVi-data-mini",
+        "license:cc-by-nc-4.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 3,
+      "trending_score": 0.0,
+      "library_name": "pytorch",
+      "license": "cc-by-nc-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/beyoru/eVi1-TTS-282m-base",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [
+        "beyoru/eVi-data-mini"
+      ],
+      "base_models": [],
+      "variants": [],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license cc-by-nc-4.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "drmhse/qwen3-tts-swahili",
+      "author": "drmhse",
+      "created_at": "2026-09-27",
+      "last_modified": "2026-12-12",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "text-to-speech",
+        "lora",
+        "swahili",
+        "kenyan-swahili",
+        "voice-cloning",
+        "sw",
+        "base_model:Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "base_model:adapter:Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "license:cc-by-sa-4.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 1,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "cc-by-sa-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/drmhse/qwen3-tts-swahili",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+      ],
+      "variants": [],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license cc-by-sa-4.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "spinningmelon/irodori-tts-zh-en-aemeath",
+      "author": "spinningmelon",
+      "created_at": "2026-11-14",
+      "last_modified": "2026-12-12",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "onnx",
+        "safetensors",
+        "irodori-tts",
+        "voice-cloning",
+        "code-switching",
+        "text-to-speech",
+        "zh",
+        "en",
+        "base_model:Aratako/Irodori-TTS-v4.1-Small",
+        "base_model:quantized:Aratako/Irodori-TTS-v4.1-Small",
+        "license:cc-by-nc-4.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 1,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "cc-by-nc-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/spinningmelon/irodori-tts-zh-en-aemeath",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "Aratako/Irodori-TTS-v4.1-Small"
+      ],
+      "variants": [],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license cc-by-nc-4.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "Mokuichi147/Irodori-TTS-v5-Small-MF-CoreML",
+      "author": "Mokuichi147",
+      "created_at": "2026-12-11",
+      "last_modified": "2026-12-12",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "coreml",
+        "voice-cloning",
+        "text-to-speech",
+        "ja",
+        "base_model:Aratako/Irodori-TTS-v5-Small-MF",
+        "base_model:quantized:Aratako/Irodori-TTS-v5-Small-MF",
+        "license:other",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "coreml",
+      "license": "other",
+      "gated": false,
+      "url": "https://huggingface.co/Mokuichi147/Irodori-TTS-v5-Small-MF-CoreML",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "Aratako/Irodori-TTS-v5-Small-MF",
+        "Aratako/Semantic-DACVAE-Japanese-32dim",
+        "sbintuitions/modernbert-ja-310m"
+      ],
+      "variants": [],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license other"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "Synapsr/komz-tts-max-v1",
+      "author": "Synapsr",
+      "created_at": "2026-12-12",
+      "last_modified": "2026-12-12",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "qwen-tts",
+        "safetensors",
+        "qwen3_tts",
+        "breton",
+        "br",
+        "text-to-speech",
+        "tts",
+        "voice-cloning",
+        "zero-shot-tts",
+        "komz-tts",
+        "qwen3-tts",
+        "dialects",
+        "kltg",
+        "24khz",
+        "emotional-tts",
+        "prosody-control",
+        "fr",
+        "base_model:Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "base_model:finetune:Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "license:apache-2.0",
+        "model-index",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "qwen-tts",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/Synapsr/komz-tts-max-v1",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+      ],
+      "variants": [],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "ArifiLabs/OmniVoice-GGUF",
+      "author": "ArifiLabs",
+      "created_at": "2026-12-12",
+      "last_modified": "2026-12-12",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "gguf",
+        "omnivoice",
+        "tts",
+        "voice-cloning",
+        "multilingual",
+        "arabic",
+        "romanian",
+        "bosnian",
+        "serbian",
+        "llama-voice.cpp",
+        "text-to-speech",
+        "en",
+        "ar",
+        "ro",
+        "bs",
+        "hr",
+        "sr",
+        "fr",
+        "de",
+        "es",
+        "it",
+        "pl",
+        "pt",
+        "zh",
+        "ja",
+        "ko",
+        "base_model:k2-fsa/OmniVoice",
+        "base_model:quantized:k2-fsa/OmniVoice",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "gguf",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/ArifiLabs/OmniVoice-GGUF",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "k2-fsa/OmniVoice"
+      ],
+      "variants": [],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "liangwenrui/S2ST-VoiceEval",
+      "author": "liangwenrui",
+      "created_at": "2026-10-08",
+      "last_modified": "2026-12-11",
+      "pipeline_tag": "audio-classification",
+      "tags": [
+        "safetensors",
+        "speech-to-speech",
+        "speaker-similarity",
+        "wavlm",
+        "voice-preservation",
+        "decision-model",
+        "audio-classification",
+        "zh",
+        "en",
+        "arxiv:2612.14337",
+        "license:cc-by-sa-3.0",
+        "region:us"
+      ],
+      "downloads": 10,
+      "likes": 1,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "cc-by-sa-3.0",
+      "gated": false,
+      "url": "https://huggingface.co/liangwenrui/S2ST-VoiceEval",
+      "card_text": "",
+      "arxiv_ids": [
+        "2612.14337"
+      ],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 12
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: speech-to-speech",
+        "model card links an arXiv paper",
+        "declares license cc-by-sa-3.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "audiohacking/flemma",
+      "author": "audiohacking",
+      "created_at": "2026-12-11",
+      "last_modified": "2026-12-11",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "gguf",
+        "text-to-speech",
+        "voice-cloning",
+        "llama.cpp",
+        "rocm",
+        "strix-halo",
+        "base_model:Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+        "base_model:quantized:Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+        "license:apache-2.0",
+        "endpoints_compatible",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/audiohacking/flemma",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "Qwen/Qwen3-TTS-12Hz-0.6B-Base"
+      ],
+      "variants": [],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "Rotanak168/VoxPocket-V6",
+      "author": "Rotanak168",
+      "created_at": "2026-12-11",
+      "last_modified": "2026-12-11",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "voxcpm",
+        "safetensors",
+        "khmer",
+        "tts",
+        "text-to-speech",
+        "voice-cloning",
+        "code-mixing",
+        "emotion",
+        "long-text",
+        "km",
+        "en",
+        "base_model:openbmb/VoxCPM1.5",
+        "base_model:finetune:openbmb/VoxCPM1.5",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "voxcpm",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/Rotanak168/VoxPocket-V6",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [
+        "muyleanging/VoxPocket-TTS-Khmer-Data-Preview"
+      ],
+      "base_models": [
+        "openbmb/VoxCPM1.5"
+      ],
+      "variants": [
+        "Rotanak168/VoxPocket-V5"
+      ],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "audio-cpp/ACE-Music-V1-Flash-GGUF",
+      "author": "audio-cpp",
+      "created_at": "2026-12-11",
+      "last_modified": "2026-12-12",
+      "pipeline_tag": "text-to-audio",
+      "tags": [
+        "audio.cpp",
+        "gguf",
+        "music-generation",
+        "text-to-audio",
+        "base_model:ACE-Music/ACE-Music-V1-Flash",
+        "base_model:quantized:ACE-Music/ACE-Music-V1-Flash",
+        "license:other",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 2,
+      "trending_score": 0.0,
+      "library_name": "audio.cpp",
+      "license": "other",
+      "gated": false,
+      "url": "https://huggingface.co/audio-cpp/ACE-Music-V1-Flash-GGUF",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "ACE-Music/ACE-Music-V1-Flash"
+      ],
+      "variants": [],
+      "score": 14,
+      "topic_scores": {
+        "generative_music_audio": 13
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: music generation, text-to-audio (pipeline tag)",
+        "declares license other"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "rithsila/indextts-2.5-khmer",
+      "author": "rithsila",
+      "created_at": "2026-12-09",
+      "last_modified": "2026-12-12",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "indextts",
+        "tts",
+        "text-to-speech",
+        "khmer",
+        "cambodian",
+        "zero-shot-tts",
+        "voice-cloning",
+        "indextts-2.5",
+        "full-finetune",
+        "pytorch",
+        "km",
+        "base_model:IndexTeam/IndexTTS-2.5",
+        "base_model:finetune:IndexTeam/IndexTTS-2.5",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "indextts",
+      "license": "unknown",
+      "gated": true,
+      "url": "https://huggingface.co/rithsila/indextts-2.5-khmer",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "IndexTeam/IndexTTS-2.5"
+      ],
+      "variants": [],
+      "score": 14,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "mimba/mimba-tune",
+      "author": "mimba",
+      "created_at": "2026-11-07",
+      "last_modified": "2026-12-12",
+      "pipeline_tag": "text-to-audio",
+      "tags": [
+        "peft",
+        "safetensors",
+        "music",
+        "music-generation",
+        "lora",
+        "ace-step",
+        "african-music",
+        "bikutsi",
+        "amapiano",
+        "zouk",
+        "sega",
+        "makossa",
+        "afrobeat",
+        "text-to-audio",
+        "fr",
+        "en",
+        "base_model:ACE-Music/Ace-Step1.5",
+        "base_model:adapter:ACE-Music/Ace-Step1.5",
+        "license:other",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "peft",
+      "license": "other",
+      "gated": true,
+      "url": "https://huggingface.co/mimba/mimba-tune",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "ACE-Step/Ace-Step1.5"
+      ],
+      "variants": [],
+      "score": 14,
+      "topic_scores": {
+        "generative_music_audio": 13
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: music generation, text-to-audio (pipeline tag)",
+        "declares license other"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "higa2515/ACE-Music-V1-Flash-v100-GGUF",
+      "author": "higa2515",
+      "created_at": "2026-12-12",
+      "last_modified": "2026-12-12",
+      "pipeline_tag": "text-to-audio",
+      "tags": [
+        "ace-music",
+        "gguf",
+        "fp16",
+        "volta",
+        "v100",
+        "sm_70",
+        "music-generation",
+        "text-to-audio",
+        "base_model:ACE-Music/ACE-Music-V1-Flash",
+        "base_model:quantized:ACE-Music/ACE-Music-V1-Flash",
+        "license:other",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "ace-music",
+      "license": "other",
+      "gated": false,
+      "url": "https://huggingface.co/higa2515/ACE-Music-V1-Flash-v100-GGUF",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "ACE-Music/ACE-Music-V1-Flash"
+      ],
+      "variants": [],
+      "score": 14,
+      "topic_scores": {
+        "generative_music_audio": 13
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: music generation, text-to-audio (pipeline tag)",
+        "declares license other"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "yiakwy-xpu-team/YuE2-3B-INT8-H128",
+      "author": "yiakwy-xpu-team",
+      "created_at": "2026-12-04",
+      "last_modified": "2026-12-12",
+      "pipeline_tag": "text-to-audio",
+      "tags": [
+        "sglang",
+        "yue2",
+        "music-generation",
+        "int8",
+        "quantization",
+        "text-to-audio",
+        "custom_code",
+        "en",
+        "zh",
+        "base_model:m-a-p/YuE2-3B",
+        "base_model:quantized:m-a-p/YuE2-3B",
+        "license:cc-by-nc-4.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "sglang",
+      "license": "cc-by-nc-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/yiakwy-xpu-team/YuE2-3B-INT8-H128",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "m-a-p/YuE2-3B"
+      ],
+      "variants": [],
+      "score": 14,
+      "topic_scores": {
+        "generative_music_audio": 13
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: music generation, text-to-audio (pipeline tag)",
+        "declares license cc-by-nc-4.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "NidAll/ACE-Music-V1-Flash-Hybrid-W4A8-INT8",
+      "author": "NidAll",
+      "created_at": "2026-12-11",
+      "last_modified": "2026-12-11",
+      "pipeline_tag": "text-to-audio",
+      "tags": [
+        "diffusion-single-file",
+        "comfyui",
+        "quantized",
+        "w4a8",
+        "int8",
+        "convrot",
+        "music-generation",
+        "text-to-audio",
+        "base_model:ACE-Music/ACE-Music-V1-Flash",
+        "base_model:finetune:ACE-Music/ACE-Music-V1-Flash",
+        "license:other",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "diffusion-single-file",
+      "license": "other",
+      "gated": false,
+      "url": "https://huggingface.co/NidAll/ACE-Music-V1-Flash-Hybrid-W4A8-INT8",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "ACE-Music/ACE-Music-V1-Flash"
+      ],
+      "variants": [],
+      "score": 14,
+      "topic_scores": {
+        "generative_music_audio": 13
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: music generation, text-to-audio (pipeline tag)",
+        "declares license other"
+      ],
+      "is_new": true
+    }
+  ]
+}
