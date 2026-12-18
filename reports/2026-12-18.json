@@ -1,0 +1,2439 @@
+{
+  "generated_at": "2026-12-18",
+  "window_start": "2026-12-11",
+  "source_counts": {
+    "arxiv": 94,
+    "semantic_scholar": 65
+  },
+  "errors": [],
+  "papers": [
+    {
+      "source": "arxiv",
+      "source_id": "2612.28147",
+      "title": "Ungrounded Spans and Unverified Claims: Auditing and Aligning Explain-then-Decide Models for Partial Audio Deepfake Detection",
+      "abstract": "Standard metrics for partial speech deepfake detection do not assess whether models can recognize a mismatch between reported and actual edit locations. We audited two explain-then-decide audio-language models, VeriSpoof and ThinkOmni. Linear probes distinguished edited from unedited regions using final-layer audio-token representations. Yet on PartialSpoof, even when the first edit lasting at least 200 ms began after 150 ms, over 91% of timestamped reports placed the first edit onset within 50 ms of the recording start. With the audio fixed, spoof scores depended far more on whether an edit was claimed than where. To assess explanation reliability, we combined localization overlap with verifying the claimed interval. Paired tests inserted a spoofed segment at two positions in genuine speech, requiring matching claims to outscore displaced ones at both. Guided by a white-box study, we trained low-rank adapters with frozen acoustic encoders using group relative policy optimization (GRPO) for localization followed by counterfactual supervision for verification. On PartialSpoof, GRPO improved localization in both models, more than doubling VeriSpoof's mean intersection over union from 0.177 to 0.438. Both models nevertheless accepted all 488 displaced claims. Subsequent counterfactual training reduced these counts to 60 (VeriSpoof) and 190 (ThinkOmni). Compared with single-stage baselines on the same speaker-disjoint split, two-stage alignment improved localization while preserving or lowering utterance-level equal error rates. Paired ranking accuracy rose from 12.5% to 98.0% for VeriSpoof and 84.5% for ThinkOmni. On an ADD 2023 Track 2 subset, both reached 84.0% without further training, up from 2.0% and 3.0%, respectively.",
+      "authors": [
+        "Yunlong Wang",
+        "Zengqiang Shang",
+        "Li Wang",
+        "Pengyuan Zhang"
+      ],
+      "published": "2026-12-17",
+      "updated": "2026-12-17",
+      "url": "https://arxiv.org/abs/2612.28147",
+      "pdf_url": "https://arxiv.org/pdf/2612.28147v1",
+      "doi": "",
+      "venue": "",
+      "categories": [
+        "cs.SD"
+      ],
+      "code_urls": [],
+      "sources": [
+        "arxiv"
+      ],
+      "score": 25,
+      "topic_scores": {
+        "audio_language_models": 7,
+        "evaluation_alignment_safety": 18
+      },
+      "matched_topics": [
+        "Audio & Speech Language Models",
+        "Evaluation, Alignment, Safety & Copyright"
+      ],
+      "reasons": [
+        "Evaluation, Alignment, Safety & Copyright: audio deepfake, speech deepfake",
+        "Audio & Speech Language Models: audio-language model"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.18324",
+      "title": "WaveRL: Reinforcement Learning for Expressive Speech Distillation in Large Audio Language Models",
+      "abstract": "Large Audio Language Models (LALMs) must not only generate semantically correct responses but also produce natural, appropriate, and expressive speech. However, compared with specialized text-to-speech (TTS) models, current LALMs still lag in acoustic expressiveness. Transferring specialized TTS capabilities to LALMs is therefore an important direction for improving speech expressiveness. On-policy distillation (OPD) offers a promising approach to this transfer by leveraging teacher feedback on the student's outputs. However, conventional token-level OPD relies on compatible output representations between teacher and student models. Since LALMs and specialized TTS models often employ different speech tokenizers and codebook structures, directly matching their output distributions is challenging. We propose WaveRL, a reinforcement learning framework that uses waveforms as a common interface to distill expressive speech generation capabilities from specialized TTS models into LALMs without requiring shared speech vocabularies or explicit token alignment. Specifically, WaveRL decodes student-generated speech into waveforms and encodes them using a frozen TTS teacher. Given the response text and target expressive conditions, the teacher computes the candidate speech's conditional log likelihood as an acoustic reward. We combine this reward with semantic rewards and speech quality constraints, and employ Group Relative Policy Optimization (GRPO) to optimize the student policy. Experiments on Fun-Audio-Chat-8B and StepAudio2-mini show relative improvements of 8.4\\% and 9.1\\% in VStyle Overall, and 5.6\\% and 4.4\\% in EchoMind VES, respectively, over their respective base models. VoiceBench results further show that WaveRL largely preserves general speech understanding and interaction capabilities while improving speech expressiveness.",
+      "authors": [
+        "Tianle Liang",
+        "Chong Deng",
+        "Yifu Chen",
+        "Shengpeng Ji",
+        "Yijun Chen",
+        "Jingyu Lu",
+        "Qian Chen",
+        "Xiangang Li",
+        "Xiaoda Yang",
+        "Changhao Pan",
+        "Yangzhuo Li",
+        "Fan Zhuo",
+        "Zhou Zhao"
+      ],
+      "published": "2026-12-11",
+      "updated": "2026-12-11",
+      "url": "https://arxiv.org/abs/2612.18324",
+      "pdf_url": "https://arxiv.org/pdf/2612.18324v1",
+      "doi": "10.48550/arxiv.2612.18324",
+      "venue": "arXiv.org",
+      "categories": [
+        "cs.SD"
+      ],
+      "code_urls": [],
+      "sources": [
+        "arxiv",
+        "semantic_scholar"
+      ],
+      "score": 23,
+      "topic_scores": {
+        "audio_language_models": 12,
+        "speech_models": 10
+      },
+      "matched_topics": [
+        "Audio & Speech Language Models",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Audio & Speech Language Models: audio language model",
+        "Speech Generation, Recognition & Dialogue: speech generation, text-to-speech",
+        "found in multiple academic sources"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.20156",
+      "title": "Irodori-TTS v5 Technical Report",
+      "abstract": "We present Irodori-TTS v5, an open Japanese text-to-speech model. It is a diffusion transformer trained with flow matching that generates the continuous latents of an audio variational autoencoder (VAE). A single model supports zero-shot voice cloning from up to 120 seconds of reference audio, voice design from a free-form description of the speaker, style control from a description of the delivery, local control through tags written inside the text, and continuation of an existing recording. It is trained on about 123,000 hours of speech whose captions and tags were written by a fine-tuned audio language model. On the Joyo Kanji Yomi Benchmark: Parakeet Edition, Irodori-TTS v5 reaches a reading accuracy of 95.1% without reference audio, the highest among the open models we compare with. We also release a MeanFlow-distilled model that generates in four steps without classifier-free guidance and stays close to the 40-step model in reading accuracy and speaker similarity. Code and weights are available at https://github.com/Aratako/Irodori-TTS and https://huggingface.co/Aratako/Irodori-TTS-v5-Small.",
+      "authors": [
+        "Chihiro Arata"
+      ],
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "url": "https://arxiv.org/abs/2612.20156",
+      "pdf_url": "https://arxiv.org/pdf/2612.20156v1",
+      "doi": "10.48550/arxiv.2612.20156",
+      "venue": "16 pages, 1 figure. Code: https://github.com/Aratako/Irodori-TTS",
+      "categories": [
+        "cs.SD",
+        "eess.AS"
+      ],
+      "code_urls": [
+        "https://github.com/Aratako/Irodori-TTS"
+      ],
+      "sources": [
+        "arxiv",
+        "semantic_scholar"
+      ],
+      "score": 20,
+      "topic_scores": {
+        "audio_language_models": 6,
+        "speech_models": 11
+      },
+      "matched_topics": [
+        "Audio & Speech Language Models",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech, voice cloning",
+        "Audio & Speech Language Models: audio language model",
+        "has open-source code link",
+        "found in multiple academic sources"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.28948",
+      "title": "Omni-PsyBench: Benchmarking Counseling Competence of Text and Speech Language Models over Multi-Session Counseling",
+      "abstract": "Large language models (LLMs) are increasingly deployed for mental-health support. Most existing benchmarks, however, focus on single-session dialogues, static reconstructions, or text-only interactions, falling short of evaluating therapeutic continuity across a full course of care. We introduce Omni-PsyBench, a Chinese-language benchmark for evaluating both text and speech language models in simulated multi-session cognitive behavioral therapy (CBT). We simulated a client grounded in diverse profiles that maintains persistent memory and evolving affective and cognitive states across sessions. To assess longitudinal competence, we built a multidimensional evaluation framework integrating clinical instruments with goal-oriented, client-state, and safety measures, refined via expert calibration and examined across multiple automated judges. We evaluated 22 text models and 11 speech systems, and we found frontier models were rated highly on empathy, yet rated relatively low among the CBT skills. We also observed that native interactive speech systems still trail cascaded text-to-speech pipelines, underscoring substantial room for improvement in end-to-end spoken counseling. By unifying stateful multi-session simulation, stage-aware clinical evaluation, and text-and-speech benchmarking, Omni-PsyBench provides a principled testbed for longitudinal, multimodal AI counseling systems. We release our evaluation code at https://github.com/Lingxi-mental-health/Omni-PsyBench",
+      "authors": [
+        "Shihao Xu",
+        "Mingcong Zuo",
+        "Xinying Zhang",
+        "Zhenlin Zhang",
+        "Jiani Cheng",
+        "Wenbo Wang",
+        "Weiling Chen",
+        "Yuqi Zhang",
+        "Yuting Yan",
+        "Jingwen Jin",
+        "Haiyang Geng",
+        "Dongjie Tao",
+        "Minghao Wang"
+      ],
+      "published": "2026-12-17",
+      "updated": "2026-12-17",
+      "url": "https://arxiv.org/abs/2612.28948",
+      "pdf_url": "https://arxiv.org/pdf/2612.28948v1",
+      "doi": "",
+      "venue": "",
+      "categories": [
+        "cs.AI",
+        "cs.HC"
+      ],
+      "code_urls": [
+        "https://github.com/Lingxi-mental-health/Omni-PsyBench"
+      ],
+      "sources": [
+        "arxiv"
+      ],
+      "score": 19,
+      "topic_scores": {
+        "audio_language_models": 12,
+        "speech_models": 5
+      },
+      "matched_topics": [
+        "Audio & Speech Language Models",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Audio & Speech Language Models: speech language model",
+        "Speech Generation, Recognition & Dialogue: text-to-speech",
+        "has open-source code link"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.28201",
+      "title": "MMAX-ja: A Japanese Audio Benchmark that Localizes, Extends, and Audits Its Source Benchmarks",
+      "abstract": "Standard benchmarks broadly evaluate large audio-language models (LALMs). However, regional audio understanding falls outside their scope. This paper proposes MMAX-ja, a Japanese audio understanding benchmark suite that extends MMAU, MMAU-Pro, and MMAR with regional sounds. MMAX-ja localizes the three benchmarks into Japanese (7305 items) to test universal audio understanding, and extends them with 775 items using Japanese-sourced audio to test how that understanding applies to regional sounds. A human-in-the-loop process with LLM-human quality gates translates and generates the items. Its cross-lingual verification also audits the original benchmarks, uncovering 394 questionable items that distort sub-category scores and 231 local-knowledge items that add difficulty beyond listening. Evaluations of five LALMs confirm that scores stay consistent across translation, and that the extended items assess audio understanding of regional sounds. We release our benchmark to foster reliable LALM evaluation in the Japanese context.",
+      "authors": [
+        "Daisuke Niizumi",
+        "Yukiya Hono",
+        "Haesung Jeon",
+        "Ryo Sato",
+        "Hayato Futami",
+        "Quentin Jodelet",
+        "Yu Nakagome",
+        "Yuki Ito",
+        "Yusuke Fujita",
+        "Yui Sudo"
+      ],
+      "published": "2026-12-17",
+      "updated": "2026-12-17",
+      "url": "https://arxiv.org/abs/2612.28201",
+      "pdf_url": "https://arxiv.org/pdf/2612.28201v1",
+      "doi": "",
+      "venue": "5 pages, 1 figure, 5 tables",
+      "categories": [
+        "cs.SD",
+        "eess.AS"
+      ],
+      "code_urls": [],
+      "sources": [
+        "arxiv"
+      ],
+      "score": 17,
+      "topic_scores": {
+        "audio_language_models": 7,
+        "audio_understanding_reasoning": 5,
+        "evaluation_alignment_safety": 10
+      },
+      "matched_topics": [
+        "Audio & Speech Language Models",
+        "Audio Understanding & Reasoning",
+        "Evaluation, Alignment, Safety & Copyright"
+      ],
+      "reasons": [
+        "Evaluation, Alignment, Safety & Copyright: audio benchmark",
+        "Audio & Speech Language Models: audio-language model",
+        "Audio Understanding & Reasoning: audio understanding"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.27663",
+      "title": "Streaming Contextual Biasing for On-Device Speech LLMs",
+      "abstract": "Prompt-based contextual biasing, which gives a speech large language model (speech LLM) a list of relevant names in its prompt, improves automatic speech recognition, but current models are too large and too slow with long lists for devices such as wearables. We bring prompt-based biasing to a small streaming speech LLM through two parallel efforts. For accuracy, biasing supervised fine-tuning (SFT) on lists that mix true entities with many distractors is followed by biasing-aware reinforcement learning (RL) that rewards the right list entries and penalizes wrong ones. For efficiency, batch-shared lists let training utterances share one list, masked list attention exposes the list to only a few decoder layers, and a train-free per-step top-k retrieval keeps only the best-matching entries visible at each step. With 1000-entry lists, the model reduces word error rate (WER) by 10% on six public test sets, with 69% fewer entity-word errors, and by 46% on non-public test sets with each user's contact list, all relative to non-biasing baselines. On device with 4-bit weights, top-k retrieval makes each decoding step 1.9x faster than attending to the whole list, and without a list, the model stays within 0.2 WER points of a model trained without lists.",
+      "authors": [
+        "Mohammad Sadegh Rasooli",
+        "Chao-Wei Huang",
+        "Suwon Shon"
+      ],
+      "published": "2026-12-16",
+      "updated": "2026-12-16",
+      "url": "https://arxiv.org/abs/2612.27663",
+      "pdf_url": "https://arxiv.org/pdf/2612.27663v1",
+      "doi": "",
+      "venue": "",
+      "categories": [
+        "cs.CL",
+        "cs.SD"
+      ],
+      "code_urls": [],
+      "sources": [
+        "arxiv"
+      ],
+      "score": 17,
+      "topic_scores": {
+        "audio_language_models": 14,
+        "speech_models": 3
+      },
+      "matched_topics": [
+        "Audio & Speech Language Models",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Audio & Speech Language Models: speech llm",
+        "Speech Generation, Recognition & Dialogue: automatic speech recognition"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.18411",
+      "title": "AuscultSafe: Learning When Not to Answer in Medical Audio-Language Models",
+      "abstract": "As audio-language models move from classification toward open-ended clinical text generation, reliability becomes central: a system must not only produce an answer, but also judge whether that answer can be trusted. We study this in medical auscultation, where the question is not if the output is uncertain but where reliability breaks down. A fluent response may fail because the recording is unusable, because the model ignores the audio, or because the generation is genuinely uncertain. These three failure modes have distinct origins, they are not interchangeable, and, crucially, they are not equally visible to output confidence. We introduce AuscultSafe, a selective-prediction framework that estimates response-level correctness by combining input-anomaly, audio-grounding, and output-uncertainty signals through task-specific calibration, together with AuscultSafe-Bench, a reliability-focused protocol spanning coverage--accuracy trade-offs, calibration, error detection, task-wise reliability, and robustness to corrupted or out-of-distribution audio. AuscultSafe raises accepted-case accuracy from $39.56\\%$ to $53.44\\%$ as coverage decreases and yields better-calibrated, more discriminative reliability estimates than output-only baselines, with consistent gains across medical and general-purpose models. Crucially, input-level failures prove nearly invisible to output-side uncertainty. Reliability in medical audio-language generation is therefore better modeled as a multi-level property of input, grounding, and output than as output confidence alone. Code: https://github.com/mtilerisoy/AuscultSafe",
+      "authors": [
+        "Mustafa Talha İlerisoy",
+        "Tsai-Ning Wang",
+        "Mathias Funk",
+        "Mykola Pechenizkiy",
+        "Aaqib Saeed"
+      ],
+      "published": "2026-12-11",
+      "updated": "2026-12-11",
+      "url": "https://arxiv.org/abs/2612.18411",
+      "pdf_url": "https://arxiv.org/pdf/2612.18411v1",
+      "doi": "10.48550/arxiv.2612.18411",
+      "venue": "Accepted at AAAI 2027",
+      "categories": [
+        "cs.AI"
+      ],
+      "code_urls": [
+        "https://github.com/mtilerisoy/AuscultSafe"
+      ],
+      "sources": [
+        "arxiv",
+        "semantic_scholar"
+      ],
+      "score": 17,
+      "topic_scores": {
+        "audio_language_models": 14
+      },
+      "matched_topics": [
+        "Audio & Speech Language Models"
+      ],
+      "reasons": [
+        "Audio & Speech Language Models: audio-language model",
+        "has open-source code link",
+        "found in multiple academic sources"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.28142",
+      "title": "Audio-NSP: Data-Centric Semi-Autoregressive Generation for Large Audio-Language Models",
+      "abstract": "Large Audio-Language Models (LALMs) suffer from high latency due to the autoregressive decoding of long audio sequences. We propose Audio-NSP (Next Sequence Prediction), a framework that activates semi-autoregressive parallel generation in pre-trained LALMs solely through data-centric Supervised Fine-Tuning. By restructuring training sequences with blockwise attention, Audio-NSP enables simultaneous multi-token prediction without architectural modifications. Crucially, applying this to audio reveals a decoding dilemma caused by the entropy gap between deterministic text and highly variable audio tokens. To resolve this, we introduce a modality-aware dynamic truncation strategy. It applies strict thresholds for text and lenient thresholds for audio, preventing degeneration into single-step decoding while preserving fidelity. Experiments show Audio-NSP achieves speedups of up to 3.42x while significantly outperforming Multi-Token Prediction baselines in quality preservation.",
+      "authors": [
+        "Liang Cao",
+        "Xize Cheng",
+        "Dongjie Fu",
+        "Weihao Wu",
+        "Fuming You",
+        "Zhiyong Wu",
+        "Haifeng Hu"
+      ],
+      "published": "2026-12-17",
+      "updated": "2026-12-17",
+      "url": "https://arxiv.org/abs/2612.28142",
+      "pdf_url": "https://arxiv.org/pdf/2612.28142v1",
+      "doi": "",
+      "venue": "Accepted by InterSpeech 2026",
+      "categories": [
+        "cs.SD",
+        "cs.AI"
+      ],
+      "code_urls": [],
+      "sources": [
+        "arxiv"
+      ],
+      "score": 14,
+      "topic_scores": {
+        "audio_language_models": 14
+      },
+      "matched_topics": [
+        "Audio & Speech Language Models"
+      ],
+      "reasons": [
+        "Audio & Speech Language Models: audio-language model"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.28509",
+      "title": "Are the Judges Really Listening? Causal Acoustic Grounding for Reliable Long-Audio Evaluation",
+      "abstract": "Recent audio-language models show strong performance on long-form audio tasks, and large language model (LLM)-based judges are widely used to evaluate such benchmarks. However, a subtle but critical flaw undermines the reliability of this evaluation pipeline: as generated text lengthens, both generator and judge models become increasingly reliant on language-model priors while gradually detaching from the actual audio content, thus producing untrustworthy evaluation results. To address this issue, we propose the Causal Acoustic Grounding (CAG) Loop, a closed-loop framework that enforces acoustic grounding on both the generation and evaluation sides. During generation, CAG employs a dual-stream suppression decoding strategy that adaptively attenuates the dominance of text priors when acoustic influence weakens. During evaluation, we devise a confidence metric to quantify the reliability of judge models by examining whether their outputs change correspondingly with semantic perturbations in audio signals. These metric scores are then converted into weights on the leaderboard, down-weighting judges that lack authentic audio perception. Experiments demonstrate that reliable long-audio evaluation requires both the generation and evaluation sides to be grounded in acoustic signals. The CAG loop effectively mitigates language prior reliance during generation, identifies judge models with insufficient acoustic grounding, and improves ranking stability under unreliable evaluation conditions. Furthermore, it provides a general framework for constructing long-form audio benchmarks that reflect genuine audio capabilities.",
+      "authors": [
+        "Zekai Sun",
+        "Huanjie Wang",
+        "Yuhua Wen",
+        "Keqi Chen",
+        "Huijun Lian",
+        "Yingming Gao",
+        "Ya Li"
+      ],
+      "published": "2026-12-17",
+      "updated": "2026-12-17",
+      "url": "https://arxiv.org/abs/2612.28509",
+      "pdf_url": "https://arxiv.org/pdf/2612.28509v1",
+      "doi": "",
+      "venue": "Accepted at AAAI 2027, Main Technical Track",
+      "categories": [
+        "cs.AI",
+        "cs.SD"
+      ],
+      "code_urls": [],
+      "sources": [
+        "arxiv"
+      ],
+      "score": 12,
+      "topic_scores": {
+        "audio_language_models": 7,
+        "evaluation_alignment_safety": 5
+      },
+      "matched_topics": [
+        "Audio & Speech Language Models",
+        "Evaluation, Alignment, Safety & Copyright"
+      ],
+      "reasons": [
+        "Audio & Speech Language Models: audio-language model",
+        "Evaluation, Alignment, Safety & Copyright: audio benchmark"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.27694",
+      "title": "Stem Fission: Source Separation Using Pre-learned Embeddings",
+      "abstract": "Music source separation is conventionally formulated as a purely supervised learning problem, where models train on mixtures paired with ground-truth isolated stems. However, high-quality multitrack recordings with separated stems are scarce compared to the vast corpora of mixed audio available for self-supervised representation learning. We introduce Stem Fission, a music source separation architecture that conditions a separator on features extracted from a self-supervised music foundation model, PupuM2D, pre-trained on millions of songs without access to isolated stems. Stem Fission bridges the gap between stem-labeled datasets and large-scale unlabeled music. We conduct systematic, single-variable ablation studies across conditioning backbones, encoder scale, spectral front ends, band counts, transformer geometry, temporal context, and more, isolating the design choices that govern separation performance. On the standard MUSDB18-HQ four-stem benchmark, our model achieves a 14.97 dB average cSDR (15.30 vocals, 16.84 drums, 15.68 bass, 12.05 other; 14.48 dB even under the strictest joint museval protocol), establishing a new state of the art across every stem that substantially exceeds all prior published academic baselines and commercial products.",
+      "authors": [
+        "Reuben Dunn",
+        "Labinot Polisi",
+        "Zhentian Qian",
+        "Jiahui Cheng",
+        "Gene-Ping Yang"
+      ],
+      "published": "2026-12-17",
+      "updated": "2026-12-17",
+      "url": "https://arxiv.org/abs/2612.27694",
+      "pdf_url": "https://arxiv.org/pdf/2612.27694v1",
+      "doi": "",
+      "venue": "",
+      "categories": [
+        "cs.LG",
+        "cs.SD"
+      ],
+      "code_urls": [],
+      "sources": [
+        "arxiv"
+      ],
+      "score": 8,
+      "topic_scores": {
+        "music_foundation_models": 8
+      },
+      "matched_topics": [
+        "Music Foundation Models & Representations"
+      ],
+      "reasons": [
+        "Music Foundation Models & Representations: music foundation model"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.28729",
+      "title": "Duplex-Qwen3-4B: A Full-Duplex Language Model That Listens While It Speaks",
+      "abstract": "Spoken conversation is not a sequence of turns. People start before the other has finished, stop when they are interrupted, say \"mm-hmm\" without taking the floor, and wait through a pause when a sentence is unfinished. We present Duplex-Qwen3-4B, a full-duplex language model built from Qwen3-4B-Instruct-2507 that runs on an 80 ms clock. In every frame it reads one token from the other side, whose words arrive as they are heard, and writes one of its own, either a word piece or silence. A factored output head separates when to speak from what to say. The model is trained on 4,237 synthetic conversations (65.8 h) written from a registry of 397 turn-taking cases, spoken with TTS and force-aligned so that every word has a time, plus 1,000 synthetic collisions; no action in the data depends on words the speaker could not yet have heard. Every conversation is trained from both sides, so one checkpoint plays the assistant or the user, and two copies can talk to each other in self-play. Told to speak first, the model starts within 1 s in 99-100% of held-out openings; told to wait, it never does. In self-play it settles simultaneous starts with spoken backoffs and follows spoken timing rules. Because its input and output are token streams on a speech-rate clock, it is designed as the backbone of an open-source full-duplex speech-to-speech model. We release the weights and both datasets.",
+      "authors": [
+        "Aradhye Agarwal"
+      ],
+      "published": "2026-12-17",
+      "updated": "2026-12-17",
+      "url": "https://arxiv.org/abs/2612.28729",
+      "pdf_url": "https://arxiv.org/pdf/2612.28729v1",
+      "doi": "",
+      "venue": "24 pages, 9 figures, 16 tables. Model: https://huggingface.co/aradhye/duplex-qwen3-4b",
+      "categories": [
+        "cs.CL",
+        "cs.SD"
+      ],
+      "code_urls": [],
+      "sources": [
+        "arxiv"
+      ],
+      "score": 6,
+      "topic_scores": {
+        "speech_models": 6
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: speech-to-speech"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.18841",
+      "title": "How Much Perceptual Information Does a Question Need? A Cumulative Textual-Information Audit of Multimodal Benchmarks",
+      "abstract": "A multimodal benchmark score mixes questions that need the image or audio with questions that can be answered without it. Benchmarks that screen out text-answerable questions treat this as a yes-or-no check; they do not tell how much of the image or audio a question needs. We measure this for each question by giving text-only language models more and more description of the media: none, the words it contains (OCR or speech transcripts), a short caption, and a detailed caption. A question's level is the lowest of these by which at least three of five models have answered correctly, or level 4 if fewer than three ever do. Across ten image and audio benchmarks, 19.4% of questions need no description at all, including about a third of MMMU-Pro and a fifth of MMStar, two benchmarks that were already screened. The level also predicts how much multimodal models gain from the real media. Pooled across nine benchmarks, five models gained 36.6-68.9 points on questions at levels 1 and 2, but only 4.9-21.8 points at levels 0 and 4. Benchmarks should therefore report accuracy by level; we release per-question levels and per-model results.",
+      "authors": [
+        "Xiaosha Li",
+        "Qihui Yang",
+        "Christodoulos Benetatos",
+        "Junfei Liu",
+        "Pan Li",
+        "Yongyi Zang"
+      ],
+      "published": "2026-12-11",
+      "updated": "2026-12-11",
+      "url": "https://arxiv.org/abs/2612.18841",
+      "pdf_url": "https://arxiv.org/pdf/2612.18841v1",
+      "doi": "10.48550/arxiv.2612.18841",
+      "venue": "arXiv.org",
+      "categories": [
+        "cs.AI"
+      ],
+      "code_urls": [],
+      "sources": [
+        "arxiv",
+        "semantic_scholar"
+      ],
+      "score": 6,
+      "topic_scores": {
+        "evaluation_alignment_safety": 5
+      },
+      "matched_topics": [
+        "Evaluation, Alignment, Safety & Copyright"
+      ],
+      "reasons": [
+        "Evaluation, Alignment, Safety & Copyright: audio benchmark",
+        "found in multiple academic sources"
+      ],
+      "is_new": true
+    }
+  ],
+  "models": [
+    {
+      "repo_id": "MusicForge/ace-music-v1-flash-mlx-4bit",
+      "author": "MusicForge",
+      "created_at": "2026-12-18",
+      "last_modified": "2026-12-18",
+      "pipeline_tag": "text-to-audio",
+      "tags": [
+        "mlx",
+        "safetensors",
+        "apple-silicon",
+        "quantized",
+        "4-bit",
+        "music",
+        "music-generation",
+        "song-generation",
+        "text-to-music",
+        "ace-music",
+        "text-to-audio",
+        "en",
+        "zh",
+        "ja",
+        "ko",
+        "es",
+        "pt",
+        "fr",
+        "de",
+        "ru",
+        "it",
+        "th",
+        "vi",
+        "id",
+        "sv",
+        "pl",
+        "ms",
+        "uk",
+        "ro",
+        "tl",
+        "hu",
+        "tr",
+        "da",
+        "cs",
+        "hi",
+        "nl",
+        "sr",
+        "af",
+        "bg",
+        "no",
+        "el",
+        "base_model:ACE-Music/ACE-Music-V1-Flash",
+        "base_model:quantized:ACE-Music/ACE-Music-V1-Flash",
+        "license:other",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "mlx",
+      "license": "other",
+      "gated": false,
+      "url": "https://huggingface.co/MusicForge/ace-music-v1-flash-mlx-4bit",
+      "card_text": "---\nlicense: other\nlicense_name: ace-music-v1-flash-community-license\nlicense_link: LICENSE\nlibrary_name: mlx\npipeline_tag: text-to-audio\nbase_model: ACE-Music/ACE-Music-V1-Flash\nbase_model_relation: quantized\nlanguage:\n  - en\n  - zh\n  - ja\n  - ko\n  - es\n  - pt\n  - fr\n  - de\n  - ru\n  - it\n  - th\n  - vi\n  - id\n  - sv\n  - pl\n  - ms\n  - uk\n  - ro\n  - tl\n  - hu\n  - tr\n  - da\n  - cs\n  - hi\n  - nl\n  - sr\n  - af\n  - bg\n  - no\n  - el\ntags:\n  - mlx\n  - apple-silicon\n  - quantized\n  - 4-bit\n  - music\n  - music-generation\n  - song-generation\n  - text-to-music\n  - ace-music\n---\n\n# ACE Music v1 Flash · MLX 4-bit\n\nBased on **[ACE Music](https://acemusic.ai) v1 Flash** ([ACE-Music/ACE-Music-V1-Flash](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash)), the open-weight song model from [acemusic.ai](https://acemusic.ai).\n\nThis repository is a models folder for Apple silicon, read by the official\n[`acemusic`](https://github.com/ACE-Music/ACE-Music-V1-Flash) program's MLX backend. Its language model is already\nquantized to 4 bits. The official folder ships that model in BF16 and `acemusic` quantizes it every time it\nloads. This copy is quantized once, with the same MLX call `acemusic` runs (`nn.quantize`, affine, group size 64),\nso the songs come out identical. What changes is the download: 2.8 GB less for the same songs.\n\nThis is an unofficial conversion. It is not made, endorsed or validated by ACE Music / TimeDomain, Inc.\n\n| | This repo | Official folder, quantized on load |\n| --- | --- | --- |\n| Language model (`lm/`) | 1.13 GB, 4-bit | 3.93 GB, BF16 |\n| Everything the Mac loads (`lm`, `drafter`, `dit`, `decoder`) | 10.9 GB | 13.7 GB |\n| Song from the same prompt and seed | bit-identical | reference |\n\nPeak memory while loading doesn't change in the default setup: the BF16 drafter, which `acemusic` quantizes as it\nloads, sets the peak (4.84 GiB with either folder). With drafting turned off (`--draft-text 0\n--draft-music 0`), the language model alone peaks at 1.23 GiB here, against 4.06 GiB when it is\nquantized on load. Load time is the same, about 2 s.\n\n`drafter/`, `dit/` and `decoder/` are unchanged copies of the official files, and so is the top-level\n`config.json`, whose component list describes the official repository. `acemusic` quantizes the DSpark\ndrafter to the language model's width as it loads, and its loader reads only the BF16 drafter, so that folder\ncan't be pre-quantized without changing `acemusic`. The 8-bit version is\n[mlx-community/ACE-Music-V1-Flash-8bit](https://huggingface.co/mlx-community/ACE-Music-V1-Flash-8bit).\n\n## Use\n\nInstall `acemusic` from source with the MLX extra\n([install guide](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/INSTALL.md)), download this folder\nand generate a song:\n\n```sh\ngit clone https://github.com/ACE-Music/ACE-Music-V1-Flash && cd ACE-Music-V1-Flash\nuv sync --extra mlx\nhf download mlx-community/ACE-Music-V1-Flash-4bit --local-dir models-mlx-4bit\n\nuv run python -m acemusic.generate --models models-mlx-4bit --bits 4 \\\n  --caption \"Upbeat indie pop song with bright guitars and a female vocal\" \\\n  --lyrics $'[verse]\\nSunlight on the harbor, waves are rolling in\\n[chorus]\\nSing it loud tonight, let the summer begin' \\\n  --duration 30 --seed 7 --out runs\n```\n\nThe song is written to `runs/<session>/music.wav`, 48 kHz stereo. An installed `acemusic` program takes the same\nfolder: `acemusic service start --models models-mlx-4bit --backend mlx --bits 4`. That command wasn't\ntested here.\n\n**Pass `--bits 4`.** The weights are already 4-bit, so another `--bits` value can't change them. The\nlanguage model stays at 4 bits, but `acemusic` would report and use the other width for the drafter.\n\n## How it was checked\n\nConverted from `ACE-Music/ACE-Music-V1-Flash` at revision `5d871e9` and tested with `acemusic` at commit\n`54cc099`, MLX 0.32.5, mlx-lm 0.32.2 and mlx-dspark 0.21.3, on an Apple M4 Pro with 64 GB.\n\n- **Weights.** The language model was loaded through `acemusic`'s own runtime twice: from the official BF16\n  folder, quantized on load, and from this folder. All 924 parameters were equal, and so were the logits of a\n  forward pass.\n- **Songs.** `python -m acemusic.generate` with the command above, from both folders: the same 605 music\n  tokens and a byte-identical 24.2 s `audio.f32` and `music.wav`.\n\nThe conversion script quantizes the stock mlx-lm Qwen3.5 model (24 physical layers, before `acemusic` expands it\ninto the looped layout) and copies every other file unchanged. MLX's quantization kernels can change between\nreleases, so another MLX version may not reproduce these exact bytes.\n\n## License\n\nACE Music v1 Flash is licensed under the [ACE Music v1 Flash Community License Agreement](LICENSE), Copyright\n© 2026 TimeDomain, Inc. All Rights Reserved. These converted weights are a Model Derivative under that agreement\nand are distributed under the same agreement, with its Acceptable Use Policy (Exhibit A). See [NOTICE](NOTICE) for\nthe files that were modified. The language model is derived from Qwen3.5-2B-Base, licensed under the\n[Apache License 2.0](LICENSE-APACHE-2.0.txt).\n\nA product or service built on these weights must show \"ACE Music\" linked to https://acemusic.ai, as Section 3\nof the license describes. Offering music generation as a service needs a separate license from ACE Music\n(Section 4.3).\n\n## Citation\n\n```BibTeX\n@misc{acemusic2026flash,\n\ttitle={ACE Music v1 Flash: Loop Is All You Need for SOTA Music Generation},\n\tauthor={Junmin Gong, Yulin Song, Wenxiao Zhao, Sen Wang, Shengyuan Xu, Jing Guo, Ruibin Yuan, Junyan Jiang},\n\thowpublished={\\url{https://github.com/ACE-Music/ACE-Music-V1-Flash}},\n\tyear={2026},\n\tnote={GitHub repository}\n}\n```\n",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "ACE-Music/ACE-Music-V1-Flash"
+      ],
+      "variants": [],
+      "score": 42,
+      "topic_scores": {
+        "generative_music_audio": 41
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-music, text to music, music generation",
+        "declares license other"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "jayPark777/AXON-Labs-YuE2-RS-FTW-4.6B-INT8-HiFi",
+      "author": "jayPark777",
+      "created_at": "2026-12-13",
+      "last_modified": "2026-12-18",
+      "pipeline_tag": "text-to-audio",
+      "tags": [
+        "comfyui",
+        "music-generation",
+        "text-to-music",
+        "int8",
+        "yue2",
+        "axon-labs",
+        "text-to-audio",
+        "base_model:goldhub/YuE2-RS-FTW-4.6B",
+        "base_model:finetune:goldhub/YuE2-RS-FTW-4.6B",
+        "license:cc-by-nc-sa-4.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "comfyui",
+      "license": "cc-by-nc-sa-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/jayPark777/AXON-Labs-YuE2-RS-FTW-4.6B-INT8-HiFi",
+      "card_text": "---\nlicense: cc-by-nc-sa-4.0\nbase_model:\n  - goldhub/YuE2-RS-FTW-4.6B\n  - m-a-p/YuE2-3B\npipeline_tag: text-to-audio\ntags:\n  - music-generation\n  - text-to-music\n  - comfyui\n  - int8\n  - yue2\n  - axon-labs\nlibrary_name: comfyui\n---\n\n# AXON Labs — YuE2-RS-FTW-4.6B (High-Fidelity INT8 for ComfyUI)\n\nHigh-fidelity, consumer-GPU-ready quantized build of **`goldhub/YuE2-RS-FTW-4.6B`** (38-layer depth-grown evolution of `m-a-p/YuE2-3B`), engineered by **AXON Labs** for native ComfyUI execution without custom loaders or external runtime dependencies.\n\n---\n\n## Highlights & Verified Benchmarks (RTX 3060 12GB)\n\n| Metric | Original BF16 | **AXON HiFi INT8** | Improvement |\n| :--- | :---: | :---: | :---: |\n| **Checkpoint Size** | `9.14 GiB` | **`5.58 GiB`** | **`-39.0%` (`1.64×` smaller)** |\n| **Weight Fidelity (`mean_cos`, 304 layers)** | `1.000000` | **`0.999148`** | **99.915% cosine preserved** |\n| **ABC Score Generation Speed** | — | **`70.30 tok/s`** | ComfyUI Native CUDA Graph (`0` graph breaks) |\n| **Music Token Generation Speed (`cfg=3.0`)** | — | **`73.82 tok/s`** | Fits comfortably in 12 GB VRAM |\n| **Sensitive Layers (`VAE`, `Norm`, `Embed`, `LM Head`)** | BF16 | **Bit-Exact BF16** | Zero audio-decoder degradation |\n\n> Measured on **NVIDIA GeForce RTX 3060 12 GB**, Windows, ComfyUI `v0.41.1`, PyTorch `2.11.0+cu130`, `comfy-kitchen 0.2.37` (`cuda` backend enabled).\n\n---\n\n## Quick Start in ComfyUI\n\n### 1. Place the Checkpoint\nDownload `axon_yue2_rs_ftw_4.6b_int8_hifi.safetensors` into your ComfyUI checkpoints folder:\n\n```text\nComfyUI/models/checkpoints/axon_yue2_rs_ftw_4.6b_int8_hifi.safetensors\n```\n\n### 2. Enable 38-Layer Support in ComfyUI\nBecause `YuE2-RS-FTW-4.6B` expands `YuE2-3B` from 28 layers to **38 layers**, apply the included ComfyUI patch by AXON Labs (if your ComfyUI build does not yet auto-detect YuE2 depth):\n\n```bash\ngit apply comfyui-yue2-depth-from-checkpoint.patch\n```\n\n### 3. Load the Workflow\nDrag and drop [`workflows/axon_yue2_rs_ftw_4.6b_comfyui.json`](workflows/axon_yue2_rs_ftw_4.6b_comfyui.json) directly into ComfyUI and click **Queue Prompt**.\n- Uses **100% standard ComfyUI nodes** (`CheckpointLoaderSimple` → `TextEncodeYuE2` / `YuE2` sampling → `VAEDecodeAudio` → `SaveAudio`).\n- **Recommended Environment**: PyTorch **`cu130` or higher** so `comfy_kitchen`'s native CUDA INT8 backend is enabled (`70+ tok/s` on RTX 3060 12 GB).\n\n---\n\n## Files Included\n\n| File | Description |\n| :--- | :--- |\n| `axon_yue2_rs_ftw_4.6b_int8_hifi.safetensors` | High-fidelity INT8 single-file ComfyUI checkpoint (`5.58 GiB`, `mean_cos = 0.999148`) |\n| `comfyui-yue2-depth-from-checkpoint.patch` | 38-layer auto-detection patch for ComfyUI by AXON Labs |\n| `workflows/axon_yue2_rs_ftw_4.6b_comfyui.json` | Ready-to-run standard ComfyUI text-to-music workflow |\n\n---\n\n## Attribution & License\n\n- **Base Model**: [`goldhub/YuE2-RS-FTW-4.6B`](https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B) by Ruach Studio (Viktor Zhuromskyy), built on [`m-a-p/YuE2-3B`](https://huggingface.co/m-a-p/YuE2-3B).\n- **License**: Released under the same **`CC-BY-NC-SA-4.0`** license as the upstream model (non-commercial, attribution required, share-alike).\n- **Quantization & Packaging**: **AXON Labs**\n",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "goldhub/YuE2-RS-FTW-4.6B",
+        "m-a-p/YuE2-3B"
+      ],
+      "variants": [],
+      "score": 42,
+      "topic_scores": {
+        "generative_music_audio": 41
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-music, text to music, music generation",
+        "declares license cc-by-nc-sa-4.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "valdj/Heartmula-LORA-Script",
+      "author": "valdj",
+      "created_at": "2026-12-18",
+      "last_modified": "2026-12-18",
+      "pipeline_tag": "text-to-audio",
+      "tags": [
+        "pytorch",
+        "music-generation",
+        "text-to-music",
+        "lora",
+        "fine-tuning",
+        "heartmula",
+        "bf16",
+        "text-to-audio",
+        "base_model:HeartMuLa/HeartMuLa-oss-3B",
+        "base_model:adapter:HeartMuLa/HeartMuLa-oss-3B",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "pytorch",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/valdj/Heartmula-LORA-Script",
+      "card_text": "---\nlicense: apache-2.0\nbase_model: HeartMuLa/HeartMuLa-oss-3B\nlibrary_name: pytorch\npipeline_tag: text-to-audio\ntags:\n  - music-generation\n  - text-to-music\n  - lora\n  - fine-tuning\n  - heartmula\n  - bf16\n---\n\n# HeartMuLa-oss-3B LoRA Fine-tuning Script\n\nA single-file script for fine-tuning **HeartMuLa-oss-3B** with LoRA on your own music, plus a Gradio app for comparing the base model against your LoRA side by side.\n\n> Unofficial community project, not affiliated with the HeartMuLa authors. This repository contains **scripts only**, no model weights.\n\n## What's inside\n\n| File | Purpose |\n|---|---|\n| `train_heartmula_lora_cached.py` | LoRA training on pre-tokenized audio + cached text (tags and lyrics) |\n| `gradio_heartmula_bf16.py` | Gradio UI: generates a track with the base model and with your LoRA, with the same seed, for A/B comparison |\n\n## How training works\n\n- **Pre-tokenized audio.** The script trains on audio tokens that are already extracted (8 codebooks), so the codec is not loaded during training and VRAM stays free for the model.\n- **Text cache.** Tags and lyrics are tokenized once into `.npy` files (`TEXT_CACHE`) and prepended to the audio sequence as a conditioning prefix. The cache is built automatically on the first run.\n- **LoRA** is attached to `q_proj`, `v_proj`, `output_proj` in both the backbone and the decoder (r=16, alpha=32 by default). The LoRA weights are kept in fp32.\n- The `codebook0_head`, `audio_head` and `projection` layers are trained together with LoRA, with a lower learning rate.\n- Base weights run in **bf16**; loss is the sum of cross-entropy on codebook 0 and on codebooks 1–7.\n- The adapter is saved to `lora_adapter.pt` after every epoch and on `Ctrl+C`. If one already exists, it is backed up and training resumes from it.\n\n## Requirements\n\n- NVIDIA GPU with CUDA and bf16 support\n- Python 3.10+, PyTorch 2.x\n- [`heartlib`](https://github.com/HeartMuLa) (HeartMuLa source) and the checkpoints `HeartMuLa-oss-3B`, `HeartCodec-oss`, `tokenizer.json`, `gen_config.json` in a `ckpt/` folder\n- `numpy`, `tqdm`, `tokenizers`, `gradio`, `soundfile`\n\n```bash\npip install torch numpy tqdm tokenizers gradio soundfile\n```\n\n## Expected folder layout\n\n```\nheartmula/\n├── heartlib/src/heartlib/...\n└── ckpt/\n    ├── HeartMuLa-oss-3B/\n    ├── HeartCodec-oss/\n    ├── tokenizer.json\n    └── gen_config.json\n```\n\nDataset (the file names must match by stem):\n\n```\nTockens/        track_001.npy   # audio tokens, shape [T, 8] (or [8, T]); .pt also works\nTAGS/           track_001.txt   # e.g. \"pop, female vocal, upbeat\"\nLYRICS/         track_001.lyrics (or .txt)\nTEXT_CACHE/     track_001.npy   # created automatically\n```\n\nTracks without a tags or lyrics file still train, just without that text.\n\n## Configuration\n\nPaths are set at the top of the script (`CANDIDATES`, `DATASET_PATH`, `TAGS_DIR`, `LYRICS_DIR`, `TEXT_CACHE_DIR`, `BACKUP_DIR`). **Edit them for your machine before running.** The hyperparameters are right below:\n\n| Parameter | Default |\n|---|---|\n| `LORA_R` / `LORA_ALPHA` | 16 / 32 |\n| `LORA_TARGETS` | `q_proj`, `v_proj`, `output_proj` |\n| `EPOCHS` | 50 |\n| `LR_LORA` / `LR_HEAD` | 5e-4 / 5e-5 |\n| `BATCH_SIZE` | 1 |\n| `MAX_SEQ_LENGTH` | 512 (text prefix + audio frames) |\n| `MAX_TEXT_LEN` | 3024 |\n| `GRAD_CLIP` | 1.0 |\n| `USE_GRADIENT_CHECKPOINTING` | `False` (enable it if you run out of VRAM) |\n\n## Usage\n\n```bash\n# 1. (optional) build the text cache only\npython train_heartmula_lora_cached.py --cache-only\n\n# 2. train (builds missing cache automatically)\npython train_heartmula_lora_cached.py\n\n# rebuild the text cache from scratch\npython train_heartmula_lora_cached.py --rebuild-cache\n```\n\nStop at any time with `Ctrl+C`, the adapter is saved first. The output is `ckpt/HeartMuLa-oss-3B-LORA/lora_adapter.pt`.\n\n## Inference and A/B comparison\n\n```bash\npython gradio_heartmula_bf16.py\n```\n\nOpens a UI at `http://127.0.0.1:7861`. Enter tags, lyrics, duration and seed. The app generates a track with the base model and one with your LoRA so you can compare them.\n\n- **LoRA scale** (0.0–1.5) controls how strongly the adapter is applied.\n- **Strict recall** uses near-greedy sampling (cfg 1.0, temperature 0.15, top-k 5) to reproduce the training data as closely as possible. With it off, the defaults are cfg 1.5, temperature 1.0, top-k 50, for more varied output.\n\n## Adapter format\n\n`lora_adapter.pt` is a `torch.save` dict:\n\n```python\n{\n  \"state\": {\"backbone_hook_{i}.lora_A\": ..., \"decoder_hook_{i}.lora_B\": ...,\n            \"codebook0_head.weight\": ..., \"audio_head\": ..., \"projection.weight\": ...},\n  \"metadata\": {\"r\": 16, \"alpha\": 32, \"targets\": [...], ...}\n}\n```\n\nIt is loaded with `weights_only=False`, so only load adapters from sources you trust.\n\n## Limitations\n\n- Paths are Windows-style and hardcoded, so you need to edit them.\n- Single GPU, batch size 1 by default.\n- Training data is not included. Use only music you have the rights to train on.\n- With a small dataset and many epochs, the model tends to memorize the training tracks.\n\n## Credits\n\n- Base model: [HeartMuLa](https://github.com/HeartMuLa) by its authors\n- LoRA training and Gradio scripts: <your name / username>\n\n## License\n\nScripts: <Apache-2.0 / MIT, your choice>. The base model and `heartlib` have their own licenses, check them before use.\n",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "HeartMuLa/HeartMuLa-oss-3B"
+      ],
+      "variants": [],
+      "score": 42,
+      "topic_scores": {
+        "generative_music_audio": 41
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-music, text to music, music generation",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "edwixx/realtime1-nano-0.9b-omni",
+      "author": "edwixx",
+      "created_at": "2026-12-16",
+      "last_modified": "2026-12-18",
+      "pipeline_tag": "audio-text-to-text",
+      "tags": [
+        "safetensors",
+        "qwen3_5_text",
+        "audio-language-model",
+        "full-duplex",
+        "speech-to-text",
+        "realtime",
+        "voice-agent",
+        "turn-detection",
+        "iphone",
+        "edge-ai",
+        "qwen3.5",
+        "audio-text-to-text",
+        "base_model:CohereLabs/cohere-transcribe-2.0-nano",
+        "base_model:finetune:CohereLabs/cohere-transcribe-2.0-nano",
+        "license:other",
+        "region:us"
+      ],
+      "downloads": 106,
+      "likes": 1,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "other",
+      "gated": false,
+      "url": "https://huggingface.co/edwixx/realtime1-nano-0.9b-omni",
+      "card_text": "---\nlicense: other\nlicense_name: fish-audio-community-license-1.1\npipeline_tag: audio-text-to-text\nbase_model:\n  - Qwen/Qwen3.5-0.8B\n  - CohereLabs/cohere-transcribe-2.0-nano\ntags:\n  - audio-language-model\n  - full-duplex\n  - speech-to-text\n  - realtime\n  - voice-agent\n  - turn-detection\n  - iphone\n  - edge-ai\n  - qwen3.5\n---\n\n# Realtime1-Nano-1.1B-FullDuplex\n\n**Realtime1-Nano-1.1B-FullDuplex** (~1.11B total parameters, ~605 MB at 4-bit) is a single unified, edge-ready **Full-Duplex Audio + Turn-Detection + Expressive Reasoning** model designed for on-device deployment (iPhone 17 / Apple Silicon 8 GB RAM).\n\n## Unified Single-Model Architecture\n- **Language Backbone (`model.safetensors`, 752.4M):** Vision-free `Qwen3_5ForCausalLM` (24 hybrid layers: 18 Gated DeltaNet + 6 full attention, 262k context) supporting single-pass direct audio-to-reply, expressive inline vocal cues (`[laugh]`, `[chuckle]`, `[sigh]`, `[hmm]`, `[gasp]`, `[whisper]`), tool calling, and fast burst reasoning.\n- **Unified Audio & Turn-Detection Tower (`cohere_audio_encoder.safetensors`, 362.3M):**\n  - **FastConformer Audio Encoder (`357.8M`)**: 128-bin variable-length mel → ~12.5–13 tok/s natively across 14 languages.\n  - **Audio Projector (`3.67M`)**: Maps audio frames directly into the language backbone.\n  - **Built-In 8-Way Streaming VAD/ATD Head (`0.82M`)**: Runs directly on the shared audio encoder to predict all 8 real-time turn states every 320 ms (`<|background_user_silent|>`, `<|background_user_speak|>`, `<|background_third_party|>`, `<|user_turn_taken|>`, `<|user_backchannel|>`, `<|user_turn_end_eager|>`, `<|user_turn_resumed|>`, `<|user_turn_end|>`).\n- **Edge Footprint:** ~605 MB in 4-bit quantization — no separate VAD or ATD model required.\n",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "Qwen/Qwen3.5-0.8B",
+        "CohereLabs/cohere-transcribe-2.0-nano"
+      ],
+      "variants": [
+        "edwixx/halo-1.1b"
+      ],
+      "score": 41,
+      "topic_scores": {
+        "audio_language_models": 26,
+        "audio_understanding_reasoning": 2,
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Audio & Speech Language Models",
+        "Audio Understanding & Reasoning",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Audio & Speech Language Models: audio language model, audio-language model",
+        "Speech Generation, Recognition & Dialogue: full duplex speech",
+        "Audio Understanding & Reasoning: audio-text (pipeline tag)",
+        "declares license other"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "Zyphra/ZONOS3-Mini",
+      "author": "Zyphra",
+      "created_at": "2026-11-09",
+      "last_modified": "2026-12-18",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "zonos3",
+        "safetensors",
+        "gguf",
+        "zonos3_mini",
+        "text-to-audio",
+        "transformers",
+        "text-to-speech",
+        "tts",
+        "speech-synthesis",
+        "voice-cloning",
+        "multilingual",
+        "zonos",
+        "zyphra",
+        "en",
+        "fr",
+        "es",
+        "de",
+        "it",
+        "pt",
+        "nl",
+        "pl",
+        "ru",
+        "sv",
+        "tr",
+        "uk",
+        "cs",
+        "da",
+        "fi",
+        "el",
+        "hu",
+        "no",
+        "ro",
+        "sk",
+        "bg",
+        "zh",
+        "ja",
+        "ko",
+        "ar",
+        "he",
+        "vi",
+        "id",
+        "th",
+        "tl",
+        "ms",
+        "ka",
+        "hi",
+        "bn",
+        "ta",
+        "te",
+        "mr",
+        "gu",
+        "kn",
+        "ml",
+        "pa",
+        "or",
+        "ur",
+        "arxiv:2611.16525",
+        "license:apache-2.0",
+        "endpoints_compatible",
+        "region:us"
+      ],
+      "downloads": 370920,
+      "likes": 502,
+      "trending_score": 0.0,
+      "library_name": "zonos3",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/Zyphra/ZONOS3-Mini",
+      "card_text": "---\nlicense: apache-2.0\npipeline_tag: text-to-speech\nlibrary_name: zonos3\nlanguage:\n  - en\n  - fr\n  - es\n  - de\n  - it\n  - pt\n  - nl\n  - pl\n  - ru\n  - sv\n  - tr\n  - uk\n  - cs\n  - da\n  - fi\n  - el\n  - hu\n  - \"no\"\n  - ro\n  - sk\n  - bg\n  - zh\n  - ja\n  - ko\n  - ar\n  - he\n  - vi\n  - id\n  - th\n  - tl\n  - ms\n  - ka\n  - hi\n  - bn\n  - ta\n  - te\n  - mr\n  - gu\n  - kn\n  - ml\n  - pa\n  - or\n  - ur\ntags:\n  - transformers\n  - text-to-speech\n  - tts\n  - speech-synthesis\n  - voice-cloning\n  - multilingual\n  - gguf\n  - zonos\n  - zonos3\n  - zyphra\n---\n\n# ZONOS3-Mini\n\n<p align=\"center\">\n  <img src=\"./assets/zonos3_mini_hero.webp\" alt=\"ZONOS3-Mini title card\" width=\"750\" />\n</p>\n\n<div align=\"center\">\n  <a href=\"https://arxiv.org/abs/2611.16525\" target=\"_blank\">\n    <img src=\"https://img.shields.io/badge/arXiv-2611.16525-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white\" alt=\"arXiv\">\n  </a>\n  <a href=\"https://github.com/Zyphra/ZONOS3-Mini\" target=\"_blank\">\n    <img src=\"https://img.shields.io/badge/GitHub-ZONOS3--Mini-181717?style=for-the-badge&logo=github&logoColor=white\" alt=\"GitHub\">\n  </a>\n  <a href=\"https://discord.gg/gTW9JwST8q\" target=\"_blank\">\n    <img src=\"https://img.shields.io/badge/Join%20Our%20Discord-7289DA?style=for-the-badge&logo=discord&logoColor=white\" alt=\"Discord\">\n  </a>\n</div>\n\n---\n\nZONOS3-Mini is Zyphra’s compact, open-source text-to-speech model, delivering natural reliable speech and high-fidelity voice\ncloning with just 100 million active parameters. It runs in real time on phones and laptops, including directly in the browser.\n\nClone a voice from an audio sample, or design a character by shaping age, accent and vocal texture. Steer emotion, pace and\ndelivery down to individual words for games, narration and voice assistants.\n\nRun ZONOS3-Mini locally with our browser and native runtimes, or access it through [Zyphra Cloud](https://cloud.zyphra.com/models/zyphra/ZONOS3-Mini). Model weights are released\nunder Apache 2.0.\n\n**Model details, samples and evaluations are in the [blog post](https://www.zyphra.com/our-work/zonos3-mini).**\n**A hosted version is available at [Zyphra Cloud](https://cloud.zyphra.com/models/zyphra/ZONOS3-Mini).**\n\n## Languages\n\nZONOS3-Mini supports 43 languages.\n\n| Region | Languages |\n|---|---|\n| Western and Southern Europe | English, French, Spanish, German, Italian, Portuguese, Dutch, Greek |\n| Northern Europe | Swedish, Danish, Norwegian, Finnish |\n| Central and Eastern Europe | Polish, Czech, Slovak, Hungarian, Romanian, Bulgarian, Russian, Ukrainian |\n| Middle East and Caucasus | Turkish, Arabic, Hebrew, Georgian |\n| East Asia | Mandarin Chinese, Japanese, Korean |\n| Southeast Asia | Vietnamese, Indonesian, Malay, Thai, Tagalog |\n| South Asia | Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Punjabi, Odia, Urdu |\n\n## Quick start\n\n### In your browser\n\nZONOS3-Mini runs entirely on your own GPU through WebGPU: no install and no server. The first visit downloads the model, and\nthe browser keeps it cached for later visits. You need a browser with WebGPU support.\n\n- [Zonos Voice Studio](https://zyphra.com/zonos3-mini/localplayground#cast): the full studio.\n- [Lite](https://zyphra.com/zonos3-mini/localplayground/lite): quick voice cloning. Pick, upload or record a voice and\n  speak with it.\n\n### Transformers usage 🤗\n\nInstall 🤗 Transformers from source:\n\n```sh\npip install git+https://github.com/huggingface/transformers\n```\n\nThe model reads normalized text, where numbers, dates, currencies and units are written out as words: \"The meeting is on 12/03/2024 and costs $45.50.\" is read as \"The meeting is on december third twenty twenty four and costs forty five dollars fifty cents.\". This goes beyond what a tokenizer's normalizer usually does (it depends on the language and rewrites whole expressions), so the processor does it with Zyphra's library, [`zyphra_textnorm`](https://pypi.org/project/zyphra-textnorm/), when given the `language` of the text. For text already in spoken form, pass `text_normalization=False` instead.\n\n```bash\npip install zyphra-textnorm\n```\n\n<details>\n<summary>➡️ <strong>Text-to-speech</strong></summary>\n\n```python\nfrom transformers import AutoProcessor, Zonos3MiniForConditionalGeneration\n\n\nmodel_id = \"Zyphra/ZONOS3-Mini\"\nprocessor = AutoProcessor.from_pretrained(model_id, device_map=\"auto\")\nmodel = Zonos3MiniForConditionalGeneration.from_pretrained(model_id, device_map=\"auto\")\n\nconversation = [\n    {\n        \"role\": \"user\",\n        \"content\": [\n            {\"type\": \"text\", \"text\": \"ZONOS3-Mini is now available in Transformers.\"}\n        ],\n    }\n]\n\ninputs = processor.apply_chat_template(\n    conversation,\n    tokenize=True,\n    return_dict=True,\n    processor_kwargs={\"language\": \"en\"},\n).to(model.device)\n\noutputs = model.generate(**inputs, return_dict_in_generate=True)\naudio = processor.decode(outputs.audio_sequences, outputs.sequences)\nprocessor.save_audio(audio, \"output.wav\")\n```\n\n</details>\n\n<details>\n<summary>➡️ <strong>Voice</strong></summary>\n\nThe checkpoint ships 27 voices (`voices/<Name>.safetensors`, listed in [voices/voices.json](https://huggingface.co/Zyphra/ZONOS3-Mini/blob/main/voices/voices.json)), each holding the codes of a reference clip.\n\n```python\nfrom huggingface_hub import hf_hub_download\nfrom safetensors.torch import load_file\nfrom transformers import AutoProcessor, Zonos3MiniForConditionalGeneration\n\n\nmodel_id = \"Zyphra/ZONOS3-Mini\"\nprocessor = AutoProcessor.from_pretrained(model_id, device_map=\"auto\")\nmodel = Zonos3MiniForConditionalGeneration.from_pretrained(model_id, device_map=\"auto\")\n\nvoice = load_file(hf_hub_download(model_id, \"voices/Savannah.safetensors\"))\n# an empty `audio` item marks the voice\nconversation = [\n    {\n        \"role\": \"user\",\n        \"content\": [\n            {\"type\": \"audio\"},\n            {\"type\": \"text\", \"text\": \"Hello! This is one of the voices of ZONOS3-Mini.\"},\n        ],\n    }\n]\n\ninputs = processor.apply_chat_template(\n    conversation,\n    tokenize=True,\n    return_dict=True,\n    processor_kwargs={\"language\": \"en\", \"speaker_audio_codes\": [voice[\"codes\"]]},\n).to(model.device)\n\noutputs = model.generate(**inputs, return_dict_in_generate=True)\naudio = processor.decode(outputs.audio_sequences, outputs.sequences)\nprocessor.save_audio(audio, \"output_voice.wav\")\n```\n\nA voice file also holds a speaker `embedding`. Passed as `speaker_embeddings`, the voice takes a single token of the prompt:\n\n```python\nfrom huggingface_hub import hf_hub_download\nfrom safetensors.torch import load_file\nfrom transformers import AutoProcessor, Zonos3MiniForConditionalGeneration\n\n\nmodel_id = \"Zyphra/ZONOS3-Mini\"\nprocessor = AutoProcessor.from_pretrained(model_id, device_map=\"auto\")\nmodel = Zonos3MiniForConditionalGeneration.from_pretrained(model_id, device_map=\"auto\")\n\nvoice = load_file(hf_hub_download(model_id, \"voices/Savannah.safetensors\"))\n# an empty `audio` item marks the voice\nconversation = [\n    {\n        \"role\": \"user\",\n        \"content\": [\n            {\"type\": \"audio\"},\n            {\"type\": \"text\", \"text\": \"The same voice, from its speaker embedding.\"},\n        ],\n    }\n]\n\ninputs = processor.apply_chat_template(\n    conversation,\n    tokenize=True,\n    return_dict=True,\n    processor_kwargs={\"language\": \"en\", \"speaker_embeddings\": voice[\"embedding\"][None]},\n).to(model.device)\n\noutputs = model.generate(**inputs, return_dict_in_generate=True)\naudio = processor.decode(outputs.audio_sequences, outputs.sequences)\nprocessor.save_audio(audio, \"output_voice_embedding.wav\")\n```\n\nTo get the speaker embedding of your own clip, run the speaker encoder on it:\n\n```python\nimport torch\nfrom transformers import AutoProcessor, Zonos3MiniForConditionalGeneration\nfrom transformers.audio_utils import load_audio\n\n\nmodel_id = \"Zyphra/ZONOS3-Mini\"\nprocessor = AutoProcessor.from_pretrained(model_id, device_map=\"auto\")\nmodel = Zonos3MiniForConditionalGeneration.from_pretrained(model_id, device_map=\"auto\")\n\nsampling_rate = processor.feature_extractor.sampling_rate\naudio = load_audio(\n    \"https://huggingface.co/datasets/hf-internal-testing/dummy-audio-samples/resolve/main/en-Carter_man.wav\",\n    sampling_rate=sampling_rate,\n)\nfeatures = processor.feature_extractor(audio, sampling_rate=sampling_rate, return_tensors=\"pt\").to(model.device)\nwith torch.no_grad():\n    speaker_embeddings = model.get_speaker_embeddings(\n        features.input_features, features.input_features_mask\n    ).speaker_embeddings\n\nconversation = [\n    {\n        \"role\": \"user\",\n        \"content\": [\n            {\"type\": \"audio\"},\n            {\"type\": \"text\", \"text\": \"This voice comes from the speaker embedding of a clip.\"},\n        ],\n    }\n]\n\ninputs = processor.apply_chat_template(\n    conversation,\n    tokenize=True,\n    return_dict=True,\n    processor_kwargs={\"language\": \"en\", \"speaker_embeddings\": speaker_embeddings},\n).to(model.device)\n\noutputs = model.generate(**inputs, return_dict_in_generate=True)\naudio = processor.decode(outputs.audio_sequences, outputs.sequences)\nprocessor.save_audio(audio, \"output_speaker_embedding.wav\")\n```\n\n</details>\n\n<details>\n<summary>➡️ <strong>Voice cloning</strong></summary>\n\n```python\nfrom transformers import AutoProcessor, Zonos3MiniForConditionalGeneration\n\n\nmodel_id = \"Zyphra/ZONOS3-Mini\"\nprocessor = AutoProcessor.from_pretrained(model_id, device_map=\"auto\")\nmodel = Zonos3MiniForConditionalGeneration.from_pretrained(model_id, device_map=\"auto\")\n\nconversation = [\n    {\n        \"role\": \"user\",\n        \"content\": [\n            {\n                \"type\": \"audio\",\n                \"url\": \"https://huggingface.co/datasets/hf-internal-testing/dummy-audio-samples/resolve/main/en-Carter_man.wav\",\n            },\n            {\"type\": \"text\", \"text\": \"This voice was cloned from a short clip.\"},\n        ],\n    }\n]\n\ninputs = processor.apply_chat_template(\n    conversation,\n    tokenize=True,\n    return_dict=True,\n    processor_kwargs={\"language\": \"en\"},\n).to(model.device)\n\noutputs = model.generate(**inputs, return_dict_in_generate=True)\naudio = processor.decode(outputs.audio_sequences, outputs.sequences)\nprocessor.save_audio(audio, \"output_voice_cloning.wav\")\n```\n\n</details>\n\n<details>\n<summary>➡️ <strong>Speaker guidance</strong></summary>\n\n```python\nfrom transformers import AutoProcessor, Zonos3MiniForConditionalGeneration\n\n\nmodel_id = \"Zyphra/ZONOS3-Mini\"\nprocessor = AutoProcessor.from_pretrained(model_id, device_map=\"auto\")\nmodel = Zonos3MiniForConditionalGeneration.from_pretrained(model_id, device_map=\"auto\")\n\nconversation = [\n    {\n        \"role\": \"user\",\n        \"content\": [\n            {\n                \"type\": \"audio\",\n                \"url\": \"https://huggingface.co/datasets/hf-internal-testing/dummy-audio-samples/resolve/main/en-Carter_man.wav\",\n            },\n            {\"type\": \"text\", \"text\": \"Speaker guidance strengthens the cloned voice.\"},\n        ],\n    }\n]\n\ninputs = processor.apply_chat_template(\n    conversation,\n    tokenize=True,\n    return_dict=True,\n    processor_kwargs={\"language\": \"en\"},\n).to(model.device)\n\noutputs = model.generate(**inputs, guidance_scale=1.5, return_dict_in_generate=True)\naudio = processor.decode(outputs.audio_sequences, outputs.sequences)\nprocessor.save_audio(audio, \"output_speaker_guidance.wav\")\n```\n\n</details>\n\n<details>\n<summary>➡️ <strong>Speaking rate, loudness and bandwidth</strong></summary>\n\nThree properties of the speech can be requested with `condition_values`. Each value is mapped to the closest bucket the model was trained with; a property that is not given is left for the model to choose.\n\n| Name | Unit | Range of the buckets |\n|---|---|---|\n| `speaking_rate` | UTF-8 bytes of text per second | 6.5 to 29.3 (30 buckets) |\n| `loudness` | LUFS | -29.8 to -16.0 (10 buckets) |\n| `fmax` | highest frequency of the audio, in Hz | 8,400 to 19,900 (10 buckets) |\n\n```python\nfrom transformers import AutoProcessor, Zonos3MiniForConditionalGeneration\n\n\nmodel_id = \"Zyphra/ZONOS3-Mini\"\nprocessor = AutoProcessor.from_pretrained(model_id, device_map=\"auto\")\nmodel = Zonos3MiniForConditionalGeneration.from_pretrained(model_id, device_map=\"auto\")\n\nconversation = [\n    {\n        \"role\": \"user\",\n        \"content\": [\n            {\"type\": \"text\", \"text\": \"A little faster, please.\"}\n        ],\n    }\n]\n\ninputs = processor.apply_chat_template(\n    conversation,\n    tokenize=True,\n    return_dict=True,\n    processor_kwargs={\n        \"language\": \"en\",\n        \"condition_values\": {\"speaking_rate\": 20.0, \"loudness\": -20.0, \"fmax\": 20000.0},\n    },\n).to(model.device)\n\noutputs = model.generate(**inputs, return_dict_in_generate=True)\naudio = processor.decode(outputs.audio_sequences, outputs.sequences)\nprocessor.save_audio(audio, \"output_conditions.wav\")\n```\n\n</details>\n\n<details>\n<summary>➡️ <strong>Batched inference</strong></summary>\n\n```python\nfrom transformers import AutoProcessor, Zonos3MiniForConditionalGeneration\n\n\nmodel_id = \"Zyphra/ZONOS3-Mini\"\nprocessor = AutoProcessor.from_pretrained(model_id, device_map=\"auto\")\nmodel = Zonos3MiniForConditionalGeneration.from_pretrained(model_id, device_map=\"auto\")\n\nconversations = [\n    [\n        {\n            \"role\": \"user\",\n            \"content\": [\n                {\"type\": \"text\", \"text\": \"The weather is lovely today, so let's go for a walk in the park.\"}\n            ],\n        }\n    ],\n    [\n        {\n            \"role\": \"user\",\n            \"content\": [\n                {\"type\": \"text\", \"text\": \"A second, somewhat longer sentence.\"}\n            ],\n        }\n    ],\n]\n\ninputs = processor.apply_chat_template(\n    conversations,\n    tokenize=True,\n    return_dict=True,\n    processor_kwargs={\"language\": \"en\"},\n).to(model.device)\n\noutputs = model.generate(**inputs, return_dict_in_generate=True)\naudio = processor.decode(outputs.audio_sequences, outputs.sequences)\nprocessor.save_audio(audio, [\"output_0.wav\", \"output_1.wav\"])\n```\n\n</details>\n\nSee the [Transformers documentation](https://huggingface.co/docs/transformers/main/en/model_doc/zonos3_mini) for more.\n\n### With SGLang\n\n[SGLang-Omni](https://github.com/sgl-project/sglang-omni) serves ZONOS3-Mini on NVIDIA GPUs behind the OpenAI-compatible\n`/v1/audio/speech` endpoint, with streaming and voice cloning from a reference clip (no transcript needed). Install SGLang-Omni\nby following its [installation guide](https://github.com/sgl-project/sglang-omni/blob/main/docs/get_started/installation.md),\nthen start a server:\n\n```bash\nsgl-omni serve --model-path Zyphra/ZONOS3-Mini --port 8000\n```\n\nOnce `curl http://localhost:8000/health` reports `\"healthy\"`, generate speech with the default voice from another terminal:\n\n```bash\ncurl -X POST http://localhost:8000/v1/audio/speech \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"input\": \"Hello from ZONOS3-Mini!\"}' \\\n  --output output.wav\n```\n\nAdd `\"references\": [{\"audio_path\": \"<reference clip>\"}]` to clone a voice, or `\"stream\": true, \"response_format\": \"pcm\"` to\nstream 44.1 kHz audio as it is generated. The [ZONOS3 cookbook](https://github.com/sgl-project/sglang-omni/blob/main/docs/cookbook/zonos3.md)\ncovers voice cloning, streaming and the sampling options.\n\n### Native runtimes\n\nThe [ZONOS3-Mini GitHub repository](https://github.com/Zyphra/ZONOS3-Mini) holds Zyphra's own runtimes, which share one HTTP\nAPI and serve the Zonos Voice Studio: a CUDA server for NVIDIA GPUs, an MLX server for Apple Silicon, a C++/ggml server and CLI\n(CPU, CUDA, Metal or Vulkan), and the in-browser WebGPU build.\nThey load the GGUF files in [`gguf/`](https://huggingface.co/Zyphra/ZONOS3-Mini/tree/main/gguf) and the WebGPU shards in\n[`web/`](https://huggingface.co/Zyphra/ZONOS3-Mini/tree/main/web); the 27 default voices, grouped by language, are in\n[`gguf/voices/`](https://huggingface.co/Zyphra/ZONOS3-Mini/blob/main/gguf/voices/README.md).\n\n## Architecture (rough outline)\n\nText is NeMo-normalized (English, Mandarin, Japanese, Korean, German, Spanish, French, Italian, Portuguese; other languages\npass through as written) and encoded with an 8,192-entry SuperBPE tokenizer. The language model autoregressively generates 15 Hz\ndual-codec frames (10 codebooks of 4,096 entries each: one semantic codebook distilled from the Wav2Vec2-BERT teacher plus nine\nacoustic codebooks), conditioned on the text, a speaker prompt and three bucketed acoustic controls. A causal multi-resolution\niSTFT head renders the frames to 44.1 kHz audio as they are produced.\n\n![ZONOS3-Mini inference pipeline](assets/zonos3_mini_arloop_animated.gif)\n\n*Inference pipeline. Speaker conditioning (raw reference codes or a speaker-embedding row), control rows and SuperBPE text enter\nthe hybrid GDN/attention MoE backbone, which predicts all ten codebooks of the next frame under the delay pattern (four drawn);\nas soon as a frame's last codebook is generated, the codec's causal iSTFT head renders that frame to audio.*\n\n| | ZONOS3-Mini |\n|---|---|\n| Backbone | 11 layers, model dim 1,024; 800M parameters total, about 100M active per token (latent MoE: 64 experts, top-2 routing, from layer 1) |\n| Sequence mixer | pattern `gdn3_global1`: 9 Gated DeltaNet (GDN) layers + 2 global attention layers (16 heads x 32 dims, 4 KV heads), attention residuals (`full_attnres`); context 32,768 positions |\n| Text | SuperBPE, 8,192 entries (+4 specials), NeMo text normalization at inference |\n| Audio tokens | 15 Hz, 44.1 kHz dual-encoding codec, 10 x 4,096 codebooks (1 semantic + 9 acoustic); hop 2,940 samples; up to 10 minutes of audio per generation |\n| Speaker prompt | raw reference clip (encoded by the codec into a token prefix, up to 60 s, with speaker CFG) **or** a single 192-d MECT-B2 speaker embedding (`ownmect_s2`) |\n| Controls | loudness (LUFS, 10 buckets), bandwidth f_max (Hz, 10 buckets), **speaking rate (UTF-8 bytes per second, 30 buckets)**; each row has an \"unknown\" index; bucket edges in `params.json` (`condition_edges`) |\n| Decoder | causal multi-resolution iSTFT head: `full_mr` (default) or `keep2_plain` (pruned, about 3x faster decode) |\n| Precision | bf16 weights (`model.pth`); decoder heads run in fp32 |\n\n![ZAC 1 audio codec](assets/arch_zac1_dark.png)\n\n*ZAC 1 (Zyphra Audio Codec 1).*\n\n## Evaluations\n\nFull results and the ZTTS2 capability index are in the [blog post](https://www.zyphra.com/our-work/zonos3-mini#evaluation).\n\nQuality against speed on one H100 80GB. Quality combines macro speaker similarity and macro WER over the 55 language subsets of\n[ZTTS2-Eval](https://zyphra.github.io/ZTTS2-Eval/) (benchmark version 2: FLEURS-R read speech in 35 languages and VoxBlink2 in-the-wild recordings in 20 languages) as\n½ z(similarity) − ½ z(WER) across the systems shown; ZONOS3-Mini is measured with the speaker-embedding prompt. Left: median\ntime to first audio with 8 concurrent requests (80 ms for ZONOS3-Mini). Right: peak throughput at each model's best concurrency\n(457 seconds of audio per second for ZONOS3-Mini).\n\n![ZONOS3-Mini quality versus time to first audio and throughput](assets/eval_pareto.png)\n\n## Citation\nIf you find this model useful in an academic context, please cite the technical report:\n```bibtex\n@misc{zyphra2026zonos3mini,\n  title         = {{ZONOS3-Mini Technical Report}},\n  author        = {Gabriel Clark and Sofian Mejjoute and George Close and Beren Millidge},\n  year          = {2026},\n  eprint        = {2611.16525},\n  archivePrefix = {arXiv},\n  primaryClass  = {cs.SD},\n  url           = {https://arxiv.org/abs/2611.16525},\n}\n```\n",
+      "arxiv_ids": [
+        "2611.16525"
+      ],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 40,
+      "topic_scores": {
+        "generative_music_audio": 14,
+        "speech_models": 22
+      },
+      "matched_topics": [
+        "Generative Music & Audio",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: speech synthesis, text-to-speech (pipeline tag), voice cloning",
+        "Generative Music & Audio: text-to-audio",
+        "model card links an arXiv paper",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "Nikhil-kumar22/indic-ultravox-bridge",
+      "author": "Nikhil-kumar22",
+      "created_at": "2026-12-17",
+      "last_modified": "2026-12-18",
+      "pipeline_tag": "audio-text-to-text",
+      "tags": [
+        "safetensors",
+        "speech",
+        "audio-language-model",
+        "ultravox",
+        "indic",
+        "asr",
+        "spoken-question-answering",
+        "audio-text-to-text",
+        "hi",
+        "bn",
+        "gu",
+        "mr",
+        "pa",
+        "kn",
+        "te",
+        "ml",
+        "ta",
+        "dataset:ai4bharat/kathbath",
+        "dataset:openslr/librispeech_asr",
+        "dataset:CohereForAI/aya_dataset",
+        "dataset:ai4bharat/indic-instruct-data-v0.1",
+        "arxiv:2208.11761",
+        "arxiv:2402.06619",
+        "arxiv:2401.15006",
+        "base_model:ai4bharat/IndicConformer",
+        "base_model:finetune:ai4bharat/IndicConformer",
+        "license:other",
+        "region:us"
+      ],
+      "downloads": 15,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "other",
+      "gated": true,
+      "url": "https://huggingface.co/Nikhil-kumar22/indic-ultravox-bridge",
+      "card_text": "",
+      "arxiv_ids": [
+        "2208.11761",
+        "2402.06619",
+        "2401.15006"
+      ],
+      "datasets": [
+        "ai4bharat/kathbath",
+        "openslr/librispeech_asr",
+        "CohereForAI/aya_dataset",
+        "ai4bharat/indic-instruct-data-v0.1"
+      ],
+      "base_models": [
+        "krutrim-ai-labs/Krutrim-1-instruct",
+        "ai4bharat/IndicConformer"
+      ],
+      "variants": [],
+      "score": 31,
+      "topic_scores": {
+        "audio_language_models": 26,
+        "audio_understanding_reasoning": 2
+      },
+      "matched_topics": [
+        "Audio & Speech Language Models",
+        "Audio Understanding & Reasoning"
+      ],
+      "reasons": [
+        "Audio & Speech Language Models: audio language model, audio-language model",
+        "model card links an arXiv paper",
+        "Audio Understanding & Reasoning: audio-text (pipeline tag)",
+        "declares license other"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "KonoyoBC/TWNM",
+      "author": "KonoyoBC",
+      "created_at": "2026-12-16",
+      "last_modified": "2026-12-18",
+      "pipeline_tag": "audio-text-to-text",
+      "tags": [
+        "pytorch",
+        "spatial-audio",
+        "first-order-ambisonics",
+        "audio-language-model",
+        "twnm",
+        "audio-text-to-text",
+        "en",
+        "arxiv:2601.02954",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "pytorch",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/KonoyoBC/TWNM",
+      "card_text": "",
+      "arxiv_ids": [
+        "2601.02954"
+      ],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 31,
+      "topic_scores": {
+        "audio_language_models": 26,
+        "audio_understanding_reasoning": 2
+      },
+      "matched_topics": [
+        "Audio & Speech Language Models",
+        "Audio Understanding & Reasoning"
+      ],
+      "reasons": [
+        "Audio & Speech Language Models: audio language model, audio-language model",
+        "model card links an arXiv paper",
+        "Audio Understanding & Reasoning: audio-text (pipeline tag)",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "swmt/duplex-noise-bench-heads",
+      "author": "swmt",
+      "created_at": "2026-11-30",
+      "last_modified": "2026-12-18",
+      "pipeline_tag": "audio-classification",
+      "tags": [
+        "pytorch",
+        "full-duplex",
+        "speech-llm",
+        "target-speaker-extraction",
+        "fast-reflex",
+        "addressee-detection",
+        "lora",
+        "zero-drift",
+        "audio-classification",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 1,
+      "trending_score": 0.0,
+      "library_name": "pytorch",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/swmt/duplex-noise-bench-heads",
+      "card_text": "---\nlicense: apache-2.0\nlibrary_name: pytorch\ntags:\n- full-duplex\n- speech-llm\n- target-speaker-extraction\n- fast-reflex\n- addressee-detection\n- lora\n- zero-drift\npipeline_tag: audio-classification\n---\n\n# Model Card for Duplex-Noise-Bench Decoupled Defense Suite\n\n> **Rush Family — #1 `100% Apache-2.0` Commercial Full-Duplex Omni Speech Agents (`Rush-Omni-2B`: Audio+Vision+Text, `Core-3 66.24% [+2.39pp vs EdgeIn]`, `47.55%` VAB-765; `Rush-4B`: `71.89%` Core-3)**: [Rush-4B](https://huggingface.co/swmt/Rush-4B) · [Rush-Omni-2B](https://huggingface.co/swmt/Rush-2B) · [Rush-0.8B](https://huggingface.co/swmt/Rush-0.8B) · [Rush-0.3B](https://huggingface.co/swmt/Rush-0.3B) · [Hardware Arena](https://shiyao-huang.github.io/hardware-arena/) ([GitHub](https://github.com/Shiyao-Huang/hardware-arena))\n\n**Links**: [GitHub (`Shiyao-Huang/duplex-noise-bench`)](https://github.com/Shiyao-Huang/duplex-noise-bench) · [HF Dataset (`swmt/duplex-noise-bench`)](https://huggingface.co/datasets/swmt/duplex-noise-bench) · [HF Model (`swmt/duplex-noise-bench-heads`)](https://huggingface.co/swmt/duplex-noise-bench-heads) · [Rush Main Repo (`Shiyao-Huang/rush`)](https://github.com/Shiyao-Huang/rush)\n\n## Model Summary\n\nThis release provides four lightweight, **strictly decoupled** PyTorch modules designed to harden frozen full-duplex speech LLMs against environmental noise, acoustic self-echo, far-field bystanders, equal-loudness cocktail-party interference, and same-volume side-conversations — **all with `0.0` drift on frozen LLM generation and pure-text weights (`frozen_generation_weights_max_abs_diff == 0.0`, `pure_text_max_abs_diff == 0.0`)**.\n\n---\n\n## Module Specifications\n\n| Module | File | Exact Parameters | GPU Latency (P50) | Placement in Pipeline | Backbone Drift |\n| :--- | :--- | :---: | :---: | :--- | :---: |\n| **`PreEncoderTSE`** | `methods/pre_encoder_tse.py` | `1,888,034` (`1.89M`) | `2.22–2.34 ms` | **BEFORE** frozen speech encoder (raw 16 kHz STFT) | `0.0` |\n| **`Audio Fast-Head v10.2`** | `rush-live` (`Fast-Head v10.2`) | `0.92M` | `1.7–2.7 ms` (CPU pure-acoustic) | Streaming wake / echo / ZH barge-in front-end (`0/5` noise FP, `p_echo=1.000`, `0.990–0.996` ZH barge-in) | `0.0` |\n| **`FastReflexHead`** | `methods/decoupled_fast_reflex.py` | `991,748` (`0.99M`) | `0.145 ms` | Parallel to frozen LLM on dual-channel `[h_mic; h_tts]` (`6.25 Hz`) | `0.0` |\n| **`SemanticAddresseeHead`** | `methods/semantic_addressee_head.py` | `264,962` (`0.26M`) | `47.73 ms` (incl. `0.8B` pooling) | Read-only probe on frozen LLM audio-pooled hidden states | `0.0` |\n| **`Modular Audio Adapter`** | `methods/surgical_diff_lora.py` | Compact low-rank | `0.0 ms` (folded) | Modular capability composition in isolated audio-pathway MLP only | `0.0` (pure-text) |\n\n---\n\n## Architecture Details\n\n### 1. `PreEncoderTSE` (`1.89M`, `2.22 ms`)\n- **VoiceprintEncoder** (`~0.45M`): 3-layer dilated Conv1D (`k=5,3,3`, dilations `1,2,4`) + GroupNorm + SiLU + Attentive Statistics Pooling (weighted mean + std) over raw STFT log-magnitude (`n_fft=512`, `hop=160`, `257` bins) of a 1.5s enrollment clip -> L2-normalized 128-d voiceprint `z_spk`.\n- **FiLM-TCN MaskNet** (`~1.44M`): 7 dilated residual TCN blocks (`dilations=(1,2,4,8,1,2,4)`, `hidden=192`) modulated via FiLM `(1 + gamma(z_spk)) * h + beta(z_spk)` predicting a `[0, 1]` STFT ratio mask -> iSTFT waveform fed directly into the frozen speech encoder.\n\n### 2. `FastReflexHead` (`0.99M`, `0.145 ms`)\n- 2-layer MLP (`LayerNorm(3584) -> Linear(3584, 256) -> SiLU -> Linear(256, 256) -> SiLU -> Linear(256, 4)`) reading concatenated microphone and TTS reference features `[h_mic; h_tts]` at `6.25 Hz` (160 ms ticks).\n- Predicts 4 independent binary channels: `eou`, `barge_in`, `estop`, `echo_or_silence`.\n- Trained on a 7-scenario taxonomy (`clean_speech`, `noisy_speech_3_8db`, `silence_only`, `harsh_noise_only`, `far_field_bystander`, `echo_only`, `barge_in_over_tts`).\n\n### 3. `SemanticAddresseeHead` (`0.26M`)\n- Read-only classifier (`LayerNorm(1024) -> Linear(1024, 256) -> SiLU -> Dropout(0.15) -> Linear(256, 2)`) over frozen LLM audio-pooled hidden states.\n- Distinguishes `talking_to_other` (class 0) vs `addressed_to_ai` (class 1) when `FastReflexHead` detects foreground speech.\n\n### 4. `Modular Audio Adapter`\n- Isolated low-rank audio-pathway adapter trained for modular capability composition with `0.0` pure-text backbone drift.\n\n---\n\n## Audited Evaluation Summary\n\n- **Acoustic Gate (`MultiSpeakerNoiseFocus-v1`, `n=48` disjoint held-out)**: Bystander FPR `100.0% -> 0.00%`, Harsh Noise FPR `100.0% -> 0.00%`, Echo FPR `100.0% -> 6.25%` (prod graft), Foreground Clean/`+3 dB` Recall `100.0% / 100.0%`.\n- **Equal-Loudness `0 dB` SIR Cocktail-Party (`30` unseen speakers)**: `PreEncoderTSE` lifts strict Swap-Enrollment flip `0.0% -> 50.00%` (`+0.5010` NLL separation, **`179x`** vs post-encoder conditioning) and `+3 dB` SIR `0.0% -> 59.38%` (`+0.9355` NLL separation, `+5.70 pp` selectivity, `+1.12 dB` SI-SNRi).\n- **Zero-Shot `Full-Duplex-Bench v1.5` (`n=498`)**:\n  - 6L Edge (`FastReflex`): `background_speech` TOR `100% -> 59.0%` (`-41.0 pp`), `user_backchannel` TOR `100% -> 64.29%` (`4.08%` false barge-in), `user_interruption` recall `99.5% (199/200)`.\n  - 0.8B Duplex (`FastReflex + SemanticAddressee`): `talking_to_other` TOR `100.0% -> 53.00%` (`-47.00 pp` zero-shot), `user_interruption` recall `92.50% (185/200)`.\n\n---\n\n## Intended Use & Limitations\n\n- **Intended Use**: Drop-in research and edge-deployment defense modules for full-duplex speech assistants where preserving base LLM text/reasoning weights bit-for-bit is mandatory.\n- **Limitations**:\n  - `PreEncoderTSE` requires a 1.5s enrollment clip of the target speaker and operates at `16 kHz` mono.\n  - `SemanticAddresseeHead` recall/precision trade-off (`threshold=0.50`) should be calibrated to application latency and false-trigger tolerances.\n  - Ultra-compressed 4-layer speech encoders (`49.6M`) retain near-zero acoustic gate FPR (`0.00%` harsh noise, `2.08%` bystander/echo) but exhibit reduced fine-grained English safety refusal compared to 6-layer (`68.9M`) encoders.\n",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 29,
+      "topic_scores": {
+        "audio_language_models": 14,
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Audio & Speech Language Models",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: full duplex speech",
+        "Audio & Speech Language Models: speech llm",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "edwixx/halo-1.1b-mlx-8bit",
+      "author": "edwixx",
+      "created_at": "2026-12-18",
+      "last_modified": "2026-12-18",
+      "pipeline_tag": "audio-text-to-text",
+      "tags": [
+        "mlx",
+        "safetensors",
+        "qwen3_5",
+        "mlx-lm",
+        "quantized",
+        "apple-silicon",
+        "8-bit",
+        "voice-assistant",
+        "realtime",
+        "audio-language-model",
+        "speech-to-text",
+        "speech-recognition",
+        "turn-detection",
+        "end-of-turn-detection",
+        "barge-in",
+        "conversational",
+        "on-device",
+        "local-ai",
+        "macos",
+        "ios",
+        "qwen3.5",
+        "audio-text-to-text",
+        "en",
+        "base_model:edwixx/halo-1.1b",
+        "base_model:quantized:edwixx/halo-1.1b",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "mlx",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/edwixx/halo-1.1b-mlx-8bit",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "edwixx/halo-1.1b"
+      ],
+      "variants": [
+        "edwixx/halo-1.1b-mlx-4bit"
+      ],
+      "score": 29,
+      "topic_scores": {
+        "audio_language_models": 26,
+        "audio_understanding_reasoning": 2
+      },
+      "matched_topics": [
+        "Audio & Speech Language Models",
+        "Audio Understanding & Reasoning"
+      ],
+      "reasons": [
+        "Audio & Speech Language Models: audio language model, audio-language model",
+        "Audio Understanding & Reasoning: audio-text (pipeline tag)",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "JDlondon/Realtime1-mini-Thinker-NVFP4-W4A16",
+      "author": "JDlondon",
+      "created_at": "2026-12-18",
+      "last_modified": "2026-12-18",
+      "pipeline_tag": "audio-text-to-text",
+      "tags": [
+        "safetensors",
+        "fish_omni",
+        "fish-audio",
+        "realtime",
+        "voice-agent",
+        "audio-language-model",
+        "moe",
+        "nvfp4",
+        "compressed-tensors",
+        "vllm",
+        "dgx-spark",
+        "audio-text-to-text",
+        "en",
+        "zh",
+        "base_model:fishaudio/realtime1-mini-thinker",
+        "base_model:quantized:fishaudio/realtime1-mini-thinker",
+        "license:other",
+        "8-bit",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "other",
+      "gated": false,
+      "url": "https://huggingface.co/JDlondon/Realtime1-mini-Thinker-NVFP4-W4A16",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "fishaudio/realtime1-mini-thinker"
+      ],
+      "variants": [],
+      "score": 29,
+      "topic_scores": {
+        "audio_language_models": 26,
+        "audio_understanding_reasoning": 2
+      },
+      "matched_topics": [
+        "Audio & Speech Language Models",
+        "Audio Understanding & Reasoning"
+      ],
+      "reasons": [
+        "Audio & Speech Language Models: audio language model, audio-language model",
+        "Audio Understanding & Reasoning: audio-text (pipeline tag)",
+        "declares license other"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "kkcc-x/Alice-Live",
+      "author": "kkcc-x",
+      "created_at": "2026-12-13",
+      "last_modified": "2026-12-18",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "safetensors",
+        "text-to-speech",
+        "emotional-speech-generation",
+        "voice-cloning",
+        "fish-audio",
+        "full-duplex",
+        "style-tagger",
+        "emotion-classification",
+        "alicization",
+        "alice-live",
+        "alice-tts",
+        "ja",
+        "zh",
+        "en",
+        "multilingual",
+        "arxiv:2612.28911",
+        "base_model:FacebookAI/xlm-roberta-base",
+        "base_model:finetune:FacebookAI/xlm-roberta-base",
+        "license:other",
+        "region:us"
+      ],
+      "downloads": 1253,
+      "likes": 26,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "other",
+      "gated": false,
+      "url": "https://huggingface.co/kkcc-x/Alice-Live",
+      "card_text": "---\nbase_model:\n- fishaudio/s2-pro\n- FacebookAI/xlm-roberta-base\nlanguage:\n- ja\n- zh\n- en\n- multilingual\nlicense: other\nlicense_name: mixed-fish-audio-research-and-apache-2.0\nlicense_link: LICENSE.md\npipeline_tag: text-to-speech\ntags:\n- text-to-speech\n- emotional-speech-generation\n- voice-cloning\n- fish-audio\n- full-duplex\n- style-tagger\n- emotion-classification\n- alicization\n- alice-live\n- alice-tts\ninference: false\n---\n\n![Project Alicization — ALICE](assets/hero-banner.webp)\n\n# Alice-Live\n\n**Unified first-party speech & prosody model bundle for [Project Alicization (ALICE)](https://github.com/kkcc-1/Alicization) — hosting the trilingual expressive TTS adapters (`tts-ja/`, `tts-zh/`, `tts-en/`) and the multilingual emotion & paralinguistic style tagger (`style-tagger/`) in one open repository.**\n\nThis repository contains the models described in [Project Alicization Technical Report: Building ALICE, a Modular Full-Duplex AI Companion with Long-Term Memory and Expressive Speech](https://huggingface.co/papers/2612.28911).\n\n- **Paper (arXiv)**: [`arXiv:2612.28911`](https://arxiv.org/abs/2612.28911)\n- **GitHub Repository**: [`kkcc-1/Alicization`](https://github.com/kkcc-1/Alicization)\n- **Access**: Public, non-gated download (no access approval required).\n\n> **Update (2026-12-18): Chinese & English TTS Updated to V1.1**\n> - **Chinese (`tts-zh/`) & English (`tts-en/`) TTS V1.1**: Previous V1 weights under `tts-zh/` and `tts-en/` have been replaced in place so [`kkcc-1/Alicization`](https://github.com/kkcc-1/Alicization) users pull V1.1 automatically without code changes. V1.1 improves cross-emotion speaker timbre consistency, raises emotional speaking rate toward a natural assistant tempo, softens overly intense anger, and adds `[neutral]` tag support (plus an optional `speed_vector.safetensors` Layer `[22, 20]` speaking-rate direction for future inference controls).\n> - **Release Status**: Japanese (`tts-ja/`, V1) emotion control is stable and remains unchanged; Chinese and English TTS are under active continuous iteration.\n\n---\n\n## Repository Layout & License Scope\n\n| Directory | Component | Base Model | Size | License | Commercial Use |\n| --- | --- | --- | ---: | --- | :---: |\n| `tts-ja/` | **Alice-TTS (Japanese V1)** — expressive LoRA + rsLoRA + intensity steering *(stable)* | `fishaudio/s2-pro` | ~336 MB | **Fish Audio Research License** ([`LICENSE.md`](LICENSE.md)) | Non-commercial / research only (**Built with Fish Audio**) |\n| `tts-zh/` | **Alice-TTS (Chinese V1.1)** — updated Slow-Only LoRA + rsLoRA + intensity steering *(iterating)* | `fishaudio/s2-pro` | ~336 MB | **Fish Audio Research License** ([`LICENSE.md`](LICENSE.md)) | Non-commercial / research only (**Built with Fish Audio**) |\n| `tts-en/` | **Alice-TTS (English V1.1)** — updated Slow-Only LoRA + rsLoRA + intensity steering *(iterating)* | `fishaudio/s2-pro` | ~336 MB | **Fish Audio Research License** ([`LICENSE.md`](LICENSE.md)) | Non-commercial / research only (**Built with Fish Audio**) |\n| `style-tagger/` | **Alice-Style-Tagger** — multilingual emotion / intensity / paralinguistic classifier | `FacebookAI/xlm-roberta-base` (MIT) | ~1.13 GB | **Apache-2.0** ([`LICENSE-APACHE-2.0`](LICENSE-APACHE-2.0)) | Permitted (retaining MIT upstream notice) |\n\n> **Important License Notice**:\n> - `tts-ja/`, `tts-zh/`, and `tts-en/` are derivative works of Fish Audio S2-Pro (`fishaudio/s2-pro`) governed by the **Fish Audio Research License** ([`LICENSE.md`](LICENSE.md), [`NOTICE`](NOTICE)) — **strictly non-commercial and personal research use only**. **Built with Fish Audio.** Commercial use requires replacing the TTS backend or obtaining a separate commercial license from Fish Audio (`https://fish.audio`, `business@fish.audio`).\n> - `style-tagger/` is fine-tuned from MIT-licensed `FacebookAI/xlm-roberta-base` and released under **Apache-2.0** ([`LICENSE-APACHE-2.0`](LICENSE-APACHE-2.0), [`NOTICE`](NOTICE)) — permissive and commercially usable.\n\n---\n\n## 1. Expressive Trilingual TTS (`tts-ja/`, `tts-zh/`, `tts-en/`)\n\n<p align=\"center\">\n  <img src=\"assets/alice-emotions.webp\" width=\"650\" alt=\"ALICE expressing joy, sadness, surprise and anger, from left to right.\">\n</p>\n\n- **Four Controllable Emotions**: `[happy]`, `[sad]`, `[surprised]`, `[angry]` (plus `[neutral]` reset tag in V1.1 ZH/EN) — prosody-driven via counterfactual neutral-text training.\n- **Mid-Sentence Emotion Transitions**: Switch mood within a single generation without audio splicing.\n- **Paralinguistics & Whisper**: Standalone `[laugh]`, `[sigh]`, `[cry]`, and `[whisper]` (CFG `1.5`), plus continuous intensity steering (`intensity.safetensors`).\n- **Ruby Pronunciation Control (Japanese)** — Use inline ruby annotations to specify how Alice-TTS should read kanji in kana.\n- **44.1 kHz Streaming & Zero-Shot Voice Cloning**: Clone a consented reference voice from a short `ref.wav` + `ref.txt` pair. In standalone single-language BF16 tests with a warm reference, the first audio chunk streams in **84 ms** (RTF 0.28); unified multi-LoRA trilingual serving switches across `ja`, `zh`, `en`, and `base` on one shared Fish S2-Pro base model with zero reload.\n- **Language Status**: Japanese (`tts-ja/`, V1) emotion control is stable; Chinese (`tts-zh/`, V1.1) and English (`tts-en/`, V1.1) have been updated for more consistent cross-emotion timbre, brisker speaking tempo, and milder anger, and remain under active iteration.\n\n## 2. Multilingual Emotion & Paralinguistic Style Tagger (`style-tagger/`)\n\nBuilt on `FacebookAI/xlm-roberta-base` (278M parameters, mean-pooled) with three joint heads saved in `style-tagger/model.safetensors`:\n\n| Head | Type | Labels |\n| --- | --- | --- |\n| `emotion` | 5-class softmax | `neutral`, `joy`, `anger`, `sadness`, `surprise` |\n| `intensity` | 4-class softmax | `none`, `low`, `medium`, `high` |\n| `events` | 3-class multi-label sigmoid | `laugh`, `sigh`, `cry` |\n\n`style-tagger/` is self-contained (`model.safetensors`, `encoder_config.json`, `tagger_config.json`, `tokenizer.json`, `tokenizer_config.json`) — no separate download of `FacebookAI/xlm-roberta-base` weights is required at runtime. Runs on CPU (~17–29 ms per clause, hidden behind speculative clause prefetching) to drive both `Alice-TTS` emotion/event controls and live avatar expressions.\n\n---\n\n## Usage in Project Alicization\n\nProject Alicization automatically fetches only the needed subfolders from `kkcc-x/Alice-Live`:\n\n```dotenv\n# Defaults in Project Alicization (no manual configuration required):\nALICE_TTS_REPO=kkcc-x/Alice-Live:tts-ja\nALICE_TTS_ZH_MODEL_DIR=kkcc-x/Alice-Live:tts-zh\nALICE_TTS_EN_MODEL_DIR=kkcc-x/Alice-Live:tts-en\nALICE_STYLE_TAGGER_DIR=kkcc-x/Alice-Live:style-tagger\n```\n\nPre-download the style tagger (optional; downloaded automatically on first startup):\n\n```bash\nbash scripts/fetch_aux_models.sh style-tagger\n```\n\nRun the unified trilingual TTS worker directly:\n\n```bash\npython -m alicization.tts.alicization_worker \\\n  --socket ./deploy/s/tts/tts.sock \\\n  --unified --fast-ar --codec-stream --compile \\\n  --model-dir kkcc-x/Alice-Live:tts-ja \\\n  --model-dir-zh kkcc-x/Alice-Live:tts-zh \\\n  --model-dir-en kkcc-x/Alice-Live:tts-en\n```\n\nRun `Alice-Style-Tagger` directly in Python:\n\n```python\nfrom alicization.style_tagger.infer import StyleTagger\n\ntagger = StyleTagger(\"kkcc-x/Alice-Live:style-tagger\", device=\"cpu\", threads=4)\nprint(tagger.predict([\"えっ、本当？それはびっくりしたなあ。\", \"あはは、それめっちゃ面白いね！\"]))\n```\n\n---\n\n## Responsible Use, Attribution & Non-Affiliation\n\n- **Voice Cloning Consent**: Only clone voices from reference audio (`ref.wav` + `ref.txt`) for which you hold explicit permission or a compatible public-domain / open license. Do not use Alice-TTS for impersonation, fraud, harassment, or deceptive audio without clear disclosure.\n- **Upstream Attribution**:\n  - `tts-ja/`, `tts-zh/`, `tts-en/`: **Built with Fish Audio.** Derivative works of [`fishaudio/s2-pro`](https://huggingface.co/fishaudio/s2-pro) (revision `1de9996b6be38b745688de084d87a5633f714e4e`, Copyright © 39 AI, INC., Fish Audio Research License). Base weights are not redistributed here. Do not use TTS outputs to train or improve other generative models (Fish Audio Research License Section IV.b).\n  - `style-tagger/`: Fine-tuned from [`FacebookAI/xlm-roberta-base`](https://huggingface.co/FacebookAI/xlm-roberta-base) (Copyright © Facebook, Inc. / Meta Platforms, Inc., MIT License).\n- **Non-Affiliation**: Project Alicization, digital human ALICE, Alice-Live, and Alice-TTS are an independent open-source project and are not affiliated with Yandex Alice, Microsoft VibeVoice, Fish Audio (39 AI, INC.), Meta Platforms, Inc., or any commercial anime or game IP.\n",
+      "arxiv_ids": [
+        "2612.28911"
+      ],
+      "datasets": [],
+      "base_models": [
+        "fishaudio/s2-pro",
+        "FacebookAI/xlm-roberta-base"
+      ],
+      "variants": [],
+      "score": 28,
+      "topic_scores": {
+        "speech_models": 24
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: speech generation, text-to-speech (pipeline tag), voice cloning",
+        "model card links an arXiv paper",
+        "declares license other",
+        "community likes 26"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "infosave/Haru-4B-cmf",
+      "author": "infosave",
+      "created_at": "2026-11-14",
+      "last_modified": "2026-12-18",
+      "pipeline_tag": "audio-to-audio",
+      "tags": [
+        "cortiq",
+        "cmf",
+        "speech",
+        "full-duplex",
+        "speech-to-speech",
+        "haru",
+        "cuda",
+        "vulkan",
+        "metal",
+        "audio-to-audio",
+        "en",
+        "es",
+        "pt",
+        "de",
+        "fr",
+        "zh",
+        "ja",
+        "ru",
+        "ko",
+        "base_model:higurashi-ai/Haru-4B",
+        "base_model:quantized:higurashi-ai/Haru-4B",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "downloads": 739,
+      "likes": 4,
+      "trending_score": 0.0,
+      "library_name": "cortiq",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/infosave/Haru-4B-cmf",
+      "card_text": "---\nlibrary_name: cortiq\nlicense: apache-2.0\nbase_model:\n- higurashi-ai/Haru-4B\nbase_model_relation: quantized\npipeline_tag: audio-to-audio\nlanguage:\n- en\n- es\n- pt\n- de\n- fr\n- zh\n- ja\n- ru\n- ko\ntags:\n- cmf\n- cortiq\n- speech\n- full-duplex\n- speech-to-speech\n- haru\n- cuda\n- vulkan\n- metal\n---\n\n# Haru-4B — full-duplex speech in one file, no Python\n\n[![Downloads of all our models](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Finfosave2007%2Fcmf%2Fbadges%2Fmodel-downloads.json&label=downloads%2C%20all%20our%20models)](https://huggingface.co/infosave) [![cortiq-core downloads](https://img.shields.io/crates/d/cortiq-core?label=cortiq-core%20downloads&color=2ea44f&logo=rust)](https://crates.io/crates/cortiq-core)\n\n[Haru-4B](https://huggingface.co/higurashi-ai/Haru-4B) by higurashi-ai listens and speaks at the same time,\nlike a person on a phone call: every 133 ms it takes one frame of the user's audio and produces one frame of\nits own audio and text. This repository packages it as one [CMF](https://github.com/infosave2007/cmf) file\nfor `cortiq`, a Rust engine with no Python and no ML framework — the Qwen3.5-4B language model, the audio\nprojectors, the MeanFlow head and the VibeVoice codec together.\n\n- **RTX A5000, CUDA: 23 ms per 133 ms frame** — 5.8× faster than real time. Vulkan 53 ms, Apple M4 (Metal) 84 ms.\n- The codec matches the PyTorch reference within 1.3·10⁻³.\n\n**Listen:** [a conversation](https://huggingface.co/infosave/Haru-4B-cmf/resolve/main/samples/conversation_stereo.mp3)\n— the user on the left channel, Haru on the right. The user asks *\"Hi! How are you doing today? Could you tell me\nsomething interesting about the ocean?\"*; Haru, speaking with the\n[reference voice](https://huggingface.co/infosave/Haru-4B-cmf/resolve/main/samples/voice_reference.mp3), answers\n*\"Hey, welcome to our daily talk show… Today I'm gonna be talking about science, but not just any science, the\nscience of the ocean.\"* Both input voices were made with cortiq's Qwen3-TTS.\n\n## Quick start\n\n```bash\ncargo install cortiq-cli --features cuda   # NVIDIA: the CUDA backend; without the feature: Vulkan, or Metal on a Mac\nhf download infosave/Haru-4B-cmf haru-4b-q8_2f.cmf --local-dir .\nCMF_GPU=cuda cortiq duplex haru-4b-q8_2f.cmf user.wav reply.wav --reference voice.wav --stereo --transcript reply.jsonl\n```\n\n`user.wav` is played to the model frame by frame, exactly as in a live call, and `reply.wav` is what the model\nsays over the same span (`--stereo`: the user left, the model right). Leave silence after a question so the\nmodel has time to answer. `--reference` sets the voice: 3 s to 3 min of one speaker, clean speech — use only\nvoices you have the right to use. Other options: `--system-prompt` (a character card, as the Haru repository\ndescribes it), `--speak-first`, `--temperature` (0.7), `--top-k` (25), `--guidance-scale` (1.5), `--seed`.\n\n## File\n\n| file | size | |\n|---|---:|---|\n| `haru-4b-q8_2f.cmf` | 6.37 GB | the language model in 8-bit (q8_2f), the head and the codec in f16 |\n\nFour-bit weights break this model: with q4tp, even with only the feed-forward layers at four bits, the text\nstream turns to noise. There is no smaller file.\n\n## Speed\n\nPer 133 ms frame, after the prompt and the voice reference, which run once (4–13 s):\n\n- **RTX A5000 (24 GB), CUDA:** 23 ms.\n- **RTX A5000, Vulkan:** 53 ms.\n- **Apple M4 (24 GB), Metal:** 84 ms.\n\n## Notes\n\nHaru-4B is a pretrained base model released for research: it holds a natural conversation, but it is not a\nsource of facts and does not follow instructions like an assistant. It can imitate the voice of a reference\nclip; only use voices you have the right to use. The live, microphone-in-the-loop demo is in the\n[Haru repository](https://github.com/higurashi-ai/Haru); `cortiq duplex` runs the same loop over a recording.\n\n## License\n\nApache-2.0, as the original. The weights are [higurashi-ai/Haru-4B](https://huggingface.co/higurashi-ai/Haru-4B),\nconverted to CMF with the language model re-quantized to 8 bits. This repository is not made or endorsed by\nhigurashi-ai.\n\n---\n\n## На русском\n\n[Haru-4B](https://huggingface.co/higurashi-ai/Haru-4B) от higurashi-ai слушает и говорит одновременно, как\nчеловек в телефонном разговоре: каждые 133 мс берёт кадр звука пользователя и выдаёт кадр своего звука и\nтекста. Здесь модель упакована в один файл [CMF](https://github.com/infosave2007/cmf) для `cortiq` — движка на\nRust без Python: языковая модель Qwen3.5-4B, проекторы звука, голова MeanFlow и кодек VibeVoice вместе.\n\n- **RTX A5000, CUDA: 23 мс на кадр 133 мс** — в 5,8 раза быстрее реального времени. Vulkan — 53 мс, Apple M4\n  (Metal) — 84 мс.\n- Кодек совпадает с эталоном PyTorch с точностью 1,3·10⁻³.\n\n```bash\ncargo install cortiq-cli --features cuda\nhf download infosave/Haru-4B-cmf haru-4b-q8_2f.cmf --local-dir .\nCMF_GPU=cuda cortiq duplex haru-4b-q8_2f.cmf user.wav reply.wav --reference voice.wav --stereo\n```\n\n`user.wav` проигрывается модели кадр за кадром, как в живом звонке; `reply.wav` — то, что она говорит за то же\nвремя. После вопроса оставьте тишину, чтобы модель успела ответить. `--reference` задаёт голос (3 с – 3 мин\nодного говорящего); используйте только голоса, на которые у вас есть права. Файл один — `haru-4b-q8_2f.cmf`\n(6,37 ГБ): 4-битные веса эту модель ломают. Это базовая исследовательская модель: она ведёт разговор, но не\nисточник фактов. Лицензия Apache-2.0, как у оригинала; репозиторий не сделан и не одобрен higurashi-ai.\n\n## 中文说明\n\nhigurashi-ai 的 [Haru-4B](https://huggingface.co/higurashi-ai/Haru-4B) 能像打电话一样同时听和说：每 133 毫秒接收一帧\n用户音频，并输出一帧自己的音频和文本。本仓库把它打包为一个 [CMF](https://github.com/infosave2007/cmf) 文件，由\n`cortiq`（不依赖 Python 的 Rust 引擎）运行：Qwen3.5-4B 语言模型、音频投影器、MeanFlow 头和 VibeVoice 编解码器合为一体。\n\n- **RTX A5000，CUDA：每 133 毫秒帧 23 毫秒**——比实时快 5.8 倍。Vulkan 53 毫秒，Apple M4（Metal）84 毫秒。\n- 编解码器与 PyTorch 参考实现误差在 1.3·10⁻³ 以内。\n\n```bash\ncargo install cortiq-cli --features cuda\nhf download infosave/Haru-4B-cmf haru-4b-q8_2f.cmf --local-dir .\nCMF_GPU=cuda cortiq duplex haru-4b-q8_2f.cmf user.wav reply.wav --reference voice.wav --stereo\n```\n\n`user.wav` 会像实时通话一样逐帧播放给模型，`reply.wav` 是模型在同一时间段内说的话。提问后请留出静音，让模型有时间\n回答。`--reference` 设定声音（同一说话人 3 秒至 3 分钟）；只使用你有权使用的声音。只有一个文件 `haru-4b-q8_2f.cmf`\n（6.37 GB）：4 位权重会破坏该模型。这是用于研究的预训练基础模型，能自然对话，但不是事实来源。许可证为 Apache-2.0，\n与原模型相同；本仓库并非由 higurashi-ai 制作或认可。\n",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "higurashi-ai/Haru-4B"
+      ],
+      "variants": [],
+      "score": 27,
+      "topic_scores": {
+        "speech_models": 26
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: speech-to-speech, full duplex speech",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "BricksDisplay/chatterbox-multilingual-ONNX",
+      "author": "BricksDisplay",
+      "created_at": "2026-05-31",
+      "last_modified": "2026-12-18",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "chatterbox",
+        "onnx",
+        "text-to-speech",
+        "speech",
+        "speech-generation",
+        "voice-cloning",
+        "multilingual-tts",
+        "ar",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fi",
+        "fr",
+        "he",
+        "hi",
+        "it",
+        "ja",
+        "ko",
+        "ms",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ru",
+        "sv",
+        "sw",
+        "tr",
+        "zh",
+        "base_model:ResembleAI/chatterbox",
+        "base_model:quantized:ResembleAI/chatterbox",
+        "license:mit",
+        "region:us"
+      ],
+      "downloads": 24,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "chatterbox",
+      "license": "mit",
+      "gated": false,
+      "url": "https://huggingface.co/BricksDisplay/chatterbox-multilingual-ONNX",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "ResembleAI/chatterbox"
+      ],
+      "variants": [],
+      "score": 25,
+      "topic_scores": {
+        "speech_models": 24
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: speech generation, text-to-speech (pipeline tag), voice cloning",
+        "declares license mit"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "ayousanz/Hojo-TTS-Light-V2-ja",
+      "author": "ayousanz",
+      "created_at": "2026-12-18",
+      "last_modified": "2026-12-18",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "onnx",
+        "safetensors",
+        "hojo",
+        "japanese",
+        "streaming",
+        "voice-cloning",
+        "zero-shot",
+        "flow-matching",
+        "speech-synthesis",
+        "continued-pretraining",
+        "non-commercial",
+        "text-to-speech",
+        "ja",
+        "en",
+        "zh",
+        "arxiv:2612.20795",
+        "arxiv:2501.15907",
+        "arxiv:2305.18802",
+        "arxiv:2010.11567",
+        "arxiv:2205.12446",
+        "base_model:HojoAI/Hojo-TTS-Light-V2",
+        "base_model:finetune:HojoAI/Hojo-TTS-Light-V2",
+        "license:other",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "other",
+      "gated": true,
+      "url": "https://huggingface.co/ayousanz/Hojo-TTS-Light-V2-ja",
+      "card_text": "",
+      "arxiv_ids": [
+        "2612.20795",
+        "2501.15907",
+        "2305.18802",
+        "2010.11567",
+        "2205.12446"
+      ],
+      "datasets": [],
+      "base_models": [
+        "HojoAI/Hojo-TTS-Light-V2"
+      ],
+      "variants": [],
+      "score": 25,
+      "topic_scores": {
+        "speech_models": 22
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: speech synthesis, text-to-speech (pipeline tag), voice cloning",
+        "model card links an arXiv paper",
+        "declares license other"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "mradermacher/Clairvoyance-2b-GGUF",
+      "author": "mradermacher",
+      "created_at": "2026-12-09",
+      "last_modified": "2026-12-18",
+      "pipeline_tag": "automatic-speech-recognition",
+      "tags": [
+        "transformers",
+        "gguf",
+        "liquid",
+        "lfm3",
+        "clairvoyance",
+        "multimodal",
+        "audio-text-to-text",
+        "image-text-to-text",
+        "video-text-to-text",
+        "automatic-speech-recognition",
+        "reasoning",
+        "onnx",
+        "onnxruntime",
+        "llama.cpp",
+        "edge",
+        "conversational",
+        "custom_code",
+        "en",
+        "ar",
+        "zh",
+        "fr",
+        "de",
+        "it",
+        "ja",
+        "ko",
+        "pt",
+        "es",
+        "vi",
+        "th",
+        "id",
+        "hi",
+        "ru",
+        "pl",
+        "dataset:facebook/voxpopuli",
+        "base_model:sumergoconicio/Clairvoyance-2b",
+        "base_model:quantized:sumergoconicio/Clairvoyance-2b",
+        "license:other",
+        "endpoints_compatible",
+        "region:us"
+      ],
+      "downloads": 1494,
+      "likes": 1,
+      "trending_score": 0.0,
+      "library_name": "transformers",
+      "license": "other",
+      "gated": false,
+      "url": "https://huggingface.co/mradermacher/Clairvoyance-2b-GGUF",
+      "card_text": "---\nbase_model: sumergoconicio/Clairvoyance-2b\ndatasets:\n- facebook/voxpopuli\nlanguage:\n- en\n- ar\n- zh\n- fr\n- de\n- it\n- ja\n- ko\n- pt\n- es\n- vi\n- th\n- id\n- hi\n- ru\n- pl\nlibrary_name: transformers\nlicense: other\nlicense_link: LICENSE\nlicense_name: lfm1.0\nmradermacher:\n  readme_rev: 1\nquantized_by: mradermacher\ntags:\n- liquid\n- lfm3\n- clairvoyance\n- multimodal\n- audio-text-to-text\n- image-text-to-text\n- video-text-to-text\n- automatic-speech-recognition\n- reasoning\n- gguf\n- onnx\n- onnxruntime\n- llama.cpp\n- edge\n- conversational\n- custom_code\n---\n## About\n\n<!-- ### quantize_version: 2 -->\n<!-- ### output_tensor_quantised: 1 -->\n<!-- ### convert_type: hf -->\n<!-- ### vocab_type:  -->\n<!-- ### tags:  -->\n<!-- ### quants:  x-f16 Q4_K_S Q2_K Q8_0 Q6_K Q3_K_M Q3_K_S Q3_K_L Q4_K_M Q5_K_S Q5_K_M IQ4_XS -->\n<!-- ### quants_skip:  -->\n<!-- ### skip_mmproj:  -->\nstatic quants of https://huggingface.co/sumergoconicio/Clairvoyance-2b\n\n<!-- provided-files -->\n\n***For a convenient overview and download list, visit our [model page for this model](https://hf.tst.eu/model#Clairvoyance-2b-GGUF).***\n\nweighted/imatrix quants seem not to be available (by me) at this time. If they do not show up a week or so after the static ones, I have probably not planned for them. Feel free to request them by opening a Community Discussion.\n## Usage\n\nIf you are unsure how to use GGUF files, refer to one of [TheBloke's\nREADMEs](https://huggingface.co/TheBloke/KafkaLM-70B-German-V0.1-GGUF) for\nmore details, including on how to concatenate multi-part files.\n\n## Provided Quants\n\n(sorted by size, not necessarily quality. IQ-quants are often preferable over similar sized non-IQ quants)\n\n| Link | Type | Size/GB | Notes |\n|:-----|:-----|--------:|:------|\n| [GGUF](https://huggingface.co/mradermacher/Clairvoyance-2b-GGUF/resolve/main/Clairvoyance-2b.mmproj-Q8_0.gguf) | mmproj-Q8_0 | 0.3 | multi-modal supplement |\n| [GGUF](https://huggingface.co/mradermacher/Clairvoyance-2b-GGUF/resolve/main/Clairvoyance-2b.mmproj-f16.gguf) | mmproj-f16 | 0.5 | multi-modal supplement |\n| [GGUF](https://huggingface.co/mradermacher/Clairvoyance-2b-GGUF/resolve/main/Clairvoyance-2b.Q2_K.gguf) | Q2_K | 0.9 |  |\n| [GGUF](https://huggingface.co/mradermacher/Clairvoyance-2b-GGUF/resolve/main/Clairvoyance-2b.Q3_K_S.gguf) | Q3_K_S | 1.0 |  |\n| [GGUF](https://huggingface.co/mradermacher/Clairvoyance-2b-GGUF/resolve/main/Clairvoyance-2b.Q3_K_M.gguf) | Q3_K_M | 1.0 | lower quality |\n| [GGUF](https://huggingface.co/mradermacher/Clairvoyance-2b-GGUF/resolve/main/Clairvoyance-2b.Q3_K_L.gguf) | Q3_K_L | 1.1 |  |\n| [GGUF](https://huggingface.co/mradermacher/Clairvoyance-2b-GGUF/resolve/main/Clairvoyance-2b.IQ4_XS.gguf) | IQ4_XS | 1.1 |  |\n| [GGUF](https://huggingface.co/mradermacher/Clairvoyance-2b-GGUF/resolve/main/Clairvoyance-2b.Q4_K_S.gguf) | Q4_K_S | 1.2 | fast, recommended |\n| [GGUF](https://huggingface.co/mradermacher/Clairvoyance-2b-GGUF/resolve/main/Clairvoyance-2b.Q4_K_M.gguf) | Q4_K_M | 1.2 | fast, recommended |\n| [GGUF](https://huggingface.co/mradermacher/Clairvoyance-2b-GGUF/resolve/main/Clairvoyance-2b.Q5_K_S.gguf) | Q5_K_S | 1.3 |  |\n| [GGUF](https://huggingface.co/mradermacher/Clairvoyance-2b-GGUF/resolve/main/Clairvoyance-2b.Q5_K_M.gguf) | Q5_K_M | 1.4 |  |\n| [GGUF](https://huggingface.co/mradermacher/Clairvoyance-2b-GGUF/resolve/main/Clairvoyance-2b.Q6_K.gguf) | Q6_K | 1.5 | very good quality |\n| [GGUF](https://huggingface.co/mradermacher/Clairvoyance-2b-GGUF/resolve/main/Clairvoyance-2b.Q8_0.gguf) | Q8_0 | 1.9 | fast, best quality |\n| [GGUF](https://huggingface.co/mradermacher/Clairvoyance-2b-GGUF/resolve/main/Clairvoyance-2b.f16.gguf) | f16 | 3.6 | 16 bpw, overkill |\n\nHere is a handy graph by ikawrakow comparing some lower-quality quant\ntypes (lower is better):\n\n![image.png](https://www.nethype.de/huggingface_embed/quantpplgraph.png)\n\nAnd here are Artefact2's thoughts on the matter:\nhttps://gist.github.com/Artefact2/b5f810600771265fc1e39442288e8ec9\n\n## FAQ / Model Request\n\nSee https://huggingface.co/mradermacher/model_requests for some answers to\nquestions you might have and/or if you want some other model quantized.\n\n## Thanks\n\nI thank my company, [nethype GmbH](https://www.nethype.de/), for letting\nme use its servers and providing upgrades to my workstation to enable\nthis work in my free time.\n\n<!-- end -->\n",
+      "arxiv_ids": [],
+      "datasets": [
+        "facebook/voxpopuli"
+      ],
+      "base_models": [
+        "sumergoconicio/Clairvoyance-2b"
+      ],
+      "variants": [],
+      "score": 22,
+      "topic_scores": {
+        "audio_understanding_reasoning": 20,
+        "speech_models": 1
+      },
+      "matched_topics": [
+        "Audio Understanding & Reasoning",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Audio Understanding & Reasoning: audio-text, multimodal audio",
+        "declares license other",
+        "Speech Generation, Recognition & Dialogue: automatic speech recognition (pipeline tag)"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "Kiraminev/mms-tts-tat-tatartts-120m",
+      "author": "Kiraminev",
+      "created_at": "2026-12-11",
+      "last_modified": "2026-12-18",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "transformers",
+        "onnx",
+        "safetensors",
+        "vits",
+        "text-to-audio",
+        "mms",
+        "tatar",
+        "text-to-speech",
+        "tt",
+        "dataset:issai/TatarTTS",
+        "arxiv:2305.13516",
+        "base_model:facebook/mms-tts-tat",
+        "base_model:quantized:facebook/mms-tts-tat",
+        "license:cc-by-nc-4.0",
+        "endpoints_compatible",
+        "region:us"
+      ],
+      "downloads": 39,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "transformers",
+      "license": "cc-by-nc-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/Kiraminev/mms-tts-tat-tatartts-120m",
+      "card_text": "",
+      "arxiv_ids": [
+        "2305.13516"
+      ],
+      "datasets": [
+        "issai/TatarTTS"
+      ],
+      "base_models": [
+        "facebook/mms-tts-tat"
+      ],
+      "variants": [
+        "Kiraminev/mms-tts-tat-onnx"
+      ],
+      "score": 19,
+      "topic_scores": {
+        "generative_music_audio": 14,
+        "speech_models": 2
+      },
+      "matched_topics": [
+        "Generative Music & Audio",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-audio",
+        "model card links an arXiv paper",
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag)",
+        "declares license cc-by-nc-4.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "infosave/VoXtream3-cmf",
+      "author": "infosave",
+      "created_at": "2026-12-08",
+      "last_modified": "2026-12-18",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "cortiq",
+        "cmf",
+        "text-to-speech",
+        "voice-cloning",
+        "zero-shot",
+        "multilingual",
+        "cpu",
+        "af",
+        "am",
+        "as",
+        "az",
+        "ba",
+        "be",
+        "bg",
+        "bn",
+        "bs",
+        "ca",
+        "cs",
+        "cy",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "eu",
+        "fa",
+        "fi",
+        "fr",
+        "ga",
+        "gn",
+        "gu",
+        "hi",
+        "hr",
+        "hu",
+        "hy",
+        "id",
+        "is",
+        "it",
+        "ka",
+        "kk",
+        "kn",
+        "ko",
+        "ku",
+        "ky",
+        "lt",
+        "lv",
+        "mi",
+        "mk",
+        "ml",
+        "mr",
+        "ms",
+        "nb",
+        "ne",
+        "nl",
+        "om",
+        "or",
+        "pa",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sd",
+        "sk",
+        "sl",
+        "sq",
+        "sr",
+        "sv",
+        "sw",
+        "ta",
+        "te",
+        "ti",
+        "tr",
+        "tt",
+        "ug",
+        "uk",
+        "ur",
+        "uz",
+        "vi",
+        "arxiv:2612.07804",
+        "base_model:herimor/voxtream3",
+        "base_model:quantized:herimor/voxtream3",
+        "license:cc-by-nc-4.0",
+        "region:us"
+      ],
+      "downloads": 135,
+      "likes": 2,
+      "trending_score": 0.0,
+      "library_name": "cortiq",
+      "license": "cc-by-nc-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/infosave/VoXtream3-cmf",
+      "card_text": "",
+      "arxiv_ids": [
+        "2612.07804"
+      ],
+      "datasets": [],
+      "base_models": [
+        "herimor/voxtream3"
+      ],
+      "variants": [],
+      "score": 17,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "model card links an arXiv paper",
+        "declares license cc-by-nc-4.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "DongLao/DongLao-TTS-v1-q8_0-gguf",
+      "author": "DongLao",
+      "created_at": "2026-12-17",
+      "last_modified": "2026-12-18",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "donglaotts",
+        "gguf",
+        "tts",
+        "text-to-speech",
+        "vietnamese",
+        "english",
+        "voice-cloning",
+        "zero-shot",
+        "code-switching",
+        "ggml",
+        "cpu",
+        "vi",
+        "en",
+        "dataset:DongLao/DongLaoAudio-Vi-5000h",
+        "dataset:DongLao/DongLaoAudio-Vi-En-2000h",
+        "arxiv:2509.06926",
+        "arxiv:2306.06546",
+        "arxiv:2505.18825",
+        "arxiv:2406.11838",
+        "arxiv:2104.09864",
+        "arxiv:2505.16932",
+        "arxiv:2506.04152",
+        "base_model:DongLao/DongLao-TTS-v1",
+        "base_model:quantized:DongLao/DongLao-TTS-v1",
+        "license:mit",
+        "region:us"
+      ],
+      "downloads": 1318,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "donglaotts",
+      "license": "mit",
+      "gated": false,
+      "url": "https://huggingface.co/DongLao/DongLao-TTS-v1-q8_0-gguf",
+      "card_text": "",
+      "arxiv_ids": [
+        "2104.09864",
+        "2306.06546",
+        "2406.11838",
+        "2505.16932",
+        "2505.18825",
+        "2506.04152",
+        "2509.06926"
+      ],
+      "datasets": [
+        "DongLao/DongLaoAudio-Vi-5000h",
+        "DongLao/DongLaoAudio-Vi-En-2000h"
+      ],
+      "base_models": [
+        "DongLao/DongLao-TTS-v1"
+      ],
+      "variants": [
+        "DongLao/DongLao-TTS-v1-f16-gguf",
+        "DongLao/DongLao-TTS-v1-f32-gguf",
+        "DongLao/DongLao-TTS-v1-onnx"
+      ],
+      "score": 17,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "model card links an arXiv paper",
+        "declares license mit"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "DongLao/DongLao-TTS-v1",
+      "author": "DongLao",
+      "created_at": "2026-12-17",
+      "last_modified": "2026-12-18",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "donglaotts",
+        "safetensors",
+        "tts",
+        "text-to-speech",
+        "vietnamese",
+        "english",
+        "voice-cloning",
+        "zero-shot",
+        "code-switching",
+        "pytorch",
+        "vi",
+        "en",
+        "dataset:DongLao/DongLaoAudio-Vi-5000h",
+        "dataset:DongLao/DongLaoAudio-Vi-En-2000h",
+        "arxiv:2509.06926",
+        "arxiv:2306.06546",
+        "arxiv:2505.18825",
+        "arxiv:2406.11838",
+        "arxiv:2104.09864",
+        "arxiv:2505.16932",
+        "arxiv:2506.04152",
+        "license:mit",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "donglaotts",
+      "license": "mit",
+      "gated": false,
+      "url": "https://huggingface.co/DongLao/DongLao-TTS-v1",
+      "card_text": "",
+      "arxiv_ids": [
+        "2509.06926",
+        "2306.06546",
+        "2505.18825",
+        "2406.11838",
+        "2104.09864",
+        "2505.16932",
+        "2506.04152"
+      ],
+      "datasets": [
+        "DongLao/DongLaoAudio-Vi-5000h",
+        "DongLao/DongLaoAudio-Vi-En-2000h"
+      ],
+      "base_models": [],
+      "variants": [],
+      "score": 17,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "model card links an arXiv paper",
+        "declares license mit"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "keochansothea/VoxCPM2",
+      "author": "keochansothea",
+      "created_at": "2026-12-18",
+      "last_modified": "2026-12-18",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "voxcpm",
+        "safetensors",
+        "text-to-speech",
+        "tts",
+        "multilingual",
+        "voice-cloning",
+        "voice-design",
+        "diffusion",
+        "audio",
+        "zh",
+        "en",
+        "ar",
+        "my",
+        "da",
+        "nl",
+        "fi",
+        "fr",
+        "de",
+        "el",
+        "he",
+        "hi",
+        "id",
+        "it",
+        "ja",
+        "km",
+        "ko",
+        "lo",
+        "ms",
+        "no",
+        "pl",
+        "pt",
+        "ru",
+        "es",
+        "sw",
+        "sv",
+        "tl",
+        "th",
+        "tr",
+        "vi",
+        "arxiv:2509.24650",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "voxcpm",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/keochansothea/VoxCPM2",
+      "card_text": "",
+      "arxiv_ids": [
+        "2509.24650"
+      ],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 17,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "model card links an arXiv paper",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "peerax11/peera-drama3-thai-gguf",
+      "author": "peerax11",
+      "created_at": "2026-12-18",
+      "last_modified": "2026-12-18",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "gguf",
+        "tts",
+        "text-to-speech",
+        "voice-cloning",
+        "thai",
+        "drama-3",
+        "audio-cpp",
+        "peera-drama3-thai",
+        "th",
+        "en",
+        "base_model:fishaudio/drama-3",
+        "base_model:quantized:fishaudio/drama-3",
+        "license:other",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 4,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "other",
+      "gated": false,
+      "url": "https://huggingface.co/peerax11/peera-drama3-thai-gguf",
+      "card_text": "---\nlanguage:\n  - th\n  - en\nlicense: other\nlicense_name: fish-audio-community-license-1.0\nlicense_link: LICENSE\nbase_model: fishaudio/drama-3\ntags:\n  - tts\n  - text-to-speech\n  - voice-cloning\n  - thai\n  - gguf\n  - drama-3\n  - audio-cpp\n  - peera-drama3-thai\npipeline_tag: text-to-speech\n---\n\n# 🎙️ Peera Drama3 Thai (v3 · 11.37GB GGUF)\n\n> **Built with Fish Audio** — โมเดลสร้างเสียงพากย์และละครเสียงภาษาไทย 44.1 kHz คุณภาพระดับสตูดิโอ พัฒนาต่อยอดจากโมเดลทางการ `fishaudio/drama-3` พร้อมปรับแต่งพิเศษสำหรับภาษาไทย + อังกฤษ โดยเฉพาะ\n\n![Peera Drama3 Thai Studio — หน้าหลักพากย์เสียงภาษาไทย 44.1 kHz](assets/studio_main.png)\n\n## 🎧 ตัวอย่างเสียงจริง 44.1 kHz (Audio Demos — กดฟังได้ทันที)\n\nทุกคลิปด้านล่างสร้างขึ้นจาก **เสียงเริ่มต้นออริจินัล (Synthetic 100%)** ด้วยโมเดล **`peera_drama3_thai_12gb.gguf` (`v3`)** ผ่าน **Peera Drama3 Thai Studio** โดยไม่มีการปรับแต่งภายนอก:\n\n| ตัวอย่างเสียง | สไตล์ / ความสามารถ | ข้อความตัวอย่าง | ฟังเสียงจริง |\n|---|---|---|---|\n| **1. ชายเล่าเรื่อง · ทุ้มนุ่มอบอุ่น** | เล่าเรื่องธรรมชาติ | *\"คืนนั้นลมหนาวพัดผ่านยอดไม้เบาๆ แสงไฟสีส้มจากหน้าต่างบ้านไม้เก่าๆ ยังคงส่องสว่างอยู่กลางหุบเขา...\"* | <audio controls src=\"https://huggingface.co/peerax11/peera-drama3-thai-gguf/resolve/main/samples/demo_01_story_male.mp3\"></audio> |\n| **2. หญิงบรรยาย · สดใสคมชัด** | ไทยสลับอังกฤษ + ตัวเลข | *\"สวัสดีค่ะ วันนี้เราจะพาไปรู้จักกับระบบ AI สร้างเสียงภาษาไทยระดับ Studio 44.1 กิโลเฮิรตซ์...\"* | <audio controls src=\"https://huggingface.co/peerax11/peera-drama3-thai-gguf/resolve/main/samples/demo_02_bilingual_female.mp3\"></audio> |\n| **3. ผู้บรรยายตัวอย่างหนัง** | ทรงพลัง + แท็กอารมณ์ `[sighs]` | *\"[sighs] เมื่อทุกกฎเกณฑ์ที่มนุษย์เคยเชื่อมั่นกำลังพังทลายลง เหลือเพียงทางเลือกเดียวที่จะตัดสินชะตาของโลกใบนี้...\"* | <audio controls src=\"https://huggingface.co/peerax11/peera-drama3-thai-gguf/resolve/main/samples/demo_03_trailer_drama.mp3\"></audio> |\n| **4. บทสนทนา 2 ตัวละคร** | แยกเสียงขาด 100% + `[gasps]` / `[chuckles]` | ชาย: *\"คุณได้ยินเสียงนั้นไหม...\"* ↔ หญิง: *\"[gasps] ใจเย็นก่อนนะ...\"* ↔ ชาย: *\"[chuckles] โล่งอกไปที...\"* | <audio controls src=\"https://huggingface.co/peerax11/peera-drama3-thai-gguf/resolve/main/samples/demo_04_dialogue_2ch.mp3\"></audio> |\n\n## 🖼️ ตัวอย่างหน้าจอโปรแกรม (Studio Showcase)\n\n| บทสนทนาหลายตัวละคร (แยกเสียงขาด 100%) | แคตตาล็อก 18 เสียงตัวละครไทย (ติดตั้ง 1 คลิก) |\n|---|---|\n| ![บทสนทนาหลายตัวละคร](assets/studio_dialogue.png) | ![แคตตาล็อก 18 เสียงตัวละครไทย](assets/studio_catalog.png) |\n\n## ✨ จุดเด่น (Highlights)\n\n- **ไฟล์เดียวจบ (`11.37 GiB` GGUF):** รวมตัวโมเดลหลักและ 44.1 kHz Audio Codec ครบจบในไฟล์เดียว (`peera_drama3_thai_12gb.gguf`) ลดขนาดลงกว่า **53%** จากต้นฉบับโดยคงมิติเสียงและคุณภาพ 44.1 kHz คมชัดเต็มร้อย\n- **ปรับจูนเฉพาะภาษาไทย + อังกฤษ:** รองรับคำไทยและอังกฤษครบถ้วน พร้อมแท็กอารมณ์และการแสดง (`[sighs]`, `[chuckles]`, `[laughs]`, `[gasps]`, `<whisper>`) พูดจังหวะธรรมชาติ ไม่อ่านเพี้ยน\n- **ไฟล์เดียวใช้ได้ตั้งแต่การ์ดจอ 8 GB / 12 GB / 16 GB+ (คุณภาพเสียงเท่ากัน 100%):** รองรับเอนจินทางการ **`0xShug0/audio.cpp` (Apache-2.0)** พร้อมระบบ **Smart GPU Expert Cache** — บนการ์ดจอ **8 GB VRAM** ใช้เพียง `~5.5 GiB` เร็ว **`~1.17× RT`**, **12 GB** ใช้ `~7.2 GiB` เร็ว **`~1.20× RT`**, **16 GB+** โหลดเต็มการ์ดจอเร็ว **`2–3×+ RT`** (รองรับ RTX 50 Series Blackwell, Vulkan และ CPU)\n- **รองรับพากย์ยาวไม่จำกัด (10–60 นาที+ / หนังสือเสียง) ไร้ Timeout:** ระบบหั่นท่อนภาษาไทยและต่อเสียงแบบ Streaming กิน VRAM คงที่ (ไม่บวมตามความยาวบท) รันงานเบื้องหลังรีเฟรชหน้าเว็บไม่หลุด พร้อมระบบขัดเสียงสตูดิโอ 44.1 kHz (`-14.0 dBFS` · 65 Hz High-Pass) แบบ Auto-Chunk รองรับคลิปยาวเป็นชั่วโมง\n\n## 📊 สเปกโมเดล (Specifications)\n\n| หัวข้อ | รายละเอียด |\n|---|---|\n| **Model File** | `peera_drama3_thai_12gb.gguf` (`11.37 GiB`, self-contained GGUF v3) |\n| **Base Model** | Fish Audio Drama 3 (`fishaudio/drama-3`, 44.1 kHz Mono) |\n| **Languages** | Thai (`th`), English (`en`) |\n| **Optimization** | Custom Thai/English compression & mixed-precision GGUF optimization by Peera Ai |\n| **Engine Compatibility** | Official [`0xShug0/audio.cpp`](https://github.com/0xShug0/audio.cpp) (`v0.9.8+`, Apache-2.0) |\n| **Recommended Hardware** | NVIDIA RTX 8 GB / 12 GB / 16 GB+ VRAM (Smart GPU Expert Cache on 8–12 GB, full VRAM on 16 GB+; RTX 50 Blackwell CUDA 13.3, Vulkan & CPU supported) |\n\n## 🚀 วิธีติดตั้งและใช้งานแบบ 1 คลิก (Quick Start — ครบทั้งโปรแกรมและโมเดลในลิงก์เดียว!)\n\nใช้งานคู่กับเว็บแอป **Peera Drama3 Thai Studio** (ระบบจัดคำอ่านภาษาไทยอัตโนมัติ 199 คำ, พากย์เดี่ยว/สนทนา 16 ตัวละคร, โคลนเสียง 3 ขั้นตอน, แพ็กเสียง `.ZIP` ย้ายเครื่องได้ใน 1 คลิก, ตัดท่อนเสียง + ซับ `.SRT/.VTT`, ถอดเสียงอัตโนมัติ `Paxa 0 VRAM`, **MCP 22 เครื่องมือ**, ระบบเช็ก/อัปเดตอัตโนมัติ และปุ่มคืน VRAM 1 คลิก):\n\n### แบบที่ 1: ผู้ใช้ทั่วไป (Windows x64 + Node.js 18+)\n1. ดาวน์โหลดไฟล์สตูดิโอโดยตรง: **[`Peera-Drama3-Thai-Studio.zip` (~4.4 MB)](https://huggingface.co/peerax11/peera-drama3-thai-gguf/resolve/main/Peera-Drama3-Thai-Studio.zip?download=true)** *(หรือจากแท็บ Files ด้านบน)*\n2. แตกไฟล์ ZIP แล้วดับเบิลคลิก **`run-start.bat`** → เปิดหน้าเว็บที่ `http://127.0.0.1:18890`\n3. กดปุ่ม **\"ติดตั้งครบชุดอัตโนมัติใน 1 คลิก\"** ในหน้าตั้งค่า — ระบบจะตรวจการ์ดจอและดาวน์โหลดเอนจิน `audio.cpp` + โมเดล `peera_drama3_thai_12gb.gguf` (`11.37 GB` โหลดต่อได้หากเน็ตหลุด) + ชุดขัดเสียง `RE-USE 37 MB` ให้เองครบทุกอย่าง\n\n### แบบที่ 2: ให้ AI Agent ติดตั้งให้อัตโนมัติ (Antigravity / Claude Code / OpenAI Codex / Grok Build / Devin Desktop / OpenCode / OpenClaw)\nเพียงส่งลิงก์หน้านี้ให้ AI แล้วสั่งให้รันคำสั่งด้านล่าง (หรืออ่านไฟล์ `AGENTS.md` ข้างในหลังแตกไฟล์):\n\n```powershell\nInvoke-WebRequest -Uri \"https://huggingface.co/peerax11/peera-drama3-thai-gguf/resolve/main/Peera-Drama3-Thai-Studio.zip?download=true\" -OutFile \"Peera-Drama3-Thai-Studio.zip\"\nExpand-Archive -Path \"Peera-Drama3-Thai-Studio.zip\" -DestinationPath \".\" -Force\nSet-Location \"Peera-Drama3-Thai\"\nnpm install\nnpm run build\nnpm run setup\n```\n\n- ซอร์สโค้ดบน GitHub (Mirror): [`peerax11/peera-drama3-thai`](https://github.com/peerax11/peera-drama3-thai)\n- หากโหลดไฟล์ `peera_drama3_thai_12gb.gguf` แยกไว้แล้ว สามารถนำไปวางในโฟลเดอร์ `models/peera_drama3_thai_12gb.gguf` เพื่อข้ามขั้นดาวน์โหลดได้ทันที\n\n## 🔄 วิธีเช็กและอัปเดตเวอร์ชันใหม่ (ให้ AI เช็กให้ได้ทันที · ข้อมูลเดิมไม่หาย!)\n\n- **ถาม AI ในแชทได้เลย:** พิมพ์บอก AI ว่า *\"เช็คอัปเดต Peera Drama3 Thai ให้หน่อย\"* หรือ *\"อัปเดต Peera Drama3 Thai เป็นเวอร์ชันล่าสุด\"* — AI จะดึงข้อมูลจาก **[`release.json`](https://huggingface.co/peerax11/peera-drama3-thai-gguf/raw/main/release.json)** และ **[`CHANGELOG.md`](https://huggingface.co/peerax11/peera-drama3-thai-gguf/raw/main/CHANGELOG.md)** มาเทียบกับเครื่องของคุณทันที\n- **ผ่านคำสั่ง Terminal / MCP:**\n  ```powershell\n  npm run check-update   # ดูว่ามีอัปเดตอะไรใหม่บ้าง (หรือเรียก MCP tool: peera_drama3_check_update)\n  npm run update         # อัปเดตเฉพาะโค้ด (~4.4 MB) + บิลด์หน้าเว็บใหม่อัตโนมัติ\n  ```\n- **ผ่านหน้าเว็บสตู:** เปิด **ตั้งค่า (⚙️)** → หัวข้อ **7. อัปเดตสตูดิโออัตโนมัติ** → กด **เช็กอัปเดต** / **อัปเดตเป็นเวอร์ชันใหม่**\n- **รักษาข้อมูลเดิม 100%:** ไม่ต้องโหลดโมเดล `11.37 GB` ใหม่ และไม่ลบเอนจิน, `settings.json`, ประวัติ, เสียงโคลน หรือคำอ่านที่คุณเพิ่มไว้เอง\n\n## ⚖️ ลิขสิทธิ์และเครดิตต้นน้ำ (License & Attribution)\n\n- **Built with Fish Audio**\n- โมเดลนี้เป็น Derivative Work ของ `fishaudio/drama-3` อยู่ภายใต้เงื่อนไข **[Fish Audio Community License Agreement v1.0](LICENSE)** (ใช้งานฟรีสำหรับงานวิจัย, งานส่วนตัว และเชิงพาณิชย์ที่มีรายได้รวมไม่เกิน USD 500,000/ปี; ห้ามนำไปเปิดให้บริการ Hosted TTS API โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษรจาก Fish Audio)\n- โค้ดสตูดิโอ (`Peera-Drama3-Thai-Studio.zip`) เผยแพร่ภายใต้ **MIT License** · เอนจิน `0xShug0/audio.cpp` ภายใต้ **Apache-2.0** · `NVIDIA RE-USE` ภายใต้ **OpenMDW-1.1** · โมดูลเสริม **Paxa PoopeyASR by Paxa Labs** (`paxalabs/paxa-poopeyasr-50m`) ภายใต้ **CC BY-SA 4.0 / Apache-2.0**\n- ดูคำชี้แจงลิขสิทธิ์และการดัดแปลงภาพรวมในไฟล์ **[NOTICE](NOTICE)**\n",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "fishaudio/drama-3"
+      ],
+      "variants": [],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license other"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "MLOpsMENA/Masry-Speech",
+      "author": "MLOpsMENA",
+      "created_at": "2026-10-03",
+      "last_modified": "2026-12-18",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "text-to-speech",
+        "tts",
+        "speech",
+        "audio",
+        "arabic",
+        "egyptian-arabic",
+        "voice-cloning",
+        "lora",
+        "voxcpm2",
+        "code-switching",
+        "ar",
+        "en",
+        "base_model:openbmb/VoxCPM2",
+        "base_model:adapter:openbmb/VoxCPM2",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "downloads": 197,
+      "likes": 3,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "apache-2.0",
+      "gated": true,
+      "url": "https://huggingface.co/MLOpsMENA/Masry-Speech",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "openbmb/VoxCPM2"
+      ],
+      "variants": [],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "infosave/OmniVoice-cmf",
+      "author": "infosave",
+      "created_at": "2026-11-15",
+      "last_modified": "2026-12-18",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "cortiq",
+        "cmf",
+        "text-to-speech",
+        "voice-cloning",
+        "multilingual",
+        "en",
+        "ru",
+        "zh",
+        "base_model:k2-fsa/OmniVoice",
+        "base_model:quantized:k2-fsa/OmniVoice",
+        "license:cc-by-nc-4.0",
+        "region:us"
+      ],
+      "downloads": 2007,
+      "likes": 2,
+      "trending_score": 0.0,
+      "library_name": "cortiq",
+      "license": "cc-by-nc-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/infosave/OmniVoice-cmf",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "k2-fsa/OmniVoice"
+      ],
+      "variants": [],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license cc-by-nc-4.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "mradermacher/Qwen3-TTS-12Hz-1.7B-Vi-1.1-GGUF",
+      "author": "mradermacher",
+      "created_at": "2026-12-18",
+      "last_modified": "2026-12-18",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "transformers",
+        "gguf",
+        "text-to-speech",
+        "tts",
+        "vietnamese",
+        "voice-cloning",
+        "qwen3-tts",
+        "vi",
+        "en",
+        "base_model:beyoru/Qwen3-TTS-12Hz-1.7B-Vi-1.1",
+        "base_model:quantized:beyoru/Qwen3-TTS-12Hz-1.7B-Vi-1.1",
+        "license:cc-by-nc-4.0",
+        "endpoints_compatible",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "transformers",
+      "license": "cc-by-nc-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/mradermacher/Qwen3-TTS-12Hz-1.7B-Vi-1.1-GGUF",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "beyoru/Qwen3-TTS-12Hz-1.7B-Vi-1.1"
+      ],
+      "variants": [],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license cc-by-nc-4.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "lab260/spectra_0",
+      "author": "lab260",
+      "created_at": "2026-01-18",
+      "last_modified": "2026-12-17",
+      "pipeline_tag": "audio-classification",
+      "tags": [
+        "pytorch",
+        "onnx",
+        "safetensors",
+        "audio",
+        "anti-spoofing",
+        "spoofing-detection",
+        "deepfake-detection",
+        "audio-deepfake-detection",
+        "ecapa-tdnn",
+        "wav2vec2",
+        "xls-r",
+        "aasist4-study",
+        "audio-classification",
+        "arxiv:2612.23279",
+        "base_model:facebook/wav2vec2-xls-r-300m",
+        "base_model:quantized:facebook/wav2vec2-xls-r-300m",
+        "license:cc-by-nc-4.0",
+        "model-index",
+        "region:us"
+      ],
+      "downloads": 1569,
+      "likes": 22,
+      "trending_score": 0.0,
+      "library_name": "pytorch",
+      "license": "cc-by-nc-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/lab260/spectra_0",
+      "card_text": "",
+      "arxiv_ids": [
+        "2612.23279"
+      ],
+      "datasets": [],
+      "base_models": [
+        "facebook/wav2vec2-xls-r-300m"
+      ],
+      "variants": [
+        "lab260/Spectra-AASIST3",
+        "lab260/Spectra-AASIST"
+      ],
+      "score": 15,
+      "topic_scores": {
+        "evaluation_alignment_safety": 12
+      },
+      "matched_topics": [
+        "Evaluation, Alignment, Safety & Copyright"
+      ],
+      "reasons": [
+        "Evaluation, Alignment, Safety & Copyright: audio deepfake",
+        "model card links an arXiv paper",
+        "declares license cc-by-nc-4.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "neumosys/neume-singer-flash",
+      "author": "neumosys",
+      "created_at": "2026-12-14",
+      "last_modified": "2026-12-18",
+      "pipeline_tag": "text-to-audio",
+      "tags": [
+        "pytorch",
+        "safetensors",
+        "singing-voice-synthesis",
+        "singing",
+        "text-to-audio",
+        "en",
+        "hi",
+        "ne",
+        "license:cc-by-nc-4.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 2,
+      "trending_score": 0.0,
+      "library_name": "pytorch",
+      "license": "cc-by-nc-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/neumosys/neume-singer-flash",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 14,
+      "topic_scores": {
+        "generative_music_audio": 13
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-audio (pipeline tag), singing voice synthesis",
+        "declares license cc-by-nc-4.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "mimba/mimba-tune",
+      "author": "mimba",
+      "created_at": "2026-11-07",
+      "last_modified": "2026-12-18",
+      "pipeline_tag": "text-to-audio",
+      "tags": [
+        "peft",
+        "safetensors",
+        "music",
+        "music-generation",
+        "lora",
+        "ace-step",
+        "african-music",
+        "bikutsi",
+        "amapiano",
+        "zouk",
+        "sega",
+        "makossa",
+        "afrobeat",
+        "text-to-audio",
+        "fr",
+        "en",
+        "base_model:ACE-Music/Ace-Step1.5",
+        "base_model:adapter:ACE-Music/Ace-Step1.5",
+        "license:other",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "peft",
+      "license": "other",
+      "gated": true,
+      "url": "https://huggingface.co/mimba/mimba-tune",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "ACE-Step/Ace-Step1.5"
+      ],
+      "variants": [],
+      "score": 14,
+      "topic_scores": {
+        "generative_music_audio": 13
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: music generation, text-to-audio (pipeline tag)",
+        "declares license other"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "liam2828/Talos-Voice-7B",
+      "author": "liam2828",
+      "created_at": "2026-12-17",
+      "last_modified": "2026-12-18",
+      "pipeline_tag": "audio-to-audio",
+      "tags": [
+        "moshi",
+        "safetensors",
+        "personaplex",
+        "speech-to-speech",
+        "full-duplex",
+        "lora",
+        "audio-to-audio",
+        "en",
+        "base_model:nvidia/personaplex-7b-v1",
+        "base_model:adapter:nvidia/personaplex-7b-v1",
+        "license:other",
+        "region:us"
+      ],
+      "downloads": 6,
+      "likes": 1,
+      "trending_score": 0.0,
+      "library_name": "moshi",
+      "license": "other",
+      "gated": false,
+      "url": "https://huggingface.co/liam2828/Talos-Voice-7B",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "nvidia/personaplex-7b-v1"
+      ],
+      "variants": [],
+      "score": 13,
+      "topic_scores": {
+        "speech_models": 12
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: speech-to-speech",
+        "declares license other"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "Tamarillo/voice-deepfake-guard-small-en",
+      "author": "Tamarillo",
+      "created_at": "2026-11-26",
+      "last_modified": "2026-12-18",
+      "pipeline_tag": "audio-classification",
+      "tags": [
+        "transformers",
+        "onnx",
+        "safetensors",
+        "hubert",
+        "audio-classification",
+        "audio-deepfake-detection",
+        "anti-spoofing",
+        "voice-security",
+        "agent-forensics",
+        "voice-deepfake",
+        "deepfake-detection",
+        "tamarillo",
+        "audio-deepfake",
+        "deepfake-audio",
+        "en",
+        "dataset:Tamarillo/voice-deepfake-codecs-2026",
+        "dataset:jungjee/asvspoof5",
+        "dataset:SpeechAntiSpoofingBenchmarks/CD-ADD",
+        "dataset:SpeechAntiSpoofingBenchmarks/CVoiceFake_small",
+        "dataset:edinburghcstr/ami",
+        "dataset:PolyAI/minds14",
+        "dataset:openslr/librispeech_asr",
+        "base_model:facebook/hubert-base-ls960",
+        "base_model:quantized:facebook/hubert-base-ls960",
+        "license:apache-2.0",
+        "model-index",
+        "endpoints_compatible",
+        "region:us"
+      ],
+      "downloads": 373,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "transformers",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/Tamarillo/voice-deepfake-guard-small-en",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [
+        "Tamarillo/voice-deepfake-codecs-2026",
+        "jungjee/asvspoof5",
+        "SpeechAntiSpoofingBenchmarks/CD-ADD",
+        "SpeechAntiSpoofingBenchmarks/CVoiceFake_small",
+        "edinburghcstr/ami",
+        "PolyAI/minds14",
+        "openslr/librispeech_asr"
+      ],
+      "base_models": [
+        "facebook/hubert-base-ls960"
+      ],
+      "variants": [],
+      "score": 13,
+      "topic_scores": {
+        "evaluation_alignment_safety": 12
+      },
+      "matched_topics": [
+        "Evaluation, Alignment, Safety & Copyright"
+      ],
+      "reasons": [
+        "Evaluation, Alignment, Safety & Copyright: audio deepfake",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "Tamarillo/voice-deepfake-guard-base",
+      "author": "Tamarillo",
+      "created_at": "2026-11-26",
+      "last_modified": "2026-12-18",
+      "pipeline_tag": "audio-classification",
+      "tags": [
+        "transformers",
+        "onnx",
+        "safetensors",
+        "wav2vec2",
+        "audio-classification",
+        "audio-deepfake-detection",
+        "anti-spoofing",
+        "voice-security",
+        "agent-forensics",
+        "xls-r",
+        "voice-deepfake",
+        "deepfake-detection",
+        "tamarillo",
+        "audio-deepfake",
+        "deepfake-audio",
+        "en",
+        "de",
+        "fr",
+        "it",
+        "es",
+        "ja",
+        "zh",
+        "dataset:Tamarillo/voice-deepfake-codecs-2026",
+        "dataset:jungjee/asvspoof5",
+        "dataset:SpeechAntiSpoofingBenchmarks/CD-ADD",
+        "dataset:SpeechAntiSpoofingBenchmarks/CVoiceFake_small",
+        "dataset:edinburghcstr/ami",
+        "dataset:PolyAI/minds14",
+        "dataset:openslr/librispeech_asr",
+        "base_model:facebook/wav2vec2-xls-r-300m",
+        "base_model:quantized:facebook/wav2vec2-xls-r-300m",
+        "license:apache-2.0",
+        "model-index",
+        "endpoints_compatible",
+        "region:us"
+      ],
+      "downloads": 295,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "transformers",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/Tamarillo/voice-deepfake-guard-base",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [
+        "Tamarillo/voice-deepfake-codecs-2026",
+        "jungjee/asvspoof5",
+        "SpeechAntiSpoofingBenchmarks/CD-ADD",
+        "SpeechAntiSpoofingBenchmarks/CVoiceFake_small",
+        "edinburghcstr/ami",
+        "PolyAI/minds14",
+        "openslr/librispeech_asr"
+      ],
+      "base_models": [
+        "facebook/wav2vec2-xls-r-300m"
+      ],
+      "variants": [],
+      "score": 13,
+      "topic_scores": {
+        "evaluation_alignment_safety": 12
+      },
+      "matched_topics": [
+        "Evaluation, Alignment, Safety & Copyright"
+      ],
+      "reasons": [
+        "Evaluation, Alignment, Safety & Copyright: audio deepfake",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    }
+  ]
+}
