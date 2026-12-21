@@ -1,8 +1,12 @@
-# Music / Audio Foundation Model Research Radar — 2026-12-20
+# Music / Audio Foundation Model Research Radar — 2026-12-21
 
-> Lookback window: 2026-12-13 to 2026-12-20 · New papers: 11 · New models: 30 · relevant papers/models in window: 45/99 · raw papers/models: 159/386
+> Lookback window: 2026-12-14 to 2026-12-21 · New papers: 6 · New models: 30 · relevant papers/models in window: 44/106 · raw papers/models: 139/385
 
-Sources: arxiv=82 · semantic_scholar=77 · huggingface_models=386
+Sources: arxiv=81 · semantic_scholar=58 · huggingface_models=385
+
+## Source notes
+
+- Semantic Scholar / Audio & Speech Language Models: HTTP Error 429: 
 
 ## Hugging Face model signals
 
@@ -10,510 +14,452 @@ Sources: arxiv=82 · semantic_scholar=77 · huggingface_models=386
 
 | # | Model family | Updated | Task | Score | Variants | Downloads | Likes | License |
 |---:|---|---|---|---:|---:|---:|---:|---|
-| 1 | [orz99/realtime1-mini-thinker](https://huggingface.co/orz99/realtime1-mini-thinker) | 2026-12-20 | audio-text-to-text | 48 | 1 | 11 | 0 | other |
-| 2 | [Raitzi56/king-balance-preview-comfyui](https://huggingface.co/Raitzi56/king-balance-preview-comfyui) | 2026-12-20 | text-to-audio | 42 | 1 | 0 | 0 | other |
-| 3 | [Harsha001/Haru-4B-ROCmFPX](https://huggingface.co/Harsha001/Haru-4B-ROCmFPX) | 2026-12-20 | audio-to-audio | 27 | 1 | 3534 | 0 | apache-2.0 |
-| 4 | [themohal/saraiki-vits-tts](https://huggingface.co/themohal/saraiki-vits-tts) | 2026-12-20 | text-to-speech | 25 | 1 | 67 | 0 | cc-by-nc-4.0 |
-| 5 | [audio-cpp/audio.cpp-gguf](https://huggingface.co/audio-cpp/audio.cpp-gguf) | 2026-12-20 | text-to-speech | 24 | 1 | 11711891 | 388 | other |
-| 6 | [freococo/F5-Myanmar-TTS](https://huggingface.co/freococo/F5-Myanmar-TTS) | 2026-12-20 | text-to-speech | 23 | 1 | 2491 | 10 | cc-by-nc-4.0 |
-| 7 | [themohal/lfm2.5-audio-saraiki](https://huggingface.co/themohal/lfm2.5-audio-saraiki) | 2026-12-20 | audio-to-audio | 22 | 1 | 0 | 0 | unknown |
-| 8 | [slpr-lab/HourGlass-8B](https://huggingface.co/slpr-lab/HourGlass-8B) | 2026-12-20 | text-to-speech | 21 | 1 | 177 | 0 | other |
-| 9 | [peerax11/peera-drama3-thai-gguf](https://huggingface.co/peerax11/peera-drama3-thai-gguf) | 2026-12-20 | text-to-speech | 15 | 1 | 2595 | 5 | other |
-| 10 | [algerian-nlp/EL-HARRACHI](https://huggingface.co/algerian-nlp/EL-HARRACHI) | 2026-12-20 | text-to-speech | 15 | 1 | 1233 | 0 | other |
-| 11 | [ArifiLabs/Breeze-TTS-2-GGUF](https://huggingface.co/ArifiLabs/Breeze-TTS-2-GGUF) | 2026-12-20 | text-to-speech | 15 | 1 | 1159 | 0 | other |
-| 12 | [ArifiLabs/OmniVoice-GGUF](https://huggingface.co/ArifiLabs/OmniVoice-GGUF) | 2026-12-20 | text-to-speech | 15 | 1 | 730 | 0 | apache-2.0 |
-| 13 | [ArifiLabs/Reverb-TTS-GGUF](https://huggingface.co/ArifiLabs/Reverb-TTS-GGUF) | 2026-12-20 | text-to-speech | 15 | 1 | 385 | 0 | cc-by-nc-4.0 |
-| 14 | [Mysticmacbro/XTTS_V2_Finetuned_Voice_Cloning](https://huggingface.co/Mysticmacbro/XTTS_V2_Finetuned_Voice_Cloning) | 2026-12-20 | text-to-speech | 15 | 1 | 0 | 0 | cc0-1.0 |
-| 15 | [lab260/AASIST4](https://huggingface.co/lab260/AASIST4) | 2026-12-19 | audio-classification | 15 | 1 | 104 | 7 | cc-by-nc-4.0 |
-| 16 | [Lucasgitguy-co/LvW-Music-f4](https://huggingface.co/Lucasgitguy-co/LvW-Music-f4) | 2026-12-20 | text-to-audio | 14 | 1 | 0 | 1 | other |
-| 17 | [dbralios/elastic-time](https://huggingface.co/dbralios/elastic-time) | 2026-12-20 | audio-to-audio | 14 | 1 | 0 | 0 | unknown |
-| 18 | [mimba/mimba-tune](https://huggingface.co/mimba/mimba-tune) | 2026-12-20 | text-to-audio | 14 | 1 | 0 | 0 | other |
-| 19 | [giddynaya/Chopstick-v1](https://huggingface.co/giddynaya/Chopstick-v1) | 2026-12-20 | audio-to-audio | 13 | 1 | 991 | 0 | other |
-| 20 | [Tamarillo/voice-deepfake-guard-small-en](https://huggingface.co/Tamarillo/voice-deepfake-guard-small-en) | 2026-12-20 | audio-classification | 13 | 1 | 500 | 0 | apache-2.0 |
-| 21 | [Tamarillo/voice-deepfake-guard-base](https://huggingface.co/Tamarillo/voice-deepfake-guard-base) | 2026-12-20 | audio-classification | 13 | 1 | 382 | 0 | apache-2.0 |
-| 22 | [Tamarillo/voice-deepfake-guard-tiny-en](https://huggingface.co/Tamarillo/voice-deepfake-guard-tiny-en) | 2026-12-20 | audio-classification | 13 | 1 | 300 | 0 | apache-2.0 |
-| 23 | [SpeechAntiSpoofingBenchmarks/Kora-v2](https://huggingface.co/SpeechAntiSpoofingBenchmarks/Kora-v2) | 2026-12-20 | audio-classification | 13 | 1 | 0 | 0 | apache-2.0 |
-| 24 | [SupraLabs/Supra-Talk](https://huggingface.co/SupraLabs/Supra-Talk) | 2026-12-19 | audio-to-audio | 13 | 1 | 0 | 7 | apache-2.0 |
-| 25 | [DeepFense/ASV19_Wav2Vec2_AASIST_RawBoost5_Seed42](https://huggingface.co/DeepFense/ASV19_Wav2Vec2_AASIST_RawBoost5_Seed42) | 2026-12-20 | audio-classification | 12 | 1 | 0 | 0 | unknown |
-| 26 | [DeepFense/ASV19_Wav2Vec2_AASIST_RawBoost5_Seed240](https://huggingface.co/DeepFense/ASV19_Wav2Vec2_AASIST_RawBoost5_Seed240) | 2026-12-20 | audio-classification | 12 | 1 | 0 | 0 | unknown |
-| 27 | [DeepFense/ASV19_Wav2Vec2_AASIST_RawBoost5_Seed2](https://huggingface.co/DeepFense/ASV19_Wav2Vec2_AASIST_RawBoost5_Seed2) | 2026-12-20 | audio-classification | 12 | 1 | 0 | 0 | unknown |
-| 28 | [Piecrust/Spike-Omni-V4.1-Flash](https://huggingface.co/Piecrust/Spike-Omni-V4.1-Flash) | 2026-12-20 | audio-text-to-text | 11 | 1 | 40 | 1 | apache-2.0 |
-| 29 | [Piecrust/Spike-Audio-Adapter-V4.1-Flash](https://huggingface.co/Piecrust/Spike-Audio-Adapter-V4.1-Flash) | 2026-12-20 | audio-text-to-text | 11 | 1 | 0 | 1 | apache-2.0 |
-| 30 | [nextbigapp/Nilly-Nano-TTS](https://huggingface.co/nextbigapp/Nilly-Nano-TTS) | 2026-12-20 | text-to-speech | 11 | 1 | 0 | 0 | other |
+| 1 | [Wildminder/stable-audio-3-medium-gguf](https://huggingface.co/Wildminder/stable-audio-3-medium-gguf) | 2026-12-21 | text-to-audio | 44 | 1 | 1274 | 0 | other |
+| 2 | [skipday/YuE2-3B-GGUF](https://huggingface.co/skipday/YuE2-3B-GGUF) | 2026-12-21 | text-to-audio | 44 | 1 | 0 | 0 | cc-by-nc-4.0 |
+| 3 | [goldhub/YuE2-RS-FTW-4.6B_v2](https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2) | 2026-12-21 | text-to-audio | 43 | 1 | 16167 | 31 | cc-by-nc-sa-4.0 |
+| 4 | [vanch007/MiniMax-Music3-MLX-8bit](https://huggingface.co/vanch007/MiniMax-Music3-MLX-8bit) | 2026-12-21 | text-to-audio | 42 | 1 | 133 | 3 | other |
+| 5 | [giddynaya/Chopstick-v1-Large](https://huggingface.co/giddynaya/Chopstick-v1-Large) | 2026-12-21 | audio-to-audio | 39 | 1 | 0 | 0 | other |
+| 6 | [Maximilian228/Geode-ACE-Music-V1-Flash](https://huggingface.co/Maximilian228/Geode-ACE-Music-V1-Flash) | 2026-12-21 | text-to-audio | 32 | 1 | 0 | 0 | other |
+| 7 | [vanch007/Realtime1-Mini-Thinker-Uncensored-MLX-6bit-MTP](https://huggingface.co/vanch007/Realtime1-Mini-Thinker-Uncensored-MLX-6bit-MTP) | 2026-12-21 | audio-text-to-text | 29 | 1 | 74 | 0 | other |
+| 8 | [vanch007/RightNow-Duplex-v0-MLX](https://huggingface.co/vanch007/RightNow-Duplex-v0-MLX) | 2026-12-21 | audio-to-audio | 27 | 1 | 62 | 0 | apache-2.0 |
+| 9 | [audio-cpp/audio.cpp-gguf](https://huggingface.co/audio-cpp/audio.cpp-gguf) | 2026-12-21 | text-to-speech | 24 | 1 | 11863860 | 391 | other |
+| 10 | [Trelis/streaming-text-to-speech-1](https://huggingface.co/Trelis/streaming-text-to-speech-1) | 2026-12-21 | text-to-speech | 23 | 1 | 0 | 3 | apache-2.0 |
+| 11 | [vanch007/Index-Echo-S2ST-9B-MLX](https://huggingface.co/vanch007/Index-Echo-S2ST-9B-MLX) | 2026-12-21 | text-to-speech | 23 | 1 | 22 | 0 | apache-2.0 |
+| 12 | [mradermacher/gemma-3n-E4B-it-GGUF](https://huggingface.co/mradermacher/gemma-3n-E4B-it-GGUF) | 2026-12-21 | automatic-speech-recognition | 20 | 1 | 604 | 1 | gemma |
+| 13 | [laion/acoustic-scene-graph](https://huggingface.co/laion/acoustic-scene-graph) | 2026-12-21 | audio-text-to-text | 19 | 1 | 0 | 0 | apache-2.0 |
+| 14 | [Neurobrix/Voxtral-Mini-3B-2507-nbx](https://huggingface.co/Neurobrix/Voxtral-Mini-3B-2507-nbx) | 2026-12-21 | audio-text-to-text | 17 | 1 | 700 | 0 | apache-2.0 |
+| 15 | [ldenoue/phonon-13.3m-en](https://huggingface.co/ldenoue/phonon-13.3m-en) | 2026-12-21 | text-to-speech | 17 | 1 | 0 | 0 | cc-by-nc-4.0 |
+| 16 | [ldenoue/phonon-6.8m-en](https://huggingface.co/ldenoue/phonon-6.8m-en) | 2026-12-21 | text-to-speech | 17 | 1 | 0 | 0 | cc-by-nc-4.0 |
+| 17 | [Xylolabs/dots.scribe-NVFP4](https://huggingface.co/Xylolabs/dots.scribe-NVFP4) | 2026-12-21 | automatic-speech-recognition | 16 | 1 | 0 | 0 | apache-2.0 |
+| 18 | [vanch007/mlx-indextts2-standard-fp32](https://huggingface.co/vanch007/mlx-indextts2-standard-fp32) | 2026-12-21 | text-to-speech | 15 | 3 | 499 | 3 | mit |
+| 19 | [stephvax/pocket-tts-onnx](https://huggingface.co/stephvax/pocket-tts-onnx) | 2026-12-21 | text-to-speech | 15 | 1 | 0 | 3 | cc-by-4.0 |
+| 20 | [vanch007/mlx-indextts2-2.5-8bit](https://huggingface.co/vanch007/mlx-indextts2-2.5-8bit) | 2026-12-21 | text-to-speech | 15 | 3 | 1903 | 2 | other |
+| 21 | [vanch007/mlx-indextts2-vietnamese-fp16](https://huggingface.co/vanch007/mlx-indextts2-vietnamese-fp16) | 2026-12-21 | text-to-speech | 15 | 3 | 117 | 2 | mit |
+| 22 | [vanch007/Sirocco-MLX-4bit](https://huggingface.co/vanch007/Sirocco-MLX-4bit) | 2026-12-21 | text-to-speech | 15 | 3 | 16 | 1 | other |
+| 23 | [vanch007/VoxMel-0.3B-MLX](https://huggingface.co/vanch007/VoxMel-0.3B-MLX) | 2026-12-21 | text-to-speech | 15 | 1 | 0 | 1 | apache-2.0 |
+| 24 | [vanch007/VoxMel-0.6B-MLX](https://huggingface.co/vanch007/VoxMel-0.6B-MLX) | 2026-12-21 | text-to-speech | 15 | 1 | 0 | 1 | apache-2.0 |
+| 25 | [vanch007/Audio8-TTS-MLX-8bit](https://huggingface.co/vanch007/Audio8-TTS-MLX-8bit) | 2026-12-21 | text-to-speech | 15 | 2 | 50 | 0 | apache-2.0 |
+| 26 | [vanch007/Drama-3-MLX-4bit](https://huggingface.co/vanch007/Drama-3-MLX-4bit) | 2026-12-21 | text-to-speech | 15 | 3 | 35 | 0 | other |
+| 27 | [vanch007/FireRedAudio-MLX-8bit](https://huggingface.co/vanch007/FireRedAudio-MLX-8bit) | 2026-12-21 | text-to-speech | 15 | 1 | 32 | 0 | apache-2.0 |
+| 28 | [vanch007/mlx-pocket-tts](https://huggingface.co/vanch007/mlx-pocket-tts) | 2026-12-21 | text-to-speech | 15 | 1 | 29 | 0 | cc-by-4.0 |
+| 29 | [SebastianBodza/Kartoffel-TinyVoca-Small](https://huggingface.co/SebastianBodza/Kartoffel-TinyVoca-Small) | 2026-12-21 | text-to-speech | 14 | 1 | 679 | 28 | cc-by-4.0 |
+| 30 | [SebastianBodza/Kartoffel-TinyVoca-Nano](https://huggingface.co/SebastianBodza/Kartoffel-TinyVoca-Nano) | 2026-12-21 | text-to-speech | 14 | 1 | 669 | 26 | cc-by-4.0 |
 
 ### Model cards
 
-#### M1. orz99/realtime1-mini-thinker
+#### M1. Wildminder/stable-audio-3-medium-gguf
 
-- **Created / updated**: 2026-12-20 / 2026-12-20
-- **Task / library**: audio-text-to-text / unknown
-- **Relevance**: 48 pts · Audio & Speech Language Models: audio language model, audio-language model; Audio Understanding & Reasoning: audio reasoning, audio understanding, audio-text (pipeline tag); Speech Generation, Recognition & Dialogue: speech synthesis; declares license other
-- **Adoption signals**: downloads=11 · likes=0 · trending=0.0
+- **Created / updated**: 2026-12-20 / 2026-12-21
+- **Task / library**: text-to-audio / gguf
+- **Relevance**: 44 pts · Generative Music & Audio: text-to-music, text to music, audio generation; model card links an arXiv paper; declares license other
+- **Adoption signals**: downloads=1274 · likes=0 · trending=0.0
 - **License / access**: other / public
-- **Related papers**: —
-- **Datasets / base models**: unknown / Qwen/Qwen3.5-35B-A3B, Qwen/Qwen3-Omni-30B-A3B-Captioner
+- **Related papers**: [arXiv:2605.17991](https://arxiv.org/abs/2605.17991)
+- **Datasets / base models**: unknown / stabilityai/stable-audio-3-medium, stabilityai/stable-audio-3-medium-base
 - **Variants in family**: —
 
-#### M2. Raitzi56/king-balance-preview-comfyui
+#### M2. skipday/YuE2-3B-GGUF
 
-- **Created / updated**: 2026-12-20 / 2026-12-20
-- **Task / library**: text-to-audio / ace-music
+- **Created / updated**: 2026-12-21 / 2026-12-21
+- **Task / library**: text-to-audio / unknown
+- **Relevance**: 44 pts · Generative Music & Audio: text-to-music, text to music, music generation; model card links an arXiv paper; declares license cc-by-nc-4.0
+- **Adoption signals**: downloads=0 · likes=0 · trending=0.0
+- **License / access**: cc-by-nc-4.0 / public
+- **Related papers**: [arXiv:2609.33757](https://arxiv.org/abs/2609.33757) · [arXiv:2503.08638](https://arxiv.org/abs/2503.08638)
+- **Datasets / base models**: unknown / m-a-p/YuE2-3B, m-a-p/YuE2-Vae
+- **Variants in family**: —
+
+#### M3. goldhub/YuE2-RS-FTW-4.6B_v2
+
+- **Created / updated**: 2026-12-13 / 2026-12-21
+- **Task / library**: text-to-audio / unknown
+- **Relevance**: 43 pts · Generative Music & Audio: text-to-music, text to music, music generation; declares license cc-by-nc-sa-4.0; community likes 31
+- **Adoption signals**: downloads=16167 · likes=31 · trending=0.0
+- **License / access**: cc-by-nc-sa-4.0 / public
+- **Related papers**: —
+- **Datasets / base models**: unknown / m-a-p/YuE2-3B
+- **Variants in family**: —
+
+#### M4. vanch007/MiniMax-Music3-MLX-8bit
+
+- **Created / updated**: 2026-08-13 / 2026-12-21
+- **Task / library**: text-to-audio / mlx
 - **Relevance**: 42 pts · Generative Music & Audio: text-to-music, text to music, music generation; declares license other
+- **Adoption signals**: downloads=133 · likes=3 · trending=0.0
+- **License / access**: other / public
+- **Related papers**: —
+- **Datasets / base models**: unknown / MiniMaxAI/MiniMax-Music3
+- **Variants in family**: —
+
+#### M5. giddynaya/Chopstick-v1-Large
+
+- **Created / updated**: 2026-12-21 / 2026-12-21
+- **Task / library**: audio-to-audio / unknown
+- **Relevance**: 39 pts · Audio & Speech Language Models: audio language model, audio-language model; Speech Generation, Recognition & Dialogue: speech-to-speech; declares license other
+- **Adoption signals**: downloads=0 · likes=0 · trending=0.0
+- **License / access**: other / public
+- **Related papers**: —
+- **Datasets / base models**: unknown / LiquidAI/LFM3-Audio-2B, gradium/phonon-31m-en
+- **Variants in family**: —
+
+#### M6. Maximilian228/Geode-ACE-Music-V1-Flash
+
+- **Created / updated**: 2026-12-21 / 2026-12-21
+- **Task / library**: text-to-audio / unknown
+- **Relevance**: 32 pts · Generative Music & Audio: text-to-music, text to music, text-to-audio (pipeline tag); declares license other
 - **Adoption signals**: downloads=0 · likes=0 · trending=0.0
 - **License / access**: other / public
 - **Related papers**: —
 - **Datasets / base models**: unknown / ACE-Music/ACE-Music-V1-Flash
 - **Variants in family**: —
 
-#### M3. Harsha001/Haru-4B-ROCmFPX
+#### M7. vanch007/Realtime1-Mini-Thinker-Uncensored-MLX-6bit-MTP
 
-- **Created / updated**: 2026-11-18 / 2026-12-20
-- **Task / library**: audio-to-audio / unknown
+- **Created / updated**: 2026-12-16 / 2026-12-21
+- **Task / library**: audio-text-to-text / mlx
+- **Relevance**: 29 pts · Audio & Speech Language Models: audio language model, audio-language model; Audio Understanding & Reasoning: audio-text (pipeline tag); declares license other
+- **Adoption signals**: downloads=74 · likes=0 · trending=0.0
+- **License / access**: other / public
+- **Related papers**: —
+- **Datasets / base models**: unknown / fishaudio/realtime1-mini-thinker
+- **Variants in family**: —
+
+#### M8. vanch007/RightNow-Duplex-v0-MLX
+
+- **Created / updated**: 2026-12-01 / 2026-12-21
+- **Task / library**: audio-to-audio / mlx
 - **Relevance**: 27 pts · Speech Generation, Recognition & Dialogue: speech-to-speech, full duplex speech; declares license apache-2.0
-- **Adoption signals**: downloads=3534 · likes=0 · trending=0.0
+- **Adoption signals**: downloads=62 · likes=0 · trending=0.0
 - **License / access**: apache-2.0 / public
 - **Related papers**: —
-- **Datasets / base models**: unknown / higurashi-ai/Haru-4B
+- **Datasets / base models**: unknown / RightNowAI/duplex-v0
 - **Variants in family**: —
 
-#### M4. themohal/saraiki-vits-tts
+#### M9. audio-cpp/audio.cpp-gguf
 
-- **Created / updated**: 2026-10-31 / 2026-12-20
-- **Task / library**: text-to-speech / transformers
-- **Relevance**: 25 pts · Generative Music & Audio: text-to-audio; Speech Generation, Recognition & Dialogue: speech synthesis, text-to-speech (pipeline tag); declares license cc-by-nc-4.0
-- **Adoption signals**: downloads=67 · likes=0 · trending=0.0
-- **License / access**: cc-by-nc-4.0 / gated
-- **Related papers**: —
-- **Datasets / base models**: themohal/saraiki-s2s-dataset / facebook/mms-tts-urd-script_arabic
-- **Variants in family**: —
-
-#### M5. audio-cpp/audio.cpp-gguf
-
-- **Created / updated**: 2026-07-14 / 2026-12-20
+- **Created / updated**: 2026-07-14 / 2026-12-21
 - **Task / library**: text-to-speech / audio.cpp
-- **Relevance**: 24 pts · Generative Music & Audio: text-to-audio; Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), automatic speech recognition; declares license other; community likes 388
-- **Adoption signals**: downloads=11711891 · likes=388 · trending=0.0
+- **Relevance**: 24 pts · Generative Music & Audio: text-to-audio; Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), automatic speech recognition; declares license other; community likes 391
+- **Adoption signals**: downloads=11863860 · likes=391 · trending=0.0
 - **License / access**: other / public
 - **Related papers**: —
 - **Datasets / base models**: unknown / myned-ai/pocket-tts-greek, KittenML/kitten-tts-2-mini, KittenML/kitten-tts-mini-0.8, ASLP-lab/YingMusic-Singer-Plus, Ekam/Libra-TTS
 - **Variants in family**: —
 
-#### M6. freococo/F5-Myanmar-TTS
+#### M10. Trelis/streaming-text-to-speech-1
 
-- **Created / updated**: 2026-09-05 / 2026-12-20
-- **Task / library**: text-to-speech / f5-tts
-- **Relevance**: 23 pts · Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning; Audio & Speech Language Models: speech foundation model; declares license cc-by-nc-4.0; community likes 10
-- **Adoption signals**: downloads=2491 · likes=10 · trending=0.0
-- **License / access**: cc-by-nc-4.0 / public
-- **Related papers**: —
-- **Datasets / base models**: unknown / unknown
-- **Variants in family**: —
-
-#### M7. themohal/lfm2.5-audio-saraiki
-
-- **Created / updated**: 2026-11-01 / 2026-12-20
-- **Task / library**: audio-to-audio / liquid-audio
-- **Relevance**: 22 pts · Speech Generation, Recognition & Dialogue: text-to-speech, speech-to-speech
-- **Adoption signals**: downloads=0 · likes=0 · trending=0.0
-- **License / access**: unknown / gated
-- **Related papers**: —
-- **Datasets / base models**: themohal/saraiki-s2s-dataset / LiquidAI/LFM2.5-Audio-1.5B
-- **Variants in family**: —
-
-#### M8. slpr-lab/HourGlass-8B
-
-- **Created / updated**: 2026-12-08 / 2026-12-20
+- **Created / updated**: 2026-12-21 / 2026-12-21
 - **Task / library**: text-to-speech / transformers
-- **Relevance**: 21 pts · Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), automatic speech recognition, voice cloning; declares license other
-- **Adoption signals**: downloads=177 · likes=0 · trending=0.0
-- **License / access**: other / public
-- **Related papers**: —
-- **Datasets / base models**: unknown / GSAI-ML/iLLaDA-8B-Base
-- **Variants in family**: —
-
-#### M9. peerax11/peera-drama3-thai-gguf
-
-- **Created / updated**: 2026-12-18 / 2026-12-20
-- **Task / library**: text-to-speech / unknown
-- **Relevance**: 15 pts · Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning; declares license other
-- **Adoption signals**: downloads=2595 · likes=5 · trending=0.0
-- **License / access**: other / public
-- **Related papers**: —
-- **Datasets / base models**: unknown / fishaudio/drama-3
-- **Variants in family**: —
-
-#### M10. algerian-nlp/EL-HARRACHI
-
-- **Created / updated**: 2026-09-23 / 2026-12-20
-- **Task / library**: text-to-speech / f5-tts
-- **Relevance**: 15 pts · Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning; declares license other
-- **Adoption signals**: downloads=1233 · likes=0 · trending=0.0
-- **License / access**: other / public
-- **Related papers**: —
-- **Datasets / base models**: oddadmix/arabic-audio-collection-algerian-kahwa-postcast, oddadmix/arabic-audio-collection-algerian-loubna-stories, oddadmix/arabic-audio-collection-algerian-rawi / unknown
-- **Variants in family**: —
-
-#### M11. ArifiLabs/Breeze-TTS-2-GGUF
-
-- **Created / updated**: 2026-12-16 / 2026-12-20
-- **Task / library**: text-to-speech / gguf
-- **Relevance**: 15 pts · Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning; declares license other
-- **Adoption signals**: downloads=1159 · likes=0 · trending=0.0
-- **License / access**: other / public
-- **Related papers**: —
-- **Datasets / base models**: unknown / BreezeBlue/Breeze-TTS-2
-- **Variants in family**: —
-
-#### M12. ArifiLabs/OmniVoice-GGUF
-
-- **Created / updated**: 2026-12-12 / 2026-12-20
-- **Task / library**: text-to-speech / gguf
-- **Relevance**: 15 pts · Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning; declares license apache-2.0
-- **Adoption signals**: downloads=730 · likes=0 · trending=0.0
+- **Relevance**: 23 pts · Speech Generation, Recognition & Dialogue: text-to-speech, voice cloning; declares license apache-2.0
+- **Adoption signals**: downloads=0 · likes=3 · trending=0.0
 - **License / access**: apache-2.0 / public
 - **Related papers**: —
-- **Datasets / base models**: unknown / k2-fsa/OmniVoice
+- **Datasets / base models**: unknown / Qwen/Qwen3-TTS-12Hz-0.6B-Base
 - **Variants in family**: —
 
-#### M13. ArifiLabs/Reverb-TTS-GGUF
+#### M11. vanch007/Index-Echo-S2ST-9B-MLX
 
-- **Created / updated**: 2026-12-17 / 2026-12-20
-- **Task / library**: text-to-speech / gguf
-- **Relevance**: 15 pts · Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning; declares license cc-by-nc-4.0
-- **Adoption signals**: downloads=385 · likes=0 · trending=0.0
-- **License / access**: cc-by-nc-4.0 / public
+- **Created / updated**: 2026-10-08 / 2026-12-21
+- **Task / library**: text-to-speech / mlx
+- **Relevance**: 23 pts · Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), speech translation, speech-to-speech; declares license apache-2.0
+- **Adoption signals**: downloads=22 · likes=0 · trending=0.0
+- **License / access**: apache-2.0 / public
 - **Related papers**: —
-- **Datasets / base models**: unknown / software-mansion/Reverb-TTS
-- **Variants in family**: —
-
-#### M14. Mysticmacbro/XTTS_V2_Finetuned_Voice_Cloning
-
-- **Created / updated**: 2026-12-20 / 2026-12-20
-- **Task / library**: text-to-speech / unknown
-- **Relevance**: 15 pts · Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning; declares license cc0-1.0
-- **Adoption signals**: downloads=0 · likes=0 · trending=0.0
-- **License / access**: cc0-1.0 / public
-- **Related papers**: —
-- **Datasets / base models**: unknown / coqui/XTTS-v2
-- **Variants in family**: —
-
-#### M15. lab260/AASIST4
-
-- **Created / updated**: 2026-11-27 / 2026-12-19
-- **Task / library**: audio-classification / pytorch
-- **Relevance**: 15 pts · Evaluation, Alignment, Safety & Copyright: audio deepfake; model card links an arXiv paper; declares license cc-by-nc-4.0
-- **Adoption signals**: downloads=104 · likes=7 · trending=0.0
-- **License / access**: cc-by-nc-4.0 / public
-- **Related papers**: [arXiv:2612.23279](https://arxiv.org/abs/2612.23279)
-- **Datasets / base models**: unknown / facebook/w2v-bert-2.0
-- **Variants in family**: —
-
-#### M16. Lucasgitguy-co/LvW-Music-f4
-
-- **Created / updated**: 2026-12-14 / 2026-12-20
-- **Task / library**: text-to-audio / ace-music
-- **Relevance**: 14 pts · Generative Music & Audio: music generation, text-to-audio (pipeline tag); declares license other
-- **Adoption signals**: downloads=0 · likes=1 · trending=0.0
-- **License / access**: other / public
-- **Related papers**: —
-- **Datasets / base models**: unknown / ACE-Music/ACE-Music-V1-Flash
-- **Variants in family**: —
-
-#### M17. dbralios/elastic-time
-
-- **Created / updated**: 2026-12-20 / 2026-12-20
-- **Task / library**: audio-to-audio / pytorch
-- **Relevance**: 14 pts · Generative Music & Audio: neural audio codec; model card links an arXiv paper
-- **Adoption signals**: downloads=0 · likes=0 · trending=0.0
-- **License / access**: unknown / public
-- **Related papers**: [arXiv:2606.27320](https://arxiv.org/abs/2606.27320)
 - **Datasets / base models**: unknown / unknown
 - **Variants in family**: —
 
-#### M18. mimba/mimba-tune
+#### M12. mradermacher/gemma-3n-E4B-it-GGUF
 
-- **Created / updated**: 2026-11-07 / 2026-12-20
-- **Task / library**: text-to-audio / peft
-- **Relevance**: 14 pts · Generative Music & Audio: music generation, text-to-audio (pipeline tag); declares license other
+- **Created / updated**: 2025-07-03 / 2026-12-21
+- **Task / library**: automatic-speech-recognition / transformers
+- **Relevance**: 20 pts · Audio Understanding & Reasoning: audio-text; Speech Generation, Recognition & Dialogue: automatic speech recognition (pipeline tag), speech translation; declares license gemma
+- **Adoption signals**: downloads=604 · likes=1 · trending=0.0
+- **License / access**: gemma / public
+- **Related papers**: —
+- **Datasets / base models**: unknown / google/gemma-3n-E4B-it
+- **Variants in family**: —
+
+#### M13. laion/acoustic-scene-graph
+
+- **Created / updated**: 2026-12-21 / 2026-12-21
+- **Task / library**: audio-text-to-text / transformers
+- **Relevance**: 19 pts · Audio Understanding & Reasoning: audio captioning, sound event detection, audio-text (pipeline tag); declares license apache-2.0
 - **Adoption signals**: downloads=0 · likes=0 · trending=0.0
+- **License / access**: apache-2.0 / public
+- **Related papers**: —
+- **Datasets / base models**: laion/High-Quality-Soundscapes / unknown
+- **Variants in family**: —
+
+#### M14. Neurobrix/Voxtral-Mini-3B-2507-nbx
+
+- **Created / updated**: 2026-11-13 / 2026-12-21
+- **Task / library**: audio-text-to-text / neurobrix
+- **Relevance**: 17 pts · Audio & Speech Language Models: audio llm; Audio Understanding & Reasoning: audio-text (pipeline tag); declares license apache-2.0
+- **Adoption signals**: downloads=700 · likes=0 · trending=0.0
+- **License / access**: apache-2.0 / gated
+- **Related papers**: —
+- **Datasets / base models**: unknown / mistralai/Voxtral-Mini-3B-2507
+- **Variants in family**: —
+
+#### M15. ldenoue/phonon-13.3m-en
+
+- **Created / updated**: 2026-12-21 / 2026-12-21
+- **Task / library**: text-to-speech / transformers
+- **Relevance**: 17 pts · Generative Music & Audio: text-to-audio; Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag); declares license cc-by-nc-4.0
+- **Adoption signals**: downloads=0 · likes=0 · trending=0.0
+- **License / access**: cc-by-nc-4.0 / public
+- **Related papers**: —
+- **Datasets / base models**: unknown / unknown
+- **Variants in family**: —
+
+#### M16. ldenoue/phonon-6.8m-en
+
+- **Created / updated**: 2026-12-21 / 2026-12-21
+- **Task / library**: text-to-speech / transformers
+- **Relevance**: 17 pts · Generative Music & Audio: text-to-audio; Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag); declares license cc-by-nc-4.0
+- **Adoption signals**: downloads=0 · likes=0 · trending=0.0
+- **License / access**: cc-by-nc-4.0 / public
+- **Related papers**: —
+- **Datasets / base models**: unknown / unknown
+- **Variants in family**: —
+
+#### M17. Xylolabs/dots.scribe-NVFP4
+
+- **Created / updated**: 2026-12-21 / 2026-12-21
+- **Task / library**: automatic-speech-recognition / transformers
+- **Relevance**: 16 pts · Generative Music & Audio: text-to-audio; declares license apache-2.0; Speech Generation, Recognition & Dialogue: automatic speech recognition (pipeline tag)
+- **Adoption signals**: downloads=0 · likes=0 · trending=0.0
+- **License / access**: apache-2.0 / public
+- **Related papers**: —
+- **Datasets / base models**: unknown / dots-studio/dots.scribe
+- **Variants in family**: —
+
+#### M18. vanch007/mlx-indextts2-standard-fp32
+
+- **Created / updated**: 2026-05-05 / 2026-12-21
+- **Task / library**: text-to-speech / mlx
+- **Relevance**: 15 pts · Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning; declares license mit
+- **Adoption signals**: downloads=499 · likes=3 · trending=0.0
+- **License / access**: mit / public
+- **Related papers**: —
+- **Datasets / base models**: unknown / unknown
+- **Variants in family**: vanch007/mlx-indextts2-standard-fp16, vanch007/mlx-indextts2-standard-8bit
+
+#### M19. stephvax/pocket-tts-onnx
+
+- **Created / updated**: 2026-07-10 / 2026-12-21
+- **Task / library**: text-to-speech / unknown
+- **Relevance**: 15 pts · Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning; declares license cc-by-4.0
+- **Adoption signals**: downloads=0 · likes=3 · trending=0.0
+- **License / access**: cc-by-4.0 / public
+- **Related papers**: —
+- **Datasets / base models**: unknown / kyutai/pocket-tts
+- **Variants in family**: —
+
+#### M20. vanch007/mlx-indextts2-2.5-8bit
+
+- **Created / updated**: 2026-08-11 / 2026-12-21
+- **Task / library**: text-to-speech / mlx
+- **Relevance**: 15 pts · Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning; declares license other
+- **Adoption signals**: downloads=1903 · likes=2 · trending=0.0
+- **License / access**: other / public
+- **Related papers**: —
+- **Datasets / base models**: unknown / IndexTeam/IndexTTS-2.5
+- **Variants in family**: vanch007/mlx-indextts2-2.5-fp16, vanch007/mlx-indextts2-2.5-fp32
+
+#### M21. vanch007/mlx-indextts2-vietnamese-fp16
+
+- **Created / updated**: 2026-05-05 / 2026-12-21
+- **Task / library**: text-to-speech / mlx
+- **Relevance**: 15 pts · Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning; declares license mit
+- **Adoption signals**: downloads=117 · likes=2 · trending=0.0
+- **License / access**: mit / public
+- **Related papers**: —
+- **Datasets / base models**: unknown / unknown
+- **Variants in family**: vanch007/mlx-indextts2-vietnamese-8bit, vanch007/mlx-indextts2-vietnamese-fp32
+
+#### M22. vanch007/Sirocco-MLX-4bit
+
+- **Created / updated**: 2026-09-01 / 2026-12-21
+- **Task / library**: text-to-speech / mlx
+- **Relevance**: 15 pts · Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning; declares license other
+- **Adoption signals**: downloads=16 · likes=1 · trending=0.0
 - **License / access**: other / gated
 - **Related papers**: —
-- **Datasets / base models**: unknown / ACE-Step/Ace-Step1.5
-- **Variants in family**: —
+- **Datasets / base models**: unknown / BreezeBlue/Breeze-TTS-2
+- **Variants in family**: vanch007/Sirocco-MLX-8bit, vanch007/Sirocco-MLX-BF16
 
-#### M19. giddynaya/Chopstick-v1
+#### M23. vanch007/VoxMel-0.3B-MLX
 
-- **Created / updated**: 2026-12-18 / 2026-12-20
-- **Task / library**: audio-to-audio / unknown
-- **Relevance**: 13 pts · Speech Generation, Recognition & Dialogue: speech-to-speech; declares license other
-- **Adoption signals**: downloads=991 · likes=0 · trending=0.0
-- **License / access**: other / public
-- **Related papers**: —
-- **Datasets / base models**: unknown / LiquidAI/LFM2.5-1.2B-Instruct, gradium/phonon-31m-en
-- **Variants in family**: —
-
-#### M20. Tamarillo/voice-deepfake-guard-small-en
-
-- **Created / updated**: 2026-11-26 / 2026-12-20
-- **Task / library**: audio-classification / transformers
-- **Relevance**: 13 pts · Evaluation, Alignment, Safety & Copyright: audio deepfake; declares license apache-2.0
-- **Adoption signals**: downloads=500 · likes=0 · trending=0.0
-- **License / access**: apache-2.0 / public
-- **Related papers**: —
-- **Datasets / base models**: Tamarillo/voice-deepfake-codecs-2026, jungjee/asvspoof5, SpeechAntiSpoofingBenchmarks/CD-ADD, SpeechAntiSpoofingBenchmarks/CVoiceFake_small, edinburghcstr/ami / facebook/hubert-base-ls960
-- **Variants in family**: —
-
-#### M21. Tamarillo/voice-deepfake-guard-base
-
-- **Created / updated**: 2026-11-26 / 2026-12-20
-- **Task / library**: audio-classification / transformers
-- **Relevance**: 13 pts · Evaluation, Alignment, Safety & Copyright: audio deepfake; declares license apache-2.0
-- **Adoption signals**: downloads=382 · likes=0 · trending=0.0
-- **License / access**: apache-2.0 / public
-- **Related papers**: —
-- **Datasets / base models**: Tamarillo/voice-deepfake-codecs-2026, jungjee/asvspoof5, SpeechAntiSpoofingBenchmarks/CD-ADD, SpeechAntiSpoofingBenchmarks/CVoiceFake_small, edinburghcstr/ami / facebook/wav2vec2-xls-r-300m
-- **Variants in family**: —
-
-#### M22. Tamarillo/voice-deepfake-guard-tiny-en
-
-- **Created / updated**: 2026-11-26 / 2026-12-20
-- **Task / library**: audio-classification / transformers
-- **Relevance**: 13 pts · Evaluation, Alignment, Safety & Copyright: audio deepfake; declares license apache-2.0
-- **Adoption signals**: downloads=300 · likes=0 · trending=0.0
-- **License / access**: apache-2.0 / public
-- **Related papers**: —
-- **Datasets / base models**: Tamarillo/voice-deepfake-codecs-2026, jungjee/asvspoof5, SpeechAntiSpoofingBenchmarks/CD-ADD, SpeechAntiSpoofingBenchmarks/CVoiceFake_small, edinburghcstr/ami / ntu-spml/distilhubert
-- **Variants in family**: —
-
-#### M23. SpeechAntiSpoofingBenchmarks/Kora-v2
-
-- **Created / updated**: 2026-12-20 / 2026-12-20
-- **Task / library**: audio-classification / transformers
-- **Relevance**: 13 pts · Evaluation, Alignment, Safety & Copyright: audio deepfake; declares license apache-2.0
-- **Adoption signals**: downloads=0 · likes=0 · trending=0.0
-- **License / access**: apache-2.0 / public
-- **Related papers**: —
-- **Datasets / base models**: unknown / thetemirbolatov/kora-v2
-- **Variants in family**: —
-
-#### M24. SupraLabs/Supra-Talk
-
-- **Created / updated**: 2026-12-19 / 2026-12-19
-- **Task / library**: audio-to-audio / pytorch
-- **Relevance**: 13 pts · Speech Generation, Recognition & Dialogue: speech-to-speech; declares license apache-2.0
-- **Adoption signals**: downloads=0 · likes=7 · trending=0.0
+- **Created / updated**: 2026-11-13 / 2026-12-21
+- **Task / library**: text-to-speech / mlx
+- **Relevance**: 15 pts · Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning; declares license apache-2.0
+- **Adoption signals**: downloads=0 · likes=1 · trending=0.0
 - **License / access**: apache-2.0 / public
 - **Related papers**: —
 - **Datasets / base models**: unknown / unknown
 - **Variants in family**: —
 
-#### M25. DeepFense/ASV19_Wav2Vec2_AASIST_RawBoost5_Seed42
+#### M24. vanch007/VoxMel-0.6B-MLX
 
-- **Created / updated**: 2026-12-20 / 2026-12-20
-- **Task / library**: audio-classification / pytorch
-- **Relevance**: 12 pts · Evaluation, Alignment, Safety & Copyright: speech deepfake
-- **Adoption signals**: downloads=0 · likes=0 · trending=0.0
-- **License / access**: unknown / public
-- **Related papers**: —
-- **Datasets / base models**: DeepFense/ASVSpoof19 / unknown
-- **Variants in family**: —
-
-#### M26. DeepFense/ASV19_Wav2Vec2_AASIST_RawBoost5_Seed240
-
-- **Created / updated**: 2026-12-20 / 2026-12-20
-- **Task / library**: audio-classification / pytorch
-- **Relevance**: 12 pts · Evaluation, Alignment, Safety & Copyright: speech deepfake
-- **Adoption signals**: downloads=0 · likes=0 · trending=0.0
-- **License / access**: unknown / public
-- **Related papers**: —
-- **Datasets / base models**: DeepFense/ASVSpoof19 / unknown
-- **Variants in family**: —
-
-#### M27. DeepFense/ASV19_Wav2Vec2_AASIST_RawBoost5_Seed2
-
-- **Created / updated**: 2026-12-20 / 2026-12-20
-- **Task / library**: audio-classification / pytorch
-- **Relevance**: 12 pts · Evaluation, Alignment, Safety & Copyright: speech deepfake
-- **Adoption signals**: downloads=0 · likes=0 · trending=0.0
-- **License / access**: unknown / public
-- **Related papers**: —
-- **Datasets / base models**: DeepFense/ASVSpoof19 / unknown
-- **Variants in family**: —
-
-#### M28. Piecrust/Spike-Omni-V4.1-Flash
-
-- **Created / updated**: 2026-12-17 / 2026-12-20
-- **Task / library**: audio-text-to-text / transformers
-- **Relevance**: 11 pts · Speech Generation, Recognition & Dialogue: speech translation; Audio Understanding & Reasoning: audio-text (pipeline tag); declares license apache-2.0
-- **Adoption signals**: downloads=40 · likes=1 · trending=0.0
-- **License / access**: apache-2.0 / public
-- **Related papers**: —
-- **Datasets / base models**: unknown / Piecrust/DeepSeek-V4.1-Flash-1214-Abliterated, Qwen/Qwen3-ASR-1.7B, Piecrust/Spike-Audio-Adapter-V4.1-Flash
-- **Variants in family**: —
-
-#### M29. Piecrust/Spike-Audio-Adapter-V4.1-Flash
-
-- **Created / updated**: 2026-12-16 / 2026-12-20
-- **Task / library**: audio-text-to-text / transformers
-- **Relevance**: 11 pts · Speech Generation, Recognition & Dialogue: speech translation; Audio Understanding & Reasoning: audio-text (pipeline tag); declares license apache-2.0
+- **Created / updated**: 2026-11-13 / 2026-12-21
+- **Task / library**: text-to-speech / mlx
+- **Relevance**: 15 pts · Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning; declares license apache-2.0
 - **Adoption signals**: downloads=0 · likes=1 · trending=0.0
 - **License / access**: apache-2.0 / public
 - **Related papers**: —
-- **Datasets / base models**: unknown / Piecrust/DeepSeek-V4.1-Flash-1214-Abliterated, deepseek-ai/DeepSeek-V4.1-Flash-1214, Qwen/Qwen3-ASR-1.7B
+- **Datasets / base models**: unknown / unknown
 - **Variants in family**: —
 
-#### M30. nextbigapp/Nilly-Nano-TTS
+#### M25. vanch007/Audio8-TTS-MLX-8bit
 
-- **Created / updated**: 2026-12-17 / 2026-12-20
-- **Task / library**: text-to-speech / unknown
-- **Relevance**: 11 pts · Speech Generation, Recognition & Dialogue: speech synthesis, text-to-speech (pipeline tag); declares license other
-- **Adoption signals**: downloads=0 · likes=0 · trending=0.0
+- **Created / updated**: 2026-09-03 / 2026-12-21
+- **Task / library**: text-to-speech / mlx
+- **Relevance**: 15 pts · Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning; declares license apache-2.0
+- **Adoption signals**: downloads=50 · likes=0 · trending=0.0
+- **License / access**: apache-2.0 / public
+- **Related papers**: —
+- **Datasets / base models**: unknown / Audio8/Audio8-TTS-Preview-0.6b
+- **Variants in family**: vanch007/Audio8-TTS-MLX-BF16
+
+#### M26. vanch007/Drama-3-MLX-4bit
+
+- **Created / updated**: 2026-10-14 / 2026-12-21
+- **Task / library**: text-to-speech / mlx
+- **Relevance**: 15 pts · Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning; declares license other
+- **Adoption signals**: downloads=35 · likes=0 · trending=0.0
 - **License / access**: other / public
+- **Related papers**: —
+- **Datasets / base models**: unknown / unknown
+- **Variants in family**: vanch007/Drama-3-MLX-BF16, vanch007/Drama-3-MLX-8bit
+
+#### M27. vanch007/FireRedAudio-MLX-8bit
+
+- **Created / updated**: 2026-08-22 / 2026-12-21
+- **Task / library**: text-to-speech / mlx
+- **Relevance**: 15 pts · Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning; declares license apache-2.0
+- **Adoption signals**: downloads=32 · likes=0 · trending=0.0
+- **License / access**: apache-2.0 / public
+- **Related papers**: —
+- **Datasets / base models**: unknown / unknown
+- **Variants in family**: —
+
+#### M28. vanch007/mlx-pocket-tts
+
+- **Created / updated**: 2026-09-02 / 2026-12-21
+- **Task / library**: text-to-speech / mlx
+- **Relevance**: 15 pts · Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning; declares license cc-by-4.0
+- **Adoption signals**: downloads=29 · likes=0 · trending=0.0
+- **License / access**: cc-by-4.0 / public
+- **Related papers**: —
+- **Datasets / base models**: unknown / kyutai/pocket-tts
+- **Variants in family**: —
+
+#### M29. SebastianBodza/Kartoffel-TinyVoca-Small
+
+- **Created / updated**: 2026-12-17 / 2026-12-21
+- **Task / library**: text-to-speech / pytorch
+- **Relevance**: 14 pts · Speech Generation, Recognition & Dialogue: speech generation, text-to-speech (pipeline tag); declares license cc-by-4.0; community likes 28
+- **Adoption signals**: downloads=679 · likes=28 · trending=0.0
+- **License / access**: cc-by-4.0 / public
+- **Related papers**: —
+- **Datasets / base models**: unknown / unknown
+- **Variants in family**: —
+
+#### M30. SebastianBodza/Kartoffel-TinyVoca-Nano
+
+- **Created / updated**: 2026-12-16 / 2026-12-21
+- **Task / library**: text-to-speech / pytorch
+- **Relevance**: 14 pts · Speech Generation, Recognition & Dialogue: speech generation, text-to-speech (pipeline tag); declares license cc-by-4.0; community likes 26
+- **Adoption signals**: downloads=669 · likes=26 · trending=0.0
+- **License / access**: cc-by-4.0 / public
 - **Related papers**: —
 - **Datasets / base models**: unknown / unknown
 - **Variants in family**: —
 
 ## Research signals
 
-- Speech Generation, Recognition & Dialogue: 9 papers
-- Evaluation, Alignment, Safety & Copyright: 2 papers
+- Speech Generation, Recognition & Dialogue: 2 papers
+- Audio & Speech Language Models: 2 papers
+- Music Foundation Models & Representations: 1 papers
 - Audio Understanding & Reasoning: 1 papers
+- Evaluation, Alignment, Safety & Copyright: 1 papers
 
 ## Quick scan
 
 | # | Paper | Date | Score | Topics | Code |
 |---:|---|---|---:|---|---|
-| 1 | [From voice cloning to voter manipulation: audio deepfakes and the verification challenge for radio journalists](https://www.semanticscholar.org/paper/393802d666cedc910dc38cc12a2f990e47aa203e) | 2026-12-18 | 24 | Speech Generation, Recognition & Dialogue, Evaluation, Alignment, Safety & Copyright | — |
-| 2 | [Deepfakes, Voice Cloning and Personality Rights in India : An Overview](https://www.semanticscholar.org/paper/4e52b62e477d681c10f6e295123bb0cd7ba5c32f) | 2026-12-18 | 12 | Speech Generation, Recognition & Dialogue | — |
-| 3 | [Accurate but not ‘alive’: AI voice cloning and authenticity in news podcasting](https://www.semanticscholar.org/paper/fef2a16bfaf985c8698d47de5bc5aff45045abfd) | 2026-12-17 | 12 | Speech Generation, Recognition & Dialogue | — |
-| 4 | [LIVoice-Simul Technical Report](https://arxiv.org/abs/2612.26159) | 2026-12-16 | 11 | Speech Generation, Recognition & Dialogue | — |
-| 5 | [Cloning the voice: Laurie Anderson’s What you mean we? And postgenomic anti-essentialism](https://www.semanticscholar.org/paper/32534084d8fd445bf3145303197a3f2ed621c14f) | 2026-12-18 | 10 | Speech Generation, Recognition & Dialogue | — |
-| 6 | [Improving Student Engagement Through Audio-Text Announcements](https://www.semanticscholar.org/paper/757c9dd70245638e6773612221d02cde33877499) | 2026-12-17 | 10 | Audio Understanding & Reasoning | — |
-| 7 | [RAPTAN: what role in the AI Terminology?](https://www.semanticscholar.org/paper/b1c45beb345c4ab11f9308d6ef0a16a0754c92cd) | 2026-12-16 | 7 | Speech Generation, Recognition & Dialogue | — |
-| 8 | [Religious Authority, Deepfakes, and the Crisis of Hadith Validation in the Age of Artificial Intelligence](https://www.semanticscholar.org/paper/55068595c81c21baf5e4febf191fd3769f61b28a) | 2026-12-18 | 6 | Speech Generation, Recognition & Dialogue | — |
-| 9 | [O USO DA INTELIGÊNCIA ARTIFICIAL GENERATIVA EM ATAQUES DE PHISHING](https://www.semanticscholar.org/paper/59d0aae60b5495f722ce30520b98e77d2a50ff8e) | 2026-12-18 | 6 | Evaluation, Alignment, Safety & Copyright | — |
-| 10 | [Self-Similarity in Immersive Human-Virtual Agent Interaction: A Systematic Review](https://www.semanticscholar.org/paper/9b31377a18fea9f15546a64882f37c4b440b46d0) | 2026-12-17 | 6 | Speech Generation, Recognition & Dialogue | — |
-| 11 | [A cross-dataset evaluation of gender, age, and regional disparities in automatic speech recognition for Luganda](https://www.semanticscholar.org/paper/db3f0c6547c6381e90b79cf07c0516153a64653f) | 2026-12-17 | 6 | Speech Generation, Recognition & Dialogue | — |
+| 1 | [Towards End-to-End Conversational Multi-Talker Speech-to-Speech Translation](https://arxiv.org/abs/2612.30247) | 2026-12-18 | 26 | Speech Generation, Recognition & Dialogue | — |
+| 2 | [Musical Concepts in the Latent Space of Symbolic Music LLMs](https://arxiv.org/abs/2612.30933) | 2026-12-18 | 25 | Music Foundation Models & Representations | [repo](https://github.com/LaudareProject/music_llm_understanding) |
+| 3 | [Audio-Compass: Reference-free Component-wise Evaluator for Audio-Text Semantic Alignment](https://arxiv.org/abs/2612.26688) | 2026-12-15 | 18 | Audio & Speech Language Models, Audio Understanding & Reasoning | — |
+| 4 | [Lyncia-o1: Learning Multi-Session Counseling through Interactive Reinforcement Learning](https://arxiv.org/abs/2612.27068) | 2026-12-16 | 12 | Speech Generation, Recognition & Dialogue | [repo](https://github.com/Lingxi-mental-health/Lyncia-o1) |
+| 5 | [PromptDub: Multimodal Director Prompts for Expressive Dubbing Resynthesis](https://arxiv.org/abs/2612.29967) | 2026-12-18 | 6 | Audio & Speech Language Models | — |
+| 6 | [DUAL-AudioBench: Closed-Loop Evaluation of Belief-State Synchronization in Audio-Conditioned Voice Agents](https://arxiv.org/abs/2612.30797) | 2026-12-16 | 6 | Evaluation, Alignment, Safety & Copyright | — |
 
 ## Paper cards
 
-### 1. From voice cloning to voter manipulation: audio deepfakes and the verification challenge for radio journalists
+### 1. Towards End-to-End Conversational Multi-Talker Speech-to-Speech Translation
 
-- **Authors**: Ricardo Morais, Ana Sofia Paiva
-- **Date / sources**: 2026-12-18 · semantic_scholar
-- **Relevance**: 24 pts · Speech Generation, Recognition & Dialogue: voice cloning; Evaluation, Alignment, Safety & Copyright: audio deepfake
-- **Links**: [Paper](https://www.semanticscholar.org/paper/393802d666cedc910dc38cc12a2f990e47aa203e) · [PDF](https://doi.org/10.14195/0870-4112_3_12_10)
+- **Authors**: Haoyuan Yang, Dongmei Wang, Yang Liu, Xiaohang Sun, Fanjie Kong, Zhu Liu, Rohith Mysore Vijaya Kumar, Yuzong Liu
+- **Date / sources**: 2026-12-18 · arxiv, semantic_scholar
+- **Relevance**: 26 pts · Speech Generation, Recognition & Dialogue: speech generation, speech translation, speech-to-speech; found in multiple academic sources
+- **Links**: [Paper](https://arxiv.org/abs/2612.30247) · [PDF](https://arxiv.org/pdf/2612.30247v1)
 
-Deepfakes have drawn major attention for generating highly realistic fake multimedia content, raising serious concerns about defamation, election interference and privacy violations. While video deepfakes dominate debate, audio deepfakes are becoming a significant threat, particularly during recent elections in several countries. This article examines the dangers of audio deepfakes and explores emerging detection…
-
-**Reading notes** (method / data / metrics / reproducibility / transferability): _TODO_
-
-### 2. Deepfakes, Voice Cloning and Personality Rights in India : An Overview
-
-- **Authors**: Chitra Bt, Reddicherla Korlakota Anjali, L. L., Yashaswi Chandrasheka
-- **Date / sources**: 2026-12-18 · semantic_scholar
-- **Relevance**: 12 pts · Speech Generation, Recognition & Dialogue: voice cloning
-- **Links**: [Paper](https://www.semanticscholar.org/paper/4e52b62e477d681c10f6e295123bb0cd7ba5c32f)
-
-No abstract
+We present COMUS, an end-to-end conversational multi-talker S2ST framework that jointly models speaker-attributed translation and speaker-consistent speech generation leveraging full conversational context. Built on Qwen3-Omni, COMUS adapts the Thinker to autoregressively predict a single stream of text, speaker-label, and BiCodec speech tokens, replacing the original multi-token speech-generation module.…
 
 **Reading notes** (method / data / metrics / reproducibility / transferability): _TODO_
 
-### 3. Accurate but not ‘alive’: AI voice cloning and authenticity in news podcasting
+### 2. Musical Concepts in the Latent Space of Symbolic Music LLMs
 
-- **Authors**: A. Misri, Dmitry Mironov, Sheena Rossiter
-- **Date / sources**: 2026-12-17 · semantic_scholar
-- **Relevance**: 12 pts · Speech Generation, Recognition & Dialogue: voice cloning
-- **Links**: [Paper](https://www.semanticscholar.org/paper/fef2a16bfaf985c8698d47de5bc5aff45045abfd)
+- **Authors**: Federico Simonetta, J. J. Morgado-Vega, Esteban \maketitle
+- **Date / sources**: 2026-12-18 · arxiv, semantic_scholar
+- **Relevance**: 25 pts · Music Foundation Models & Representations: symbolic music, music llm; has open-source code link; found in multiple academic sources
+- **Links**: [Paper](https://arxiv.org/abs/2612.30933) · [PDF](https://arxiv.org/pdf/2612.30933v1) · [Code 1](https://github.com/LaudareProject/music_llm_understanding)
 
-No abstract
+Pretrained symbolic-music models output embedding spaces whose geometry may reflect musically meaningful dimensions. We test this idea with an anchor-based projection method that builds a one-dimensional axis from a small set of labeled examples and predicts target values from positions along that axis. We compare handcrafted symbolic descriptors extracted with musif (which includes jSymbolic and music21 features)…
 
 **Reading notes** (method / data / metrics / reproducibility / transferability): _TODO_
 
-### 4. LIVoice-Simul Technical Report
+### 3. Audio-Compass: Reference-free Component-wise Evaluator for Audio-Text Semantic Alignment
 
-- **Authors**: Hao Guo, Wenqiang Liu, Zeyang Song, Haoming Li, Yangjing Zhou, Zihan Li, Zezhong Jin, Zaitian Wang et al.
+- **Authors**: Juseong Lee, Woongvi Park, Hwaran Lee
+- **Date / sources**: 2026-12-15 · arxiv, semantic_scholar
+- **Relevance**: 18 pts · Audio Understanding & Reasoning: audio-text; Audio & Speech Language Models: audio-language model; found in multiple academic sources
+- **Links**: [Paper](https://arxiv.org/abs/2612.26688) · [PDF](https://arxiv.org/pdf/2612.26688v1)
+
+Existing audio-text evaluation metrics tend to emphasize what sounds occur, while insufficiently assessing how they sound and how they relate over time. We introduce Audio-Compass, a 30B reference-free audio judge that produces overall and component-wise scores for sound events, sources, acoustic attributes, and temporal relations, along with structured rationales of matched, missing, and incorrect information. To…
+
+**Reading notes** (method / data / metrics / reproducibility / transferability): _TODO_
+
+### 4. Lyncia-o1: Learning Multi-Session Counseling through Interactive Reinforcement Learning
+
+- **Authors**: Shihao Xu, Weiling Chen, Zhenlin Zhang, Xinying Zhang, Mingcong Zuo, He Hu, Yuqi Zhang, Yuting Yan et al.
 - **Date / sources**: 2026-12-16 · arxiv, semantic_scholar
-- **Relevance**: 11 pts · Speech Generation, Recognition & Dialogue: speech translation, speech-to-speech; found in multiple academic sources
-- **Links**: [Paper](https://arxiv.org/abs/2612.26159) · [PDF](https://arxiv.org/pdf/2612.26159v1)
+- **Relevance**: 12 pts · Speech Generation, Recognition & Dialogue: speech synthesis, text-to-speech; has open-source code link; found in multiple academic sources
+- **Links**: [Paper](https://arxiv.org/abs/2612.27068) · [PDF](https://arxiv.org/pdf/2612.27068v1) · [Code 1](https://github.com/Lingxi-mental-health/Lyncia-o1)
 
-We introduce LIVoice-Simul, an open-weight family of end-to-end streaming models for simultaneous speech-to-speech translation. The 0.6B model translates between Chinese and English, and the 4B model supports ten directions across Chinese, English, Japanese, and Korean. Both use a Thinker--Talker architecture with explicit read/write decisions. A gated bridge passes committed text and contextual states to the…
-
-**Reading notes** (method / data / metrics / reproducibility / transferability): _TODO_
-
-### 5. Cloning the voice: Laurie Anderson’s What you mean we? And postgenomic anti-essentialism
-
-- **Authors**: Alejandra Cardenas Pacheco
-- **Date / sources**: 2026-12-18 · semantic_scholar
-- **Relevance**: 10 pts · Speech Generation, Recognition & Dialogue: speech synthesis, voice cloning
-- **Links**: [Paper](https://www.semanticscholar.org/paper/32534084d8fd445bf3145303197a3f2ed621c14f)
-
-The term ‘voice cloning’ names the technical reproduction of a recognisable vocal likeness while carrying a much older cultural promise of cloning as replication from an informational blueprint. This article contends that this operation is based on an essentialist conception of cloning that reduces the complex and contingent phenomenon of the voice into a replicable code. I begin with an analysis of Laurie…
+In multi-session counseling, an intervention can shape what a client discloses in later sessions. Supervised fine-tuning (SFT) on recorded dialogues teaches a model to imitate individual replies but gives it no opportunity to observe how clients respond to its own interventions. We introduce Lyncia-o1, a Chinese counseling model that combines SFT with interactive reinforcement learning (RL) on Qwen3-Omni-30B-A3B. We…
 
 **Reading notes** (method / data / metrics / reproducibility / transferability): _TODO_
 
-### 6. Improving Student Engagement Through Audio-Text Announcements
+### 5. PromptDub: Multimodal Director Prompts for Expressive Dubbing Resynthesis
 
-- **Authors**: Stephanie T. Wynn, Sherri H. Chatman, R. Davis, Lee Hardin
-- **Date / sources**: 2026-12-17 · semantic_scholar
-- **Relevance**: 10 pts · Audio Understanding & Reasoning: audio-text
-- **Links**: [Paper](https://www.semanticscholar.org/paper/757c9dd70245638e6773612221d02cde33877499) · [PDF](https://sehej.raise-network.com/raise/article/download/1491/955)
+- **Authors**: Waris Quamer, Fanjie Kong
+- **Date / sources**: 2026-12-18 · arxiv
+- **Relevance**: 6 pts · Audio & Speech Language Models: audio language model
+- **Links**: [Paper](https://arxiv.org/abs/2612.29967) · [PDF](https://arxiv.org/pdf/2612.29967v1)
 
-Student engagement is a critical predictor of academic success across all levels of nursing education; however, fostering meaningful engagement in online learning environments remains a persistent challenge. Although asynchronous learning offers flexibility, it may also contribute to reduced interaction, motivation, and accountability. As online enrollment continues to expand, innovative instructional strategies are…
-
-**Reading notes** (method / data / metrics / reproducibility / transferability): _TODO_
-
-### 7. RAPTAN: what role in the AI Terminology?
-
-- **Authors**: M. M. Mattioda, Vincenzo Lambertini
-- **Date / sources**: 2026-12-16 · semantic_scholar
-- **Relevance**: 7 pts · Speech Generation, Recognition & Dialogue: automatic speech recognition, speech translation
-- **Links**: [Paper](https://www.semanticscholar.org/paper/b1c45beb345c4ab11f9308d6ef0a16a0754c92cd) · [PDF](https://ai-ling.publia.org/ai_ling/article/download/92/68)
-
-This article adopts a critical perspective on the terminology currently used in applied artificial intelligence and aims to examine the relevance of the acronym RAPTAN (Reconnaissance Automatique de la Parole – RAP – and Traduction Automatique Neuronale – TAN), as well as the potential value of its adoption within the multilingual terminology of AI, particularly in French and Italian. One of the starting…
+Expressive dubbing resynthesis requires speech that mirrors the emotional arc and delivery style of the original performance. Many expressive TTS systems use static emotion labels, text-only prompts, or utterance-level style cues that overlook the visual and acoustic context human dubbing artists naturally use. We introduce PromptDub, a multimodal dubbing-director pipeline that converts video, audio, and script into…
 
 **Reading notes** (method / data / metrics / reproducibility / transferability): _TODO_
 
-### 8. Religious Authority, Deepfakes, and the Crisis of Hadith Validation in the Age of Artificial Intelligence
+### 6. DUAL-AudioBench: Closed-Loop Evaluation of Belief-State Synchronization in Audio-Conditioned Voice Agents
 
-- **Authors**: Muhammad Akmal Fadhli, Indal Abror, Taufek Abdurrahman
-- **Date / sources**: 2026-12-18 · semantic_scholar
-- **Relevance**: 6 pts · Speech Generation, Recognition & Dialogue: voice cloning
-- **Links**: [Paper](https://www.semanticscholar.org/paper/55068595c81c21baf5e4febf191fd3769f61b28a) · [PDF](https://doi.org/10.18326/millati.v11i2.7745)
+- **Authors**: Seungho Lee, Aayush Singh, Arjun Bahuguna
+- **Date / sources**: 2026-12-16 · arxiv, semantic_scholar
+- **Relevance**: 6 pts · Evaluation, Alignment, Safety & Copyright: audio benchmark; found in multiple academic sources
+- **Links**: [Paper](https://arxiv.org/abs/2612.30797) · [PDF](https://arxiv.org/pdf/2612.30797v1)
 
-The rapid advancement of artificial intelligence has transformed the production, dissemination, and consumption of religious knowledge, particularly the transmission of hadith in the digital sphere. Emerging technologies such as deepfakes, voice cloning, and generative language models enable the creation of convincing textual and audiovisual religious content, posing new challenges to hadith authentication and…
-
-**Reading notes** (method / data / metrics / reproducibility / transferability): _TODO_
-
-### 9. O USO DA INTELIGÊNCIA ARTIFICIAL GENERATIVA EM ATAQUES DE PHISHING
-
-- **Authors**: Eduardo José Longhitano, Elton Batistão
-- **Date / sources**: 2026-12-18 · semantic_scholar
-- **Relevance**: 6 pts · Evaluation, Alignment, Safety & Copyright: audio deepfake
-- **Links**: [Paper](https://www.semanticscholar.org/paper/59d0aae60b5495f722ce30520b98e77d2a50ff8e) · [PDF](https://doi.org/10.31510/infa.v23i2.2552)
-
-This article investigates the impact of Generative Artificial Intelligence (AI), highlighting Large Language Models (LLMs), on the evolution of social engineering attacks, specifically focusing on phishing. In the past, phishing attacks were carried out on a mass scale and presented language errors that made them easier for victims to identify. The main objective of this study is to analyze how easy access to AI…
-
-**Reading notes** (method / data / metrics / reproducibility / transferability): _TODO_
-
-### 10. Self-Similarity in Immersive Human-Virtual Agent Interaction: A Systematic Review
-
-- **Authors**: Si-Qi Guo, Fu-Zheng Yang, Di-Xuan Cui, Dominic Kao, Christos Mousas
-- **Date / sources**: 2026-12-17 · semantic_scholar
-- **Relevance**: 6 pts · Speech Generation, Recognition & Dialogue: voice cloning
-- **Links**: [Paper](https://www.semanticscholar.org/paper/9b31377a18fea9f15546a64882f37c4b440b46d0) · [PDF](https://doi.org/10.1145/3875009)
-
-Self-similar virtual agents, those that closely resemble specific individuals, such as the user, are gaining popularity due to advances in affordable 3D avatar modeling and voice cloning technologies. Prior research suggests that people tend to respond more favorably to agents who resemble them, reflecting the well-established similarity-attraction effect. Emerging evidence indicates that familiar visual or vocal…
-
-**Reading notes** (method / data / metrics / reproducibility / transferability): _TODO_
-
-### 11. A cross-dataset evaluation of gender, age, and regional disparities in automatic speech recognition for Luganda
-
-- **Authors**: Peter Nabende, Sulaiman Kagumire, Caroline Kantono, J. Nakatumba-Nabende
-- **Date / sources**: 2026-12-17 · semantic_scholar
-- **Relevance**: 6 pts · Speech Generation, Recognition & Dialogue: automatic speech recognition
-- **Links**: [Paper](https://www.semanticscholar.org/paper/db3f0c6547c6381e90b79cf07c0516153a64653f) · [PDF](https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2026.2030611/pdf)
-
-Automatic Speech Recognition (ASR) systems often perform unevenly across demographic groups when some groups are poorly represented in the training data. Currently, few ASR evaluations of demographic disparities exist for low-resource African languages. We present a Luganda ASR dataset collected in the four main regions of Uganda from female and male speakers of different ages and first-language backgrounds, and we…
+A voice agent files a booking change, the call pauses, and the caller returns ten minutes later. Nothing said aloud reveals whether the change went through. The agent has to derive it from the action it took, the time that passed, and what the caller now reports. Existing audio benchmarks score the endpoint, where a stale belief paired with a lucky action is indistinguishable from a correct inference. We introduce…
 
 **Reading notes** (method / data / metrics / reproducibility / transferability): _TODO_

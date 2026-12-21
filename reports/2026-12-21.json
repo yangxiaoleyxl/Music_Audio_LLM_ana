@@ -1,0 +1,1953 @@
+{
+  "generated_at": "2026-12-21",
+  "window_start": "2026-12-14",
+  "source_counts": {
+    "arxiv": 81,
+    "semantic_scholar": 58
+  },
+  "errors": [
+    "Semantic Scholar / Audio & Speech Language Models: HTTP Error 429: "
+  ],
+  "papers": [
+    {
+      "source": "arxiv",
+      "source_id": "2612.30247",
+      "title": "Towards End-to-End Conversational Multi-Talker Speech-to-Speech Translation",
+      "abstract": "We present COMUS, an end-to-end conversational multi-talker S2ST framework that jointly models speaker-attributed translation and speaker-consistent speech generation leveraging full conversational context. Built on Qwen3-Omni, COMUS adapts the Thinker to autoregressively predict a single stream of text, speaker-label, and BiCodec speech tokens, replacing the original multi-token speech-generation module. Specifically, given the entire recording, COMUS predicts speaker profile tokens for each speaker alongside semantic tokens tagged with speaker labels, indicating speaker turns within a single autoregressive generation process. To provide the required supervision, we construct SODA-SoulX, comprising approximately 26K hours of paired speaker-consistent conversational speech across English and Chinese. Experiments on real conversational datasets, including AMI and AliMeeting, demonstrate that COMUS achieves speaker-attributed ASR-BLEU of 31.9 and 20.4 for English-to-Chinese and Chinese-to-English translation, respectively, outperforming most of the cascaded baselines. Further evaluations show translation advantages under noise and overlapping speech. Subjective listening tests show consistent advantages of COMUS in speaker similarity, translation accuracy and conversational naturalness over most cascaded baselines.",
+      "authors": [
+        "Haoyuan Yang",
+        "Dongmei Wang",
+        "Yang Liu",
+        "Xiaohang Sun",
+        "Fanjie Kong",
+        "Zhu Liu",
+        "Rohith Mysore Vijaya Kumar",
+        "Yuzong Liu"
+      ],
+      "published": "2026-12-18",
+      "updated": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.30247",
+      "pdf_url": "https://arxiv.org/pdf/2612.30247v1",
+      "doi": "",
+      "venue": "Accepted at ICLR 2027",
+      "categories": [
+        "cs.CL",
+        "eess.AS"
+      ],
+      "code_urls": [],
+      "sources": [
+        "arxiv",
+        "semantic_scholar"
+      ],
+      "score": 26,
+      "topic_scores": {
+        "speech_models": 25
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: speech generation, speech translation, speech-to-speech",
+        "found in multiple academic sources"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.30933",
+      "title": "Musical Concepts in the Latent Space of Symbolic Music LLMs",
+      "abstract": "Pretrained symbolic-music models output embedding spaces whose geometry may reflect musically meaningful dimensions. We test this idea with an anchor-based projection method that builds a one-dimensional axis from a small set of labeled examples and predicts target values from positions along that axis. We compare handcrafted symbolic descriptors extracted with musif (which includes jSymbolic and music21 features) against global MIDI embeddings from the pretrained ARIA and CLaMP3 models. We evaluate four continuous axes: composition chronology, valence, arousal, and pitch. Model selection uses a grid search over anchor-selection rules, anchor cardinality, representation-space transformations, and projection variants, with validation based on Spearman correlation. On music LLM embeddings, our method improves rank recovery on most settings while typically selecting simpler pipelines and smaller anchor sets. On ASAP chronology, embeddings reach Spearman 0.93 versus 0.72 for handcrafted descriptors. On VG-MIDI, embeddings improve valence to 0.76 compared with 0.50 and arousal to 0.76 compared with 0.60. On the controlled synthetic pitch set, where duration and velocity vary, the pitch ordering is recovered almost perfectly (Spearman 0.96). In other words, the embedding space already contains directions that 2 to 28 samples can expose with a simple linear readout. Across representations, both ARIA and CLaMP3 C2 embeddings outperform musif traditional features for predicting arousal/valence and music composition year. The source code is available at: https://github.com/LaudareProject/music_llm_understanding.",
+      "authors": [
+        "Federico Simonetta",
+        "J. J. Morgado-Vega",
+        "Esteban \\maketitle"
+      ],
+      "published": "2026-12-18",
+      "updated": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.30933",
+      "pdf_url": "https://arxiv.org/pdf/2612.30933v1",
+      "doi": "",
+      "venue": "Accepted at ICPRAM 2027",
+      "categories": [
+        "cs.AI",
+        "cs.SD"
+      ],
+      "code_urls": [
+        "https://github.com/LaudareProject/music_llm_understanding"
+      ],
+      "sources": [
+        "arxiv",
+        "semantic_scholar"
+      ],
+      "score": 25,
+      "topic_scores": {
+        "music_foundation_models": 22
+      },
+      "matched_topics": [
+        "Music Foundation Models & Representations"
+      ],
+      "reasons": [
+        "Music Foundation Models & Representations: symbolic music, music llm",
+        "has open-source code link",
+        "found in multiple academic sources"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.26688",
+      "title": "Audio-Compass: Reference-free Component-wise Evaluator for Audio-Text Semantic Alignment",
+      "abstract": "Existing audio-text evaluation metrics tend to emphasize what sounds occur, while insufficiently assessing how they sound and how they relate over time. We introduce Audio-Compass, a 30B reference-free audio judge that produces overall and component-wise scores for sound events, sources, acoustic attributes, and temporal relations, along with structured rationales of matched, missing, and incorrect information. To train Audio-Compass, we construct Compass-105k with 105k fine-grained caption evaluations over 17.5k audio clips. Our perception-reasoning cascade consolidates descriptions from selected audio-language models into high-quality synthetic references, against which GPT-5-mini evaluates candidate captions to generate scores and explanations as training targets. Fine-tuned on this supervision, Audio-Compass evaluates audio-text alignment directly without references at inference time. We evaluate Audio-Compass across BRACE, RELATE, PAM, and our newly introduced Compass-Hallucination benchmark for component-wise error detection. Audio-Compass achieves the highest pairwise accuracies for acoustic attributes (81.25%), temporal relations (79.93%), and macro-average accuracy (87.27%) on Compass-Hallucination among the reference-free evaluation methods. Experiments with continuous scoring heads demonstrate that our supervision supports competitive component-wise evaluation without autoregressive decoding, providing a promising foundation for fine-grained reward modeling. By making previously overlooked semantic errors both identifiable and consequential, Audio-Compass enables more comprehensive and interpretable audio-text evaluation.",
+      "authors": [
+        "Juseong Lee",
+        "Woongvi Park",
+        "Hwaran Lee"
+      ],
+      "published": "2026-12-15",
+      "updated": "2026-12-15",
+      "url": "https://arxiv.org/abs/2612.26688",
+      "pdf_url": "https://arxiv.org/pdf/2612.26688v1",
+      "doi": "10.48550/arxiv.2612.26688",
+      "venue": "42 pages, 20 figures",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.SD"
+      ],
+      "code_urls": [],
+      "sources": [
+        "arxiv",
+        "semantic_scholar"
+      ],
+      "score": 18,
+      "topic_scores": {
+        "audio_language_models": 7,
+        "audio_understanding_reasoning": 10
+      },
+      "matched_topics": [
+        "Audio & Speech Language Models",
+        "Audio Understanding & Reasoning"
+      ],
+      "reasons": [
+        "Audio Understanding & Reasoning: audio-text",
+        "Audio & Speech Language Models: audio-language model",
+        "found in multiple academic sources"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.27068",
+      "title": "Lyncia-o1: Learning Multi-Session Counseling through Interactive Reinforcement Learning",
+      "abstract": "In multi-session counseling, an intervention can shape what a client discloses in later sessions. Supervised fine-tuning (SFT) on recorded dialogues teaches a model to imitate individual replies but gives it no opportunity to observe how clients respond to its own interventions. We introduce Lyncia-o1, a Chinese counseling model that combines SFT with interactive reinforcement learning (RL) on Qwen3-Omni-30B-A3B. We build a simulated client whose hidden state evolves with the conversation and controls what the client discloses. We pair the simulator with a counselor agent to synthesize multi-session dialogues for SFT and check their format, speaker alternation, repetition, and skill annotations. Our RL curriculum progressively introduces reward criteria, increases client difficulty, and extends sessions before adding dynamic rubrics. On the Omni-PsyBench text track, Lyncia-o1 scored 7.45 and 9.23 under two judges, compared with 7.49 and 9.28 for Claude Fable 5.2, the highest-scoring system under both. On the speech track, Lyncia-o1 with Talker scored 9.41 across five simulated clients, compared with 9.16 for the highest-scoring baseline, Claude Opus 5.5 with text-to-speech synthesis. On PsychEval, Lyncia-o1 achieved the highest four-scale mean among the systems we evaluated (7.85). We release the model and training code at https://github.com/Lingxi-mental-health/Lyncia-o1",
+      "authors": [
+        "Shihao Xu",
+        "Weiling Chen",
+        "Zhenlin Zhang",
+        "Xinying Zhang",
+        "Mingcong Zuo",
+        "He Hu",
+        "Yuqi Zhang",
+        "Yuting Yan",
+        "Haiyang Geng",
+        "Dongjie Tao",
+        "Minghao Wang"
+      ],
+      "published": "2026-12-16",
+      "updated": "2026-12-16",
+      "url": "https://arxiv.org/abs/2612.27068",
+      "pdf_url": "https://arxiv.org/pdf/2612.27068v1",
+      "doi": "10.48550/arxiv.2612.27068",
+      "venue": "arXiv.org",
+      "categories": [
+        "cs.AI"
+      ],
+      "code_urls": [
+        "https://github.com/Lingxi-mental-health/Lyncia-o1"
+      ],
+      "sources": [
+        "arxiv",
+        "semantic_scholar"
+      ],
+      "score": 12,
+      "topic_scores": {
+        "speech_models": 9
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: speech synthesis, text-to-speech",
+        "has open-source code link",
+        "found in multiple academic sources"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.29967",
+      "title": "PromptDub: Multimodal Director Prompts for Expressive Dubbing Resynthesis",
+      "abstract": "Expressive dubbing resynthesis requires speech that mirrors the emotional arc and delivery style of the original performance. Many expressive TTS systems use static emotion labels, text-only prompts, or utterance-level style cues that overlook the visual and acoustic context human dubbing artists naturally use. We introduce PromptDub, a multimodal dubbing-director pipeline that converts video, audio, and script into concise, human editable natural language directions for an LLM based TTS model. A vision language model captures scene dynamics and character affect; an audio language model extracts vocal delivery cues; and an LLM fuses both into structured director prompts encoding global affect and within-utterance emotional progression. We also introduce a DTW-based emotion trajectory metric for evaluating frame-level temporal emotional coherence in synthesized speech. On the MELD-ST benchmark, PromptDub improves global emotion similarity to 0.90 (vs. 0.87), reduces emotion-trajectory DTW distance by up to 54%, and is preferred in 91% of human ABX judgments for emotion and prosody alignment over strong expressive TTS baselines, without introducing a new acoustic or vocoder backbone.",
+      "authors": [
+        "Waris Quamer",
+        "Fanjie Kong"
+      ],
+      "published": "2026-12-18",
+      "updated": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.29967",
+      "pdf_url": "https://arxiv.org/pdf/2612.29967v1",
+      "doi": "",
+      "venue": "Accepted/presented at IEEE SLT 2026",
+      "categories": [
+        "cs.LG",
+        "eess.AS"
+      ],
+      "code_urls": [],
+      "sources": [
+        "arxiv"
+      ],
+      "score": 6,
+      "topic_scores": {
+        "audio_language_models": 6
+      },
+      "matched_topics": [
+        "Audio & Speech Language Models"
+      ],
+      "reasons": [
+        "Audio & Speech Language Models: audio language model"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.30797",
+      "title": "DUAL-AudioBench: Closed-Loop Evaluation of Belief-State Synchronization in Audio-Conditioned Voice Agents",
+      "abstract": "A voice agent files a booking change, the call pauses, and the caller returns ten minutes later. Nothing said aloud reveals whether the change went through. The agent has to derive it from the action it took, the time that passed, and what the caller now reports. Existing audio benchmarks score the endpoint, where a stale belief paired with a lucky action is indistinguishable from a correct inference. We introduce DUAL-AudioBench, a novel turn-based audio-replay benchmark of 84 scenarios in 42 matched pairs across 14 domains. The two branches of a pair, aligned and misaligned, differ in one early fact that changes the hidden outcome while the post-gap words and the action menus stay fixed. We score both the agent's state probabilities and chosen action. Across 4,368 trajectories with three audio-capable models the failure is asymmetric. On the misaligned clue branch, where the intended process fails under the correct pre-gap action, final-action accuracy is 39.3 to 60.7%. On the aligned clue branch, where it succeeds under that action, and the correct move is simply to close the request, accuracy collapses to 4.8 to 33.3%. These agents notice trouble and cannot conclude that the absence of trouble means the work is done. Two of the three show essentially no positive belief revision toward the state that actually holds after hearing the resumed evidence, and the third moves 0.309. Supplying the realized state in plain language lifts aligned-branch accuracy to 44.0 to 78.6%, showing that mistaken state inference explains much of the failure. However, even with the state provided, two models remain no better than a constant-action baseline, indicating an additional difficulty in mapping state to action. We therefore compare performance against baselines computed from each model's realized trajectories.",
+      "authors": [
+        "Seungho Lee",
+        "Aayush Singh",
+        "Arjun Bahuguna"
+      ],
+      "published": "2026-12-16",
+      "updated": "2026-12-16",
+      "url": "https://arxiv.org/abs/2612.30797",
+      "pdf_url": "https://arxiv.org/pdf/2612.30797v1",
+      "doi": "",
+      "venue": "2026 NeurIPS IAB",
+      "categories": [
+        "cs.AI",
+        "cs.SD"
+      ],
+      "code_urls": [],
+      "sources": [
+        "arxiv",
+        "semantic_scholar"
+      ],
+      "score": 6,
+      "topic_scores": {
+        "evaluation_alignment_safety": 5
+      },
+      "matched_topics": [
+        "Evaluation, Alignment, Safety & Copyright"
+      ],
+      "reasons": [
+        "Evaluation, Alignment, Safety & Copyright: audio benchmark",
+        "found in multiple academic sources"
+      ],
+      "is_new": true
+    }
+  ],
+  "models": [
+    {
+      "repo_id": "Wildminder/stable-audio-3-medium-gguf",
+      "author": "Wildminder",
+      "created_at": "2026-12-20",
+      "last_modified": "2026-12-21",
+      "pipeline_tag": "text-to-audio",
+      "tags": [
+        "gguf",
+        "audio.cpp",
+        "stable-audio-3",
+        "stable-audio",
+        "audio-generation",
+        "text-to-audio",
+        "text-to-music",
+        "music",
+        "sound-effects",
+        "diffusion",
+        "lossless",
+        "merge",
+        "en",
+        "arxiv:2605.17991",
+        "base_model:stabilityai/stable-audio-3-medium",
+        "base_model:merge:stabilityai/stable-audio-3-medium",
+        "base_model:stabilityai/stable-audio-3-medium-base",
+        "base_model:merge:stabilityai/stable-audio-3-medium-base",
+        "license:other",
+        "region:us"
+      ],
+      "downloads": 1274,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "gguf",
+      "license": "other",
+      "gated": false,
+      "url": "https://huggingface.co/Wildminder/stable-audio-3-medium-gguf",
+      "card_text": "---\nlanguage:\n- en\nlicense: other\nlicense_name: stable-audio-community\nlicense_link: LICENSE.md\npipeline_tag: text-to-audio\nlibrary_name: gguf\nbase_model:\n- stabilityai/stable-audio-3-medium\n- stabilityai/stable-audio-3-medium-base\ntags:\n- gguf\n- audio.cpp\n- stable-audio-3\n- stable-audio\n- audio-generation\n- text-to-audio\n- text-to-music\n- music\n- sound-effects\n- diffusion\n- lossless\n- merge\n- en\n- arxiv:2605.17991\n---\n\n<!-- svg:hero -->\n<div>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 440\" width=\"100%\" role=\"img\" aria-label=\"Stable Audio 3 Medium GGUF for audio.cpp - lossless original and 1:2 base merge\">\n<defs>\n  <linearGradient id=\"hero-bg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#070B18\"/><stop offset=\"0.55\" stop-color=\"#0B1226\"/><stop offset=\"1\" stop-color=\"#0A0F1F\"/>\n  </linearGradient>\n  <pattern id=\"hero-grid\" width=\"40\" height=\"40\" patternUnits=\"userSpaceOnUse\">\n    <path d=\"M40 0H0V40\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.04\" stroke-width=\"1\"/>\n  </pattern>\n  <linearGradient id=\"hero-titleGrad\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n    <stop offset=\"0\" stop-color=\"#7DD3FC\"/><stop offset=\"0.5\" stop-color=\"#A78BFA\"/><stop offset=\"1\" stop-color=\"#F0ABFC\"/>\n  </linearGradient>\n  <linearGradient id=\"hero-gCyanH\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#22D3EE\"/><stop offset=\"1\" stop-color=\"#38BDF8\"/></linearGradient>\n  <linearGradient id=\"hero-gVioletH\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#A78BFA\"/><stop offset=\"1\" stop-color=\"#8B5CF6\"/></linearGradient>\n  <linearGradient id=\"hero-gPinkH\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#F9A8D4\"/><stop offset=\"1\" stop-color=\"#F472B6\"/></linearGradient>\n  <linearGradient id=\"hero-gAmberH\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#FDE68A\"/><stop offset=\"1\" stop-color=\"#F59E0B\"/></linearGradient>\n  <linearGradient id=\"hero-barGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#A78BFA\"/><stop offset=\"0.5\" stop-color=\"#818CF8\"/><stop offset=\"1\" stop-color=\"#22D3EE\"/>\n  </linearGradient>\n  <radialGradient id=\"hero-glowCyan\" gradientUnits=\"userSpaceOnUse\" cx=\"980\" cy=\"70\" r=\"330\"><stop offset=\"0\" stop-color=\"#22D3EE\" stop-opacity=\"0.32\"/><stop offset=\"1\" stop-color=\"#22D3EE\" stop-opacity=\"0\"/></radialGradient>\n  <radialGradient id=\"hero-glowViolet\" gradientUnits=\"userSpaceOnUse\" cx=\"1130\" cy=\"390\" r=\"370\"><stop offset=\"0\" stop-color=\"#8B5CF6\" stop-opacity=\"0.38\"/><stop offset=\"1\" stop-color=\"#8B5CF6\" stop-opacity=\"0\"/></radialGradient>\n  <radialGradient id=\"hero-glowPink\" gradientUnits=\"userSpaceOnUse\" cx=\"90\" cy=\"430\" r=\"300\"><stop offset=\"0\" stop-color=\"#F472B6\" stop-opacity=\"0.26\"/><stop offset=\"1\" stop-color=\"#F472B6\" stop-opacity=\"0\"/></radialGradient>\n</defs>\n<rect x=\"0\" y=\"0\" width=\"1200\" height=\"440\" rx=\"28\" fill=\"url(#hero-bg)\"/>\n<rect x=\"0\" y=\"0\" width=\"1200\" height=\"440\" rx=\"28\" fill=\"url(#hero-grid)\"/>\n<rect x=\"0\" y=\"0\" width=\"1200\" height=\"440\" rx=\"28\" fill=\"url(#hero-glowCyan)\" opacity=\"0.9\"/>\n<rect x=\"0\" y=\"0\" width=\"1200\" height=\"440\" rx=\"28\" fill=\"url(#hero-glowViolet)\" opacity=\"0.95\"/>\n<rect x=\"0\" y=\"0\" width=\"1200\" height=\"440\" rx=\"28\" fill=\"url(#hero-glowPink)\" opacity=\"0.55\"/>\n<rect x=\"0.75\" y=\"0.75\" width=\"1198.5\" height=\"438.5\" rx=\"28\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.10\" stroke-width=\"1.5\"/>\n<rect x=\"64\" y=\"54\" width=\"329\" height=\"34\" rx=\"17.0\" fill=\"#7DD3FC\" fill-opacity=\"0.08\" stroke=\"#7DD3FC\" stroke-opacity=\"0.35\" stroke-width=\"1.2\"/><circle cx=\"84\" cy=\"71.0\" r=\"4\" fill=\"#7DD3FC\"/><text x=\"95\" y=\"75.55\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#7DD3FC\" letter-spacing=\"1.8\">FOR audio.cpp  ·  GGUF  ·  SINGLE FILE</text>\n<text x=\"62\" y=\"166\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"68\" font-weight=\"800\" fill=\"#F4F7FF\">Stable Audio 3</text>\n<text x=\"62\" y=\"242\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"68\" font-weight=\"800\" fill=\"url(#hero-titleGrad)\">Medium GGUF</text>\n<text x=\"66\" y=\"298\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"21\" font-weight=\"400\" fill=\"#A9B8D9\">Lossless original precision and a 1:2 base merge,</text>\n<text x=\"66\" y=\"328\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"21\" font-weight=\"400\" fill=\"#A9B8D9\">packaged for audio.cpp as self-contained GGUF.</text>\n<rect x=\"64\" y=\"358\" width=\"99\" height=\"36\" rx=\"18.0\" fill=\"#C7D2EA\" fill-opacity=\"0.07\" stroke=\"#C7D2EA\" stroke-opacity=\"0.16\" stroke-width=\"1.2\"/><text x=\"80\" y=\"381.25\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#C7D2EA\">10.45 GB</text>\n<rect x=\"173\" y=\"358\" width=\"148\" height=\"36\" rx=\"18.0\" fill=\"#C7D2EA\" fill-opacity=\"0.07\" stroke=\"#C7D2EA\" stroke-opacity=\"0.16\" stroke-width=\"1.2\"/><text x=\"189\" y=\"381.25\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#C7D2EA\">2.897 B params</text>\n<rect x=\"331\" y=\"358\" width=\"117\" height=\"36\" rx=\"18.0\" fill=\"#C7D2EA\" fill-opacity=\"0.07\" stroke=\"#C7D2EA\" stroke-opacity=\"0.16\" stroke-width=\"1.2\"/><text x=\"347\" y=\"381.25\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#C7D2EA\">F32 + BF16</text>\n<rect x=\"458\" y=\"358\" width=\"133\" height=\"36\" rx=\"18.0\" fill=\"#C7D2EA\" fill-opacity=\"0.07\" stroke=\"#C7D2EA\" stroke-opacity=\"0.16\" stroke-width=\"1.2\"/><text x=\"474\" y=\"381.25\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#C7D2EA\">1336 tensors</text>\n<rect x=\"700\" y=\"64\" width=\"436\" height=\"312\" rx=\"24\" fill=\"#0E1630\" fill-opacity=\"0.78\" stroke=\"#FFFFFF\" stroke-opacity=\"0.10\" stroke-width=\"1.2\"/>\n<text x=\"728\" y=\"98\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#7C8DB3\" letter-spacing=\"2.2\">TEXT → AUDIO</text>\n<circle cx=\"1008\" cy=\"93.5\" r=\"4\" fill=\"#34D399\"/>\n<text x=\"1020\" y=\"98\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#34D399\">audio.cpp ready</text>\n<rect x=\"727.0\" y=\"222.7\" width=\"6.0\" height=\"27.3\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"727.0\" y=\"254.0\" width=\"6.0\" height=\"8.2\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"736.1\" y=\"217.6\" width=\"6.0\" height=\"32.4\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"736.1\" y=\"254.0\" width=\"6.0\" height=\"9.7\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"745.3\" y=\"205.2\" width=\"6.0\" height=\"44.8\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"745.3\" y=\"254.0\" width=\"6.0\" height=\"13.4\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"754.5\" y=\"197.4\" width=\"6.0\" height=\"52.6\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"754.5\" y=\"254.0\" width=\"6.0\" height=\"15.8\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"763.6\" y=\"179.1\" width=\"6.0\" height=\"70.9\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"763.6\" y=\"254.0\" width=\"6.0\" height=\"21.3\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"772.8\" y=\"158.4\" width=\"6.0\" height=\"91.6\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"772.8\" y=\"254.0\" width=\"6.0\" height=\"27.5\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"781.9\" y=\"145.8\" width=\"6.0\" height=\"104.2\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"781.9\" y=\"254.0\" width=\"6.0\" height=\"31.3\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"791.0\" y=\"131.6\" width=\"6.0\" height=\"118.4\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"791.0\" y=\"254.0\" width=\"6.0\" height=\"35.5\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"800.2\" y=\"130.0\" width=\"6.0\" height=\"120.0\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"800.2\" y=\"254.0\" width=\"6.0\" height=\"36.0\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"809.4\" y=\"138.1\" width=\"6.0\" height=\"111.9\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"809.4\" y=\"254.0\" width=\"6.0\" height=\"33.6\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"818.5\" y=\"163.5\" width=\"6.0\" height=\"86.5\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"818.5\" y=\"254.0\" width=\"6.0\" height=\"26.0\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"827.6\" y=\"180.5\" width=\"6.0\" height=\"69.5\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"827.6\" y=\"254.0\" width=\"6.0\" height=\"20.8\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"836.8\" y=\"200.3\" width=\"6.0\" height=\"49.7\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"836.8\" y=\"254.0\" width=\"6.0\" height=\"14.9\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"846.0\" y=\"203.8\" width=\"6.0\" height=\"46.2\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"846.0\" y=\"254.0\" width=\"6.0\" height=\"13.9\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"855.1\" y=\"211.2\" width=\"6.0\" height=\"38.8\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"855.1\" y=\"254.0\" width=\"6.0\" height=\"11.6\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"864.2\" y=\"219.3\" width=\"6.0\" height=\"30.7\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"864.2\" y=\"254.0\" width=\"6.0\" height=\"9.2\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"873.4\" y=\"203.5\" width=\"6.0\" height=\"46.5\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"873.4\" y=\"254.0\" width=\"6.0\" height=\"13.9\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"882.5\" y=\"195.0\" width=\"6.0\" height=\"55.0\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"882.5\" y=\"254.0\" width=\"6.0\" height=\"16.5\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"891.7\" y=\"187.2\" width=\"6.0\" height=\"62.8\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"891.7\" y=\"254.0\" width=\"6.0\" height=\"18.8\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"900.9\" y=\"176.1\" width=\"6.0\" height=\"73.9\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"900.9\" y=\"254.0\" width=\"6.0\" height=\"22.2\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"910.0\" y=\"172.6\" width=\"6.0\" height=\"77.4\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"910.0\" y=\"254.0\" width=\"6.0\" height=\"23.2\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"919.1\" y=\"169.8\" width=\"6.0\" height=\"80.2\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"919.1\" y=\"254.0\" width=\"6.0\" height=\"24.0\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"928.3\" y=\"163.8\" width=\"6.0\" height=\"86.2\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"928.3\" y=\"254.0\" width=\"6.0\" height=\"25.8\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"937.5\" y=\"172.7\" width=\"6.0\" height=\"77.3\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"937.5\" y=\"254.0\" width=\"6.0\" height=\"23.2\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"946.6\" y=\"176.2\" width=\"6.0\" height=\"73.8\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"946.6\" y=\"254.0\" width=\"6.0\" height=\"22.1\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"955.8\" y=\"180.7\" width=\"6.0\" height=\"69.3\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"955.8\" y=\"254.0\" width=\"6.0\" height=\"20.8\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"964.9\" y=\"186.4\" width=\"6.0\" height=\"63.6\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"964.9\" y=\"254.0\" width=\"6.0\" height=\"19.1\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"974.0\" y=\"180.2\" width=\"6.0\" height=\"69.8\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"974.0\" y=\"254.0\" width=\"6.0\" height=\"20.9\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"983.2\" y=\"174.7\" width=\"6.0\" height=\"75.3\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"983.2\" y=\"254.0\" width=\"6.0\" height=\"22.6\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"992.4\" y=\"163.4\" width=\"6.0\" height=\"86.6\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"992.4\" y=\"254.0\" width=\"6.0\" height=\"26.0\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"1001.5\" y=\"166.1\" width=\"6.0\" height=\"83.9\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"1001.5\" y=\"254.0\" width=\"6.0\" height=\"25.2\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"1010.7\" y=\"172.6\" width=\"6.0\" height=\"77.4\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"1010.7\" y=\"254.0\" width=\"6.0\" height=\"23.2\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"1019.8\" y=\"188.7\" width=\"6.0\" height=\"61.3\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"1019.8\" y=\"254.0\" width=\"6.0\" height=\"18.4\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"1029.0\" y=\"201.5\" width=\"6.0\" height=\"48.5\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"1029.0\" y=\"254.0\" width=\"6.0\" height=\"14.5\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"1038.1\" y=\"213.2\" width=\"6.0\" height=\"36.8\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"1038.1\" y=\"254.0\" width=\"6.0\" height=\"11.0\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"1047.2\" y=\"215.7\" width=\"6.0\" height=\"34.3\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"1047.2\" y=\"254.0\" width=\"6.0\" height=\"10.3\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"1056.4\" y=\"197.9\" width=\"6.0\" height=\"52.1\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"1056.4\" y=\"254.0\" width=\"6.0\" height=\"15.6\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"1065.5\" y=\"182.9\" width=\"6.0\" height=\"67.1\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"1065.5\" y=\"254.0\" width=\"6.0\" height=\"20.1\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"1074.7\" y=\"172.6\" width=\"6.0\" height=\"77.4\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"1074.7\" y=\"254.0\" width=\"6.0\" height=\"23.2\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"1083.8\" y=\"171.1\" width=\"6.0\" height=\"78.9\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"1083.8\" y=\"254.0\" width=\"6.0\" height=\"23.7\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"1093.0\" y=\"179.0\" width=\"6.0\" height=\"71.0\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"1093.0\" y=\"254.0\" width=\"6.0\" height=\"21.3\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<rect x=\"1102.2\" y=\"184.2\" width=\"6.0\" height=\"65.8\" rx=\"3\" fill=\"url(#hero-barGrad)\"/>\n<rect x=\"1102.2\" y=\"254.0\" width=\"6.0\" height=\"19.7\" rx=\"3\" fill=\"url(#hero-barGrad)\" opacity=\"0.16\"/>\n<line x1=\"724\" y1=\"251\" x2=\"1112\" y2=\"251\" stroke=\"#FFFFFF\" stroke-opacity=\"0.10\" stroke-width=\"1\"/>\n<text x=\"728\" y=\"352\" font-family=\"'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace\" font-size=\"12.5\" font-weight=\"400\" fill=\"#7C8DB3\">44.1 kHz · stereo · pingpong</text>\n<text x=\"1108\" y=\"352\" font-family=\"'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace\" font-size=\"12.5\" font-weight=\"400\" fill=\"#7C8DB3\" text-anchor=\"end\">1336 tensors</text>\n</svg>\n</div>\n<!-- /svg:hero -->\n\nTwo self-contained [audio.cpp](https://github.com/0xShug0/audio.cpp) GGUF builds of\n[Stable Audio 3 Medium](https://huggingface.co/stabilityai/stable-audio-3-medium): a **lossless\noriginal** at the published precision and a **1:2 base merge** with extra CFG headroom. Each file\nholds the complete pipeline — DiT, autoencoder, conditioner, T5Gemma-b-b-ul2 text encoder,\ntokenizer and config — so no separate text encoder is needed.\n\n> Unofficial conversions, not affiliated with or endorsed by Stability AI. The weights are\n> derived from the official checkpoints and remain under the\n> [Stability AI Community License](https://stability.ai/license).\n\n## Two builds\n\n<!-- svg:models -->\n<div>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 430\" width=\"100%\" role=\"img\" aria-label=\"Two builds: lossless original vs 1:2 base merge\">\n<defs>\n  <linearGradient id=\"models-bg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#070B18\"/><stop offset=\"0.55\" stop-color=\"#0B1226\"/><stop offset=\"1\" stop-color=\"#0A0F1F\"/>\n  </linearGradient>\n  <pattern id=\"models-grid\" width=\"40\" height=\"40\" patternUnits=\"userSpaceOnUse\">\n    <path d=\"M40 0H0V40\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.04\" stroke-width=\"1\"/>\n  </pattern>\n  <linearGradient id=\"models-titleGrad\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n    <stop offset=\"0\" stop-color=\"#7DD3FC\"/><stop offset=\"0.5\" stop-color=\"#A78BFA\"/><stop offset=\"1\" stop-color=\"#F0ABFC\"/>\n  </linearGradient>\n  <linearGradient id=\"models-gCyanH\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#22D3EE\"/><stop offset=\"1\" stop-color=\"#38BDF8\"/></linearGradient>\n  <linearGradient id=\"models-gVioletH\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#A78BFA\"/><stop offset=\"1\" stop-color=\"#8B5CF6\"/></linearGradient>\n  <linearGradient id=\"models-gPinkH\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#F9A8D4\"/><stop offset=\"1\" stop-color=\"#F472B6\"/></linearGradient>\n  <linearGradient id=\"models-gAmberH\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#FDE68A\"/><stop offset=\"1\" stop-color=\"#F59E0B\"/></linearGradient>\n  <linearGradient id=\"models-barGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#A78BFA\"/><stop offset=\"0.5\" stop-color=\"#818CF8\"/><stop offset=\"1\" stop-color=\"#22D3EE\"/>\n  </linearGradient>\n  <radialGradient id=\"models-glowCyan\" gradientUnits=\"userSpaceOnUse\" cx=\"150\" cy=\"80\" r=\"320\"><stop offset=\"0\" stop-color=\"#22D3EE\" stop-opacity=\"0.32\"/><stop offset=\"1\" stop-color=\"#22D3EE\" stop-opacity=\"0\"/></radialGradient>\n  <radialGradient id=\"models-glowViolet\" gradientUnits=\"userSpaceOnUse\" cx=\"1050\" cy=\"370\" r=\"340\"><stop offset=\"0\" stop-color=\"#8B5CF6\" stop-opacity=\"0.38\"/><stop offset=\"1\" stop-color=\"#8B5CF6\" stop-opacity=\"0\"/></radialGradient>\n</defs>\n<rect x=\"0\" y=\"0\" width=\"1200\" height=\"430\" rx=\"28\" fill=\"url(#models-bg)\"/>\n<rect x=\"0\" y=\"0\" width=\"1200\" height=\"430\" rx=\"28\" fill=\"url(#models-grid)\"/>\n<rect x=\"0\" y=\"0\" width=\"1200\" height=\"430\" rx=\"28\" fill=\"url(#models-glowCyan)\" opacity=\"0.5\"/>\n<rect x=\"0\" y=\"0\" width=\"1200\" height=\"430\" rx=\"28\" fill=\"url(#models-glowViolet)\" opacity=\"0.6\"/>\n<rect x=\"0.75\" y=\"0.75\" width=\"1198.5\" height=\"428.5\" rx=\"28\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.10\" stroke-width=\"1.5\"/>\n<text x=\"48\" y=\"46\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#7DD3FC\" letter-spacing=\"2.4\">TWO BUILDS · PICK ONE</text>\n<text x=\"1152\" y=\"46\" font-family=\"'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace\" font-size=\"13\" font-weight=\"400\" fill=\"#7C8DB3\" text-anchor=\"end\">same 1336 tensors · same layout · both self-contained</text>\n<rect x=\"48\" y=\"68\" width=\"540\" height=\"318\" rx=\"24\" fill=\"#0F1730\" fill-opacity=\"0.82\" stroke=\"#22D3EE\" stroke-opacity=\"0.30\" stroke-width=\"1.2\"/>\n<rect x=\"76\" y=\"92\" width=\"46\" height=\"46\" rx=\"13\" fill=\"#22D3EE\" fill-opacity=\"0.14\" stroke=\"#22D3EE\" stroke-opacity=\"0.45\" stroke-width=\"1.2\"/>\n<text x=\"99\" y=\"122.5\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"20\" font-weight=\"800\" fill=\"#7DD3FC\" text-anchor=\"middle\">01</text>\n<text x=\"136\" y=\"114\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"26\" font-weight=\"800\" fill=\"#F4F7FF\">Lossless Original</text>\n<text x=\"136\" y=\"139\" font-family=\"'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace\" font-size=\"14\" font-weight=\"400\" fill=\"#7DD3FC\">stable-audio-3-medium-orig.gguf</text>\n<rect x=\"470\" y=\"100\" width=\"90\" height=\"30\" rx=\"15.0\" fill=\"#7DD3FC\" fill-opacity=\"0.1\" stroke=\"#7DD3FC\" stroke-opacity=\"0.32\" stroke-width=\"1.2\"/><text x=\"484\" y=\"119.375\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#7DD3FC\">reference</text>\n<text x=\"76\" y=\"196\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"17\" font-weight=\"400\" fill=\"#C7D2EA\">The published weights, bit-for-bit.</text>\n<text x=\"76\" y=\"220\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"17\" font-weight=\"400\" fill=\"#C7D2EA\">No quantization. No rounding.</text>\n<line x1=\"76\" y1=\"242\" x2=\"560\" y2=\"242\" stroke=\"#FFFFFF\" stroke-opacity=\"0.08\"/>\n<text x=\"76\" y=\"272\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#7C8DB3\" letter-spacing=\"1.6\">PRECISION</text>\n<text x=\"76\" y=\"300\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#F4F7FF\">F32 + BF16</text>\n<text x=\"226\" y=\"272\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#7C8DB3\" letter-spacing=\"1.6\">SIZE</text>\n<text x=\"226\" y=\"300\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#F4F7FF\">10.45 GB</text>\n<text x=\"358\" y=\"272\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#7C8DB3\" letter-spacing=\"1.6\">CFG</text>\n<text x=\"358\" y=\"300\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#F4F7FF\">1.0</text>\n<text x=\"468\" y=\"272\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#7C8DB3\" letter-spacing=\"1.6\">VRAM</text>\n<text x=\"468\" y=\"300\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#F4F7FF\">~11.2 GB</text>\n<rect x=\"76\" y=\"330\" width=\"256\" height=\"32\" rx=\"16.0\" fill=\"#7DD3FC\" fill-opacity=\"0.09\" stroke=\"#7DD3FC\" stroke-opacity=\"0.28\" stroke-width=\"1.2\"/><text x=\"90\" y=\"350.725\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"13.5\" font-weight=\"600\" fill=\"#7DD3FC\">source for your own quantizations</text>\n<rect x=\"612\" y=\"68\" width=\"540\" height=\"318\" rx=\"24\" fill=\"#0F1730\" fill-opacity=\"0.82\" stroke=\"#8B5CF6\" stroke-opacity=\"0.30\" stroke-width=\"1.2\"/>\n<rect x=\"640\" y=\"92\" width=\"46\" height=\"46\" rx=\"13\" fill=\"#8B5CF6\" fill-opacity=\"0.14\" stroke=\"#8B5CF6\" stroke-opacity=\"0.45\" stroke-width=\"1.2\"/>\n<text x=\"663\" y=\"122.5\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"20\" font-weight=\"800\" fill=\"#A78BFA\" text-anchor=\"middle\">02</text>\n<text x=\"700\" y=\"114\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"26\" font-weight=\"800\" fill=\"#F4F7FF\">1:2 Base Merge</text>\n<text x=\"700\" y=\"139\" font-family=\"'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace\" font-size=\"14\" font-weight=\"400\" fill=\"#A78BFA\">stable-audio-3-medium-merged.gguf</text>\n<rect x=\"1016\" y=\"100\" width=\"108\" height=\"30\" rx=\"15.0\" fill=\"#FCD34D\" fill-opacity=\"0.1\" stroke=\"#FCD34D\" stroke-opacity=\"0.32\" stroke-width=\"1.2\"/><text x=\"1030\" y=\"119.375\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#FCD34D\">experimental</text>\n<text x=\"640\" y=\"196\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"17\" font-weight=\"400\" fill=\"#C7D2EA\">Base + post-trained blended in float32.</text>\n<text x=\"640\" y=\"220\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"17\" font-weight=\"400\" fill=\"#C7D2EA\">CFG headroom without the crunch.</text>\n<line x1=\"640\" y1=\"242\" x2=\"1124\" y2=\"242\" stroke=\"#FFFFFF\" stroke-opacity=\"0.08\"/>\n<text x=\"640\" y=\"272\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#7C8DB3\" letter-spacing=\"1.6\">PRECISION</text>\n<text x=\"640\" y=\"300\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#F4F7FF\">F32 + BF16</text>\n<text x=\"790\" y=\"272\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#7C8DB3\" letter-spacing=\"1.6\">SIZE</text>\n<text x=\"790\" y=\"300\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#F4F7FF\">10.45 GB</text>\n<text x=\"922\" y=\"272\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#7C8DB3\" letter-spacing=\"1.6\">CFG</text>\n<text x=\"922\" y=\"300\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#F4F7FF\">3–7</text>\n<text x=\"1032\" y=\"272\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#7C8DB3\" letter-spacing=\"1.6\">VRAM</text>\n<text x=\"1032\" y=\"300\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#F4F7FF\">~11.2 GB</text>\n<rect x=\"640\" y=\"330\" width=\"224\" height=\"32\" rx=\"16.0\" fill=\"#A78BFA\" fill-opacity=\"0.09\" stroke=\"#A78BFA\" stroke-opacity=\"0.28\" stroke-width=\"1.2\"/><text x=\"654\" y=\"350.725\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"13.5\" font-weight=\"600\" fill=\"#A78BFA\">33 % base + 67 % post-trained</text>\n</svg>\n</div>\n<!-- /svg:models -->\n\n| File | Bytes | SHA-256 |\n|---|---:|\n| `stable-audio-3-medium-orig.gguf` | 10,445,357,376 |\n| `stable-audio-3-medium-merged.gguf` | 10,445,357,376 |\n\nBoth files: 1336 tensors · 2.897 B params · GGUF v3 · load with `--family stable_audio`.\n\n## 1. Lossless original — `stable-audio-3-medium-orig.gguf`\n\nThe published [stabilityai/stable-audio-3-medium](https://huggingface.co/stabilityai/stable-audio-3-medium)\nweights in their original precision, packed for audio.cpp with **no quantization and no rounding**:\n\n- 996 F32 tensors (DiT + VAE + conditioner, 2.305 B params) — byte-identical to the official safetensors\n- 340 BF16 tensors (T5Gemma-b-b-ul2 text encoder, 591.5 M params) — byte-identical to the official encoder\n- `audiocpp.weight_type = orig`; same tensor layout and embedded files as the official audio.cpp F16\n  GGUF, only at full precision (10.45 GB vs 5.83 GB)\n- Same prompt and seed: Pearson r = 0.99948, SNR 29.8 dB against the F16 build — the residual is\n  just F16 rounding\n\nUse it when you want the reference weights exactly as published, or as the source for your own\nquantizations. It needs ~11.2 GB of VRAM at 8 steps; on 16 GB cards `stable_audio.mem_saver=true`\nhelps, and `stable_audio.weight_type=f16` halves the footprint (~6.3 GB) at runtime.\n\n## 2. Merged model — `stable-audio-3-medium-merged.gguf`\n\n<!-- svg:merge -->\n<div>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 340\" width=\"100%\" role=\"img\" aria-label=\"The merge: 1/3 base + 2/3 post-trained = merged\">\n<defs>\n  <linearGradient id=\"merge-bg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#070B18\"/><stop offset=\"0.55\" stop-color=\"#0B1226\"/><stop offset=\"1\" stop-color=\"#0A0F1F\"/>\n  </linearGradient>\n  <pattern id=\"merge-grid\" width=\"40\" height=\"40\" patternUnits=\"userSpaceOnUse\">\n    <path d=\"M40 0H0V40\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.04\" stroke-width=\"1\"/>\n  </pattern>\n  <linearGradient id=\"merge-titleGrad\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n    <stop offset=\"0\" stop-color=\"#7DD3FC\"/><stop offset=\"0.5\" stop-color=\"#A78BFA\"/><stop offset=\"1\" stop-color=\"#F0ABFC\"/>\n  </linearGradient>\n  <linearGradient id=\"merge-gCyanH\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#22D3EE\"/><stop offset=\"1\" stop-color=\"#38BDF8\"/></linearGradient>\n  <linearGradient id=\"merge-gVioletH\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#A78BFA\"/><stop offset=\"1\" stop-color=\"#8B5CF6\"/></linearGradient>\n  <linearGradient id=\"merge-gPinkH\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#F9A8D4\"/><stop offset=\"1\" stop-color=\"#F472B6\"/></linearGradient>\n  <linearGradient id=\"merge-gAmberH\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#FDE68A\"/><stop offset=\"1\" stop-color=\"#F59E0B\"/></linearGradient>\n  <linearGradient id=\"merge-barGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#A78BFA\"/><stop offset=\"0.5\" stop-color=\"#818CF8\"/><stop offset=\"1\" stop-color=\"#22D3EE\"/>\n  </linearGradient>\n  <radialGradient id=\"merge-glowCyan\" gradientUnits=\"userSpaceOnUse\" cx=\"240\" cy=\"80\" r=\"280\"><stop offset=\"0\" stop-color=\"#22D3EE\" stop-opacity=\"0.32\"/><stop offset=\"1\" stop-color=\"#22D3EE\" stop-opacity=\"0\"/></radialGradient>\n  <radialGradient id=\"merge-glowViolet\" gradientUnits=\"userSpaceOnUse\" cx=\"1000\" cy=\"300\" r=\"340\"><stop offset=\"0\" stop-color=\"#8B5CF6\" stop-opacity=\"0.38\"/><stop offset=\"1\" stop-color=\"#8B5CF6\" stop-opacity=\"0\"/></radialGradient>\n</defs>\n<rect x=\"0\" y=\"0\" width=\"1200\" height=\"340\" rx=\"28\" fill=\"url(#merge-bg)\"/>\n<rect x=\"0\" y=\"0\" width=\"1200\" height=\"340\" rx=\"28\" fill=\"url(#merge-grid)\"/>\n<rect x=\"0\" y=\"0\" width=\"1200\" height=\"340\" rx=\"28\" fill=\"url(#merge-glowCyan)\" opacity=\"0.45\"/>\n<rect x=\"0\" y=\"0\" width=\"1200\" height=\"340\" rx=\"28\" fill=\"url(#merge-glowViolet)\" opacity=\"0.6\"/>\n<rect x=\"0.75\" y=\"0.75\" width=\"1198.5\" height=\"338.5\" rx=\"28\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.10\" stroke-width=\"1.5\"/>\n<text x=\"48\" y=\"46\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#7DD3FC\" letter-spacing=\"2.4\">THE MERGE · FLOAT32 · TENSOR-WISE</text>\n<text x=\"1152\" y=\"46\" font-family=\"'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace\" font-size=\"13\" font-weight=\"400\" fill=\"#7C8DB3\" text-anchor=\"end\">1336 tensors · identical structure to the lossless build</text>\n<rect x=\"48\" y=\"72\" width=\"290\" height=\"164\" rx=\"22\" fill=\"#0F1730\" fill-opacity=\"0.82\" stroke=\"#FFFFFF\" stroke-opacity=\"0.09\" stroke-width=\"1.2\"/>\n<text x=\"72\" y=\"106\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#FCD34D\" letter-spacing=\"2.0\">BASE</text>\n<text x=\"72\" y=\"132\" font-family=\"'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace\" font-size=\"13.5\" font-weight=\"400\" fill=\"#C7D2EA\">stable-audio-3-medium-base</text>\n<text x=\"72\" y=\"196\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"42\" font-weight=\"800\" fill=\"#FCD34D\">1/3</text>\n<text x=\"160.05700000000002\" y=\"196\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"13\" font-weight=\"400\" fill=\"#7C8DB3\">of the weights</text>\n<rect x=\"72\" y=\"212\" width=\"242\" height=\"8\" rx=\"4\" fill=\"#FFFFFF\" fill-opacity=\"0.08\"/>\n<rect x=\"72\" y=\"212\" width=\"80.7\" height=\"8\" rx=\"4\" fill=\"url(#merge-gAmberH)\"/>\n<circle cx=\"365\" cy=\"154\" r=\"19\" fill=\"#0F1730\" stroke=\"#FFFFFF\" stroke-opacity=\"0.14\" stroke-width=\"1.2\"/>\n<path d=\"M357 154 H373 M365 146 V162\" stroke=\"#F4F7FF\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n<rect x=\"392\" y=\"72\" width=\"290\" height=\"164\" rx=\"22\" fill=\"#0F1730\" fill-opacity=\"0.82\" stroke=\"#FFFFFF\" stroke-opacity=\"0.09\" stroke-width=\"1.2\"/>\n<text x=\"416\" y=\"106\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#7DD3FC\" letter-spacing=\"2.0\">POST-TRAINED</text>\n<text x=\"416\" y=\"132\" font-family=\"'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace\" font-size=\"13.5\" font-weight=\"400\" fill=\"#C7D2EA\">stable-audio-3-medium</text>\n<text x=\"416\" y=\"196\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"42\" font-weight=\"800\" fill=\"#7DD3FC\">2/3</text>\n<text x=\"504.057\" y=\"196\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"13\" font-weight=\"400\" fill=\"#7C8DB3\">of the weights</text>\n<rect x=\"416\" y=\"212\" width=\"242\" height=\"8\" rx=\"4\" fill=\"#FFFFFF\" fill-opacity=\"0.08\"/>\n<rect x=\"416\" y=\"212\" width=\"161.3\" height=\"8\" rx=\"4\" fill=\"url(#merge-gCyanH)\"/>\n<circle cx=\"709\" cy=\"154\" r=\"19\" fill=\"#0F1730\" stroke=\"#FFFFFF\" stroke-opacity=\"0.14\" stroke-width=\"1.2\"/>\n<path d=\"M701 149.5 H717 M701 158.5 H717\" stroke=\"#F4F7FF\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n<rect x=\"736\" y=\"72\" width=\"416\" height=\"164\" rx=\"22\" fill=\"#0F1730\" fill-opacity=\"0.82\" stroke=\"#8B5CF6\" stroke-opacity=\"0.38\" stroke-width=\"1.2\"/>\n<text x=\"760\" y=\"106\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#A78BFA\" letter-spacing=\"2.0\">MERGED · audio.cpp GGUF</text>\n<text x=\"760\" y=\"132\" font-family=\"'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace\" font-size=\"13.5\" font-weight=\"400\" fill=\"#C7D2EA\">stable-audio-3-medium-merged.gguf</text>\n<text x=\"760\" y=\"196\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"42\" font-weight=\"800\" fill=\"url(#merge-titleGrad)\">100%</text>\n<text x=\"875.399\" y=\"196\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"13\" font-weight=\"400\" fill=\"#7C8DB3\">one self-contained file</text>\n<path d=\"M764.00 212.00H882.67V220.00H764.00A4 4 0 0 1 760.00 216.00V216.00A4 4 0 0 1 764.00 212.00Z\" fill=\"url(#merge-gAmberH)\"/>\n<path d=\"M882.67 212.00H1124.00A4 4 0 0 1 1128.00 216.00V216.00A4 4 0 0 1 1124.00 220.00H882.67V212.00Z\" fill=\"url(#merge-gCyanH)\"/>\n<rect x=\"48\" y=\"258\" width=\"1104\" height=\"50\" rx=\"16\" fill=\"#0D1530\" fill-opacity=\"0.82\" stroke=\"#FFFFFF\" stroke-opacity=\"0.08\" stroke-width=\"1.2\"/>\n<text x=\"600\" y=\"290\" text-anchor=\"middle\" font-family=\"'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace\" font-size=\"19\" font-weight=\"600\"><tspan fill=\"#A78BFA\">W_merged</tspan><tspan fill=\"#C7D2EA\"> = (1 × </tspan><tspan fill=\"#FCD34D\">W_base</tspan><tspan fill=\"#C7D2EA\"> + 2 × </tspan><tspan fill=\"#7DD3FC\">W_post-trained</tspan><tspan fill=\"#C7D2EA\">) / 3</tspan></text>\n</svg>\n</div>\n<!-- /svg:merge -->\n\nA 1:2 weight merge of the base and post-trained checkpoints, done in float32:\n\n```\nW_merged = (1 × W_base + 2 × W_post-trained) / 3      # 33 % base, 67 % post-trained\n```\n\n- Parents: [stabilityai/stable-audio-3-medium-base](https://huggingface.co/stabilityai/stable-audio-3-medium-base)\n  and [stabilityai/stable-audio-3-medium](https://huggingface.co/stabilityai/stable-audio-3-medium)\n- Ratio convention: base : post-trained = 1 : 2 — the same 1/3 base weighting as the\n  `merge-base33` files in [worstplayer/Stable_Audio_3_medium_base_merge-GGUF](https://huggingface.co/worstplayer/Stable_Audio_3_medium_base_merge-GGUF)\n- Applied to every weight tensor of both checkpoints; the T5Gemma text encoder (not part of\n  either checkpoint) is carried over unchanged (BF16)\n- Packed with `audiocpp_gguf --type orig`: the merged weights are stored at full F32 precision\n  with no extra quantization\n\n**Why:** the base checkpoint is sampled with classifier-free guidance (official example: CFG 7,\n50 steps), while the post-trained medium is tuned to run at CFG 1 with 8 steps. Community\nmerges of the two at 1:2 report that you can raise CFG without the model breaking down — less of\nthe \"SA3 crunch\" — improving prompt adherence and audio quality.\n\n**Suggested settings** (starting points; see the linked merge card for the original note):\n\n| Steps | `--guidance-scale` | Sampler |\n|---:|---:|---|\n| 8 | 3–5 | `pingpong` (default) |\n| 16 | 3 | `pingpong` or `euler` |\n\nThe original note used 16 steps at CFG 3. Tested here: 8 steps at CFG 1.0 and CFG 5.0 both\nproduce valid, finite audio without clipping. Quality is subjective — A/B it against the\nlossless build on your own prompts.\n\n## What's inside each file\n\n<!-- svg:architecture -->\n<div>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 372\" width=\"100%\" role=\"img\" aria-label=\"GGUF contents: DiT transformer, autoencoder, T5Gemma text encoder, conditioner, embedded sidecars\">\n<defs>\n  <linearGradient id=\"arch-bg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#070B18\"/><stop offset=\"0.55\" stop-color=\"#0B1226\"/><stop offset=\"1\" stop-color=\"#0A0F1F\"/>\n  </linearGradient>\n  <pattern id=\"arch-grid\" width=\"40\" height=\"40\" patternUnits=\"userSpaceOnUse\">\n    <path d=\"M40 0H0V40\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.04\" stroke-width=\"1\"/>\n  </pattern>\n  <linearGradient id=\"arch-titleGrad\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n    <stop offset=\"0\" stop-color=\"#7DD3FC\"/><stop offset=\"0.5\" stop-color=\"#A78BFA\"/><stop offset=\"1\" stop-color=\"#F0ABFC\"/>\n  </linearGradient>\n  <linearGradient id=\"arch-gCyanH\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#22D3EE\"/><stop offset=\"1\" stop-color=\"#38BDF8\"/></linearGradient>\n  <linearGradient id=\"arch-gVioletH\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#A78BFA\"/><stop offset=\"1\" stop-color=\"#8B5CF6\"/></linearGradient>\n  <linearGradient id=\"arch-gPinkH\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#F9A8D4\"/><stop offset=\"1\" stop-color=\"#F472B6\"/></linearGradient>\n  <linearGradient id=\"arch-gAmberH\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#FDE68A\"/><stop offset=\"1\" stop-color=\"#F59E0B\"/></linearGradient>\n  <linearGradient id=\"arch-barGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#A78BFA\"/><stop offset=\"0.5\" stop-color=\"#818CF8\"/><stop offset=\"1\" stop-color=\"#22D3EE\"/>\n  </linearGradient>\n  <radialGradient id=\"arch-glowCyan\" gradientUnits=\"userSpaceOnUse\" cx=\"200\" cy=\"70\" r=\"300\"><stop offset=\"0\" stop-color=\"#22D3EE\" stop-opacity=\"0.32\"/><stop offset=\"1\" stop-color=\"#22D3EE\" stop-opacity=\"0\"/></radialGradient>\n  <radialGradient id=\"arch-glowViolet\" gradientUnits=\"userSpaceOnUse\" cx=\"900\" cy=\"330\" r=\"340\"><stop offset=\"0\" stop-color=\"#8B5CF6\" stop-opacity=\"0.38\"/><stop offset=\"1\" stop-color=\"#8B5CF6\" stop-opacity=\"0\"/></radialGradient>\n  <radialGradient id=\"arch-glowPink\" gradientUnits=\"userSpaceOnUse\" cx=\"1120\" cy=\"90\" r=\"260\"><stop offset=\"0\" stop-color=\"#F472B6\" stop-opacity=\"0.26\"/><stop offset=\"1\" stop-color=\"#F472B6\" stop-opacity=\"0\"/></radialGradient>\n</defs>\n<rect x=\"0\" y=\"0\" width=\"1200\" height=\"372\" rx=\"28\" fill=\"url(#arch-bg)\"/>\n<rect x=\"0\" y=\"0\" width=\"1200\" height=\"372\" rx=\"28\" fill=\"url(#arch-grid)\"/>\n<rect x=\"0\" y=\"0\" width=\"1200\" height=\"372\" rx=\"28\" fill=\"url(#arch-glowCyan)\" opacity=\"0.45\"/>\n<rect x=\"0\" y=\"0\" width=\"1200\" height=\"372\" rx=\"28\" fill=\"url(#arch-glowViolet)\" opacity=\"0.5\"/>\n<rect x=\"0\" y=\"0\" width=\"1200\" height=\"372\" rx=\"28\" fill=\"url(#arch-glowPink)\" opacity=\"0.35\"/>\n<rect x=\"0.75\" y=\"0.75\" width=\"1198.5\" height=\"370.5\" rx=\"28\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.10\" stroke-width=\"1.5\"/>\n<text x=\"48\" y=\"46\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#7DD3FC\" letter-spacing=\"2.4\">WHAT&#x27;S INSIDE ONE GGUF</text>\n<text x=\"1152\" y=\"46\" font-family=\"'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace\" font-size=\"12.5\" font-weight=\"400\" fill=\"#7C8DB3\" text-anchor=\"end\">GGUF v3 · general.architecture = audiocpp · audiocpp.weight_type = orig</text>\n<path d=\"M62.00 72.00H660.47V100.00H62.00A14 14 0 0 1 48.00 86.00V86.00A14 14 0 0 1 62.00 72.00Z\" fill=\"url(#arch-gCyanH)\"/>\n<text x=\"354.23640207572555\" y=\"90.5\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"13.5\" font-weight=\"800\" fill=\"#06121F\" text-anchor=\"middle\">DiT Transformer · 55.5 %</text>\n<path d=\"M660.47 72.00H1022.14V100.00H660.47V72.00Z\" fill=\"url(#arch-gVioletH)\"/>\n<text x=\"841.3077070920623\" y=\"90.5\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"13.5\" font-weight=\"800\" fill=\"#0B0F1F\" text-anchor=\"middle\">VAE · 32.8 %</text>\n<path d=\"M1022.14 72.00H1147.65V100.00H1022.14V72.00Z\" fill=\"url(#arch-gPinkH)\"/>\n<text x=\"1084.8964059196617\" y=\"90.5\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"13.5\" font-weight=\"800\" fill=\"#0B0F1F\" text-anchor=\"middle\">T5 · 11.4 %</text>\n<path d=\"M1147.65 72.00H1138.00A14 14 0 0 1 1152.00 86.00V86.00A14 14 0 0 1 1138.00 100.00H1147.65V72.00Z\" fill=\"url(#arch-gAmberH)\"/>\n<rect x=\"48\" y=\"124\" width=\"264\" height=\"132\" rx=\"18\" fill=\"#0F1730\" fill-opacity=\"0.82\" stroke=\"#FFFFFF\" stroke-opacity=\"0.08\" stroke-width=\"1.2\"/>\n<circle cx=\"72\" cy=\"153\" r=\"6\" fill=\"#22D3EE\"/>\n<text x=\"88\" y=\"159\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"16.5\" font-weight=\"700\" fill=\"#F4F7FF\">DiT Transformer</text>\n<text x=\"72\" y=\"192\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"13\" font-weight=\"400\" fill=\"#A9B8D9\">512 tensors · 1.443 B params</text>\n<text x=\"72\" y=\"216\" font-family=\"'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace\" font-size=\"13\" font-weight=\"600\" fill=\"#7DD3FC\">F32 · 5.773 GB</text>\n<text x=\"72\" y=\"239\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"12.5\" font-weight=\"400\" fill=\"#7C8DB3\">diffusion backbone</text>\n<rect x=\"328\" y=\"124\" width=\"264\" height=\"132\" rx=\"18\" fill=\"#0F1730\" fill-opacity=\"0.82\" stroke=\"#FFFFFF\" stroke-opacity=\"0.08\" stroke-width=\"1.2\"/>\n<circle cx=\"352\" cy=\"153\" r=\"6\" fill=\"#8B5CF6\"/>\n<text x=\"368\" y=\"159\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"16.5\" font-weight=\"700\" fill=\"#F4F7FF\">Autoencoder (VAE)</text>\n<text x=\"352\" y=\"192\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"13\" font-weight=\"400\" fill=\"#A9B8D9\">471 tensors · 852.1 M params</text>\n<text x=\"352\" y=\"216\" font-family=\"'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace\" font-size=\"13\" font-weight=\"600\" fill=\"#A78BFA\">F32 · 3.409 GB</text>\n<text x=\"352\" y=\"239\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"12.5\" font-weight=\"400\" fill=\"#7C8DB3\">semantic-acoustic codec</text>\n<rect x=\"608\" y=\"124\" width=\"264\" height=\"132\" rx=\"18\" fill=\"#0F1730\" fill-opacity=\"0.82\" stroke=\"#FFFFFF\" stroke-opacity=\"0.08\" stroke-width=\"1.2\"/>\n<circle cx=\"632\" cy=\"153\" r=\"6\" fill=\"#F472B6\"/>\n<text x=\"648\" y=\"159\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"16.5\" font-weight=\"700\" fill=\"#F4F7FF\">T5Gemma-b-b-ul2</text>\n<text x=\"632\" y=\"192\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"13\" font-weight=\"400\" fill=\"#A9B8D9\">340 tensors · 591.5 M params</text>\n<text x=\"632\" y=\"216\" font-family=\"'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace\" font-size=\"13\" font-weight=\"600\" fill=\"#F0ABFC\">BF16 · 1.183 GB</text>\n<text x=\"632\" y=\"239\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"12.5\" font-weight=\"400\" fill=\"#7C8DB3\">text encoder</text>\n<rect x=\"888\" y=\"124\" width=\"264\" height=\"132\" rx=\"18\" fill=\"#0F1730\" fill-opacity=\"0.82\" stroke=\"#FFFFFF\" stroke-opacity=\"0.08\" stroke-width=\"1.2\"/>\n<circle cx=\"912\" cy=\"153\" r=\"6\" fill=\"#FBBF24\"/>\n<text x=\"928\" y=\"159\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"16.5\" font-weight=\"700\" fill=\"#F4F7FF\">Conditioner + convs</text>\n<text x=\"912\" y=\"192\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"13\" font-weight=\"400\" fill=\"#A9B8D9\">13 tensors · 10.2 M params</text>\n<text x=\"912\" y=\"216\" font-family=\"'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace\" font-size=\"13\" font-weight=\"600\" fill=\"#FCD34D\">F32 · 0.041 GB</text>\n<text x=\"912\" y=\"239\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"12.5\" font-weight=\"400\" fill=\"#7C8DB3\">prompt + timing embed</text>\n<rect x=\"48\" y=\"280\" width=\"1104\" height=\"56\" rx=\"18\" fill=\"#0D1530\" fill-opacity=\"0.82\" stroke=\"#FFFFFF\" stroke-opacity=\"0.08\" stroke-width=\"1.2\"/>\n<text x=\"72\" y=\"314\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"13.5\" font-weight=\"400\" fill=\"#A9B8D9\">embedded sidecars · model_config.json · t5gemma tokenizer + config · licenses · thumbnail</text>\n<text x=\"1128\" y=\"314\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"14.5\" font-weight=\"700\" fill=\"#F4F7FF\" text-anchor=\"end\">1336 tensors · 2.897 B params · 10.45 GB</text>\n</svg>\n</div>\n<!-- /svg:architecture -->\n\n| Component | Tensors | Params | Dtype | Size |\n|---|---:|---:|---|---:|\n| DiT transformer (`model.model.transformer.*`) | 512 | 1.443 B | F32 | 5.773 GB |\n| DiT conv/embedders (`model.model.*`) | 10 | 10.0 M | F32 | 0.040 GB |\n| Semantic-acoustic autoencoder / VAE (`pretransform.*`) | 471 | 852.1 M | F32 | 3.409 GB |\n| Conditioner (`conditioner.*`) | 3 | 0.2 M | F32 | 0.001 GB |\n| T5Gemma-b-b-ul2 text encoder (`t5_weights/*`) | 340 | 591.5 M | BF16 | 1.183 GB |\n| **Total** | **1336** | **2.897 B** | | **10.405 GB** + 40.4 MB header |\n\nGGUF v3, `general.architecture = audiocpp`, `audiocpp.model_spec.family = stable_audio`,\n`audiocpp.weight_type = orig`. Embedded sidecars (15, identical to the official audio.cpp build):\n`model_config.json`, the full `t5gemma-b-b-ul2` tokenizer/config set, README, licenses, thumbnail.\n\n## Usage with audio.cpp\n\n<!-- svg:workflow -->\n<div>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 284\" width=\"100%\" role=\"img\" aria-label=\"Workflow: text prompt to single GGUF to audio.cpp to WAV output\">\n<defs>\n  <linearGradient id=\"wf-bg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#070B18\"/><stop offset=\"0.55\" stop-color=\"#0B1226\"/><stop offset=\"1\" stop-color=\"#0A0F1F\"/>\n  </linearGradient>\n  <pattern id=\"wf-grid\" width=\"40\" height=\"40\" patternUnits=\"userSpaceOnUse\">\n    <path d=\"M40 0H0V40\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.04\" stroke-width=\"1\"/>\n  </pattern>\n  <linearGradient id=\"wf-titleGrad\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n    <stop offset=\"0\" stop-color=\"#7DD3FC\"/><stop offset=\"0.5\" stop-color=\"#A78BFA\"/><stop offset=\"1\" stop-color=\"#F0ABFC\"/>\n  </linearGradient>\n  <linearGradient id=\"wf-gCyanH\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#22D3EE\"/><stop offset=\"1\" stop-color=\"#38BDF8\"/></linearGradient>\n  <linearGradient id=\"wf-gVioletH\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#A78BFA\"/><stop offset=\"1\" stop-color=\"#8B5CF6\"/></linearGradient>\n  <linearGradient id=\"wf-gPinkH\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#F9A8D4\"/><stop offset=\"1\" stop-color=\"#F472B6\"/></linearGradient>\n  <linearGradient id=\"wf-gAmberH\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#FDE68A\"/><stop offset=\"1\" stop-color=\"#F59E0B\"/></linearGradient>\n  <linearGradient id=\"wf-barGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n    <stop offset=\"0\" stop-color=\"#A78BFA\"/><stop offset=\"0.5\" stop-color=\"#818CF8\"/><stop offset=\"1\" stop-color=\"#22D3EE\"/>\n  </linearGradient>\n  <radialGradient id=\"wf-glowCyan\" gradientUnits=\"userSpaceOnUse\" cx=\"160\" cy=\"60\" r=\"280\"><stop offset=\"0\" stop-color=\"#22D3EE\" stop-opacity=\"0.32\"/><stop offset=\"1\" stop-color=\"#22D3EE\" stop-opacity=\"0\"/></radialGradient>\n  <radialGradient id=\"wf-glowViolet\" gradientUnits=\"userSpaceOnUse\" cx=\"1040\" cy=\"260\" r=\"320\"><stop offset=\"0\" stop-color=\"#8B5CF6\" stop-opacity=\"0.38\"/><stop offset=\"1\" stop-color=\"#8B5CF6\" stop-opacity=\"0\"/></radialGradient>\n</defs>\n<rect x=\"0\" y=\"0\" width=\"1200\" height=\"284\" rx=\"28\" fill=\"url(#wf-bg)\"/>\n<rect x=\"0\" y=\"0\" width=\"1200\" height=\"284\" rx=\"28\" fill=\"url(#wf-grid)\"/>\n<rect x=\"0\" y=\"0\" width=\"1200\" height=\"284\" rx=\"28\" fill=\"url(#wf-glowCyan)\" opacity=\"0.45\"/>\n<rect x=\"0\" y=\"0\" width=\"1200\" height=\"284\" rx=\"28\" fill=\"url(#wf-glowViolet)\" opacity=\"0.55\"/>\n<rect x=\"0.75\" y=\"0.75\" width=\"1198.5\" height=\"282.5\" rx=\"28\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\"0.10\" stroke-width=\"1.5\"/>\n<text x=\"48\" y=\"46\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#7DD3FC\" letter-spacing=\"2.4\">RUN IT · audio.cpp</text>\n<text x=\"1152\" y=\"46\" font-family=\"'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace\" font-size=\"12.5\" font-weight=\"400\" fill=\"#7C8DB3\" text-anchor=\"end\">tested with audio.cpp 0.9.8 · CUDA · RTX 4070 Ti SUPER 16 GB</text>\n<rect x=\"48\" y=\"70\" width=\"246\" height=\"124\" rx=\"20\" fill=\"#0F1730\" fill-opacity=\"0.82\" stroke=\"#FFFFFF\" stroke-opacity=\"0.08\" stroke-width=\"1.2\"/>\n<rect x=\"68\" y=\"90\" width=\"40\" height=\"40\" rx=\"11\" fill=\"#22D3EE\" fill-opacity=\"0.14\" stroke=\"#22D3EE\" stroke-opacity=\"0.42\" stroke-width=\"1.2\"/>\n<path d=\"M81 105 l5 5 l-5 5\" fill=\"none\" stroke=\"#7DD3FC\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<path d=\"M87 116 h7\" stroke=\"#7DD3FC\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n<text x=\"68\" y=\"158\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"17.5\" font-weight=\"700\" fill=\"#F4F7FF\">Text prompt</text>\n<text x=\"68\" y=\"180\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"13\" font-weight=\"400\" fill=\"#A9B8D9\">English · BPM hints</text>\n<rect x=\"334\" y=\"70\" width=\"246\" height=\"124\" rx=\"20\" fill=\"#0F1730\" fill-opacity=\"0.82\" stroke=\"#FFFFFF\" stroke-opacity=\"0.08\" stroke-width=\"1.2\"/>\n<rect x=\"354\" y=\"90\" width=\"40\" height=\"40\" rx=\"11\" fill=\"#8B5CF6\" fill-opacity=\"0.14\" stroke=\"#8B5CF6\" stroke-opacity=\"0.42\" stroke-width=\"1.2\"/>\n<path d=\"M368 101 h8 l4 4 v14 h-12 z\" fill=\"none\" stroke=\"#A78BFA\" stroke-width=\"2\" stroke-linejoin=\"round\"/>\n<path d=\"M376 101 v4 h4\" fill=\"none\" stroke=\"#A78BFA\" stroke-width=\"2\" stroke-linejoin=\"round\"/>\n<text x=\"354\" y=\"158\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"17.5\" font-weight=\"700\" fill=\"#F4F7FF\">Single GGUF</text>\n<text x=\"354\" y=\"180\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"13\" font-weight=\"400\" fill=\"#A9B8D9\">10.45 GB · self-contained</text>\n<rect x=\"620\" y=\"70\" width=\"246\" height=\"124\" rx=\"20\" fill=\"#0F1730\" fill-opacity=\"0.82\" stroke=\"#FFFFFF\" stroke-opacity=\"0.08\" stroke-width=\"1.2\"/>\n<rect x=\"640\" y=\"90\" width=\"40\" height=\"40\" rx=\"11\" fill=\"#F472B6\" fill-opacity=\"0.14\" stroke=\"#F472B6\" stroke-opacity=\"0.42\" stroke-width=\"1.2\"/>\n<path d=\"M656 103 l11 7 l-11 7 z\" fill=\"#F0ABFC\"/>\n<text x=\"640\" y=\"158\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"17.5\" font-weight=\"700\" fill=\"#F4F7FF\">audio.cpp</text>\n<text x=\"640\" y=\"180\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"13\" font-weight=\"400\" fill=\"#A9B8D9\">CLI · server · WebUI</text>\n<rect x=\"906\" y=\"70\" width=\"246\" height=\"124\" rx=\"20\" fill=\"#0F1730\" fill-opacity=\"0.82\" stroke=\"#FFFFFF\" stroke-opacity=\"0.08\" stroke-width=\"1.2\"/>\n<rect x=\"926\" y=\"90\" width=\"40\" height=\"40\" rx=\"11\" fill=\"#FBBF24\" fill-opacity=\"0.14\" stroke=\"#FBBF24\" stroke-opacity=\"0.42\" stroke-width=\"1.2\"/>\n<rect x=\"937.0\" y=\"106.0\" width=\"2.6\" height=\"8\" rx=\"1.3\" fill=\"#FCD34D\"/>\n<rect x=\"941.2\" y=\"102.0\" width=\"2.6\" height=\"16\" rx=\"1.3\" fill=\"#FCD34D\"/>\n<rect x=\"945.4\" y=\"99.0\" width=\"2.6\" height=\"22\" rx=\"1.3\" fill=\"#FCD34D\"/>\n<rect x=\"949.6\" y=\"104.0\" width=\"2.6\" height=\"12\" rx=\"1.3\" fill=\"#FCD34D\"/>\n<rect x=\"953.8\" y=\"107.0\" width=\"2.6\" height=\"6\" rx=\"1.3\" fill=\"#FCD34D\"/>\n<text x=\"926\" y=\"158\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"17.5\" font-weight=\"700\" fill=\"#F4F7FF\">WAV output</text>\n<text x=\"926\" y=\"180\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"13\" font-weight=\"400\" fill=\"#A9B8D9\">44.1 kHz stereo</text>\n<line x1=\"299\" y1=\"132.0\" x2=\"324\" y2=\"132.0\" stroke=\"#7DD3FC\" stroke-width=\"2\" stroke-opacity=\"0.7\"/>\n<path d=\"M319 127.5 L328 132.0 L319 136.5\" fill=\"none\" stroke=\"#7DD3FC\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<line x1=\"585\" y1=\"132.0\" x2=\"610\" y2=\"132.0\" stroke=\"#7DD3FC\" stroke-width=\"2\" stroke-opacity=\"0.7\"/>\n<path d=\"M605 127.5 L614 132.0 L605 136.5\" fill=\"none\" stroke=\"#7DD3FC\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<line x1=\"871\" y1=\"132.0\" x2=\"896\" y2=\"132.0\" stroke=\"#7DD3FC\" stroke-width=\"2\" stroke-opacity=\"0.7\"/>\n<path d=\"M891 127.5 L900 132.0 L891 136.5\" fill=\"none\" stroke=\"#7DD3FC\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<rect x=\"48\" y=\"212\" width=\"1104\" height=\"44\" rx=\"14\" fill=\"#0D1530\" fill-opacity=\"0.82\" stroke=\"#FFFFFF\" stroke-opacity=\"0.08\" stroke-width=\"1.2\"/>\n<text x=\"600\" y=\"239.5\" font-family=\"Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif\" font-size=\"14\" font-weight=\"600\" fill=\"#C7D2EA\" text-anchor=\"middle\">8 steps  ·  CFG 1.0 (lossless) / 3–7 (merged)  ·  pingpong sampler  ·  ~4 s per 8 s clip</text>\n</svg>\n</div>\n<!-- /svg:workflow -->\n\nInstall [audio.cpp](https://github.com/0xShug0/audio.cpp) (see its README), then point `--model`\nat the GGUF file:\n\n```bash\n# Lossless original\naudiocpp_cli --task gen --family stable_audio \\\n  --model stable-audio-3-medium-orig.gguf --backend cuda \\\n  --text \"warm lo-fi piano loop, soft vinyl crackle, 80 bpm\" \\\n  --duration-seconds 8 --num-inference-steps 8 --guidance-scale 1.0 --seed 1234 \\\n  --out orig.wav\n\n# Merged — raise CFG for stronger prompt adherence\naudiocpp_cli --task gen --family stable_audio \\\n  --model stable-audio-3-medium-merged.gguf --backend cuda \\\n  --text \"warm lo-fi piano loop, soft vinyl crackle, 80 bpm\" \\\n  --duration-seconds 8 --num-inference-steps 8 --guidance-scale 5.0 --seed 1234 \\\n  --out merged.wav\n```\n\nUseful options:\n\n| Option | Notes |\n|---|---|\n| `--duration-seconds` | Target length in seconds (default 120). |\n| `--num-inference-steps` | Diffusion steps (default 8). |\n| `--guidance-scale` | Default 1.0; use 3–7 with the merged model. |\n| `--seed` | Fixed seed for reproducible output. |\n| `--request-option sampler_mode=euler` | Alternative sampler (`pingpong` is the default). |\n| `--request-option negative_prompt=\"...\"` | Negative prompt (mainly useful when CFG > 1). |\n| `--session-option stable_audio.mem_saver=true` | Release graph state between phases — lower VRAM. |\n| `--session-option stable_audio.weight_type=f16` | Store weights as F16 at load if VRAM is tight. |\n\nInspect a file with `audiocpp_gguf --inspect stable-audio-3-medium-orig.gguf`.\n\n### WebUI / server\n\nThese files are not in the built-in audio.cpp model catalogue, so register them in a server\nconfig and start the server with `audiocpp_server --config server.json`:\n\n```json\n{\n  \"host\": \"127.0.0.1\", \"port\": 8080, \"backend\": \"cuda\",\n  \"ui\": true, \"ui_management\": true, \"lazy_load\": true,\n  \"models\": [\n    {\n      \"id\": \"stable-audio-medium-orig\",\n      \"family\": \"stable_audio\",\n      \"path\": \"C:\\\\models\\\\stable-audio-3-medium-orig.gguf\",\n      \"task\": \"gen\", \"mode\": \"offline\",\n      \"session_options\": { \"stable_audio.mem_saver\": \"true\" }\n    },\n    {\n      \"id\": \"stable-audio-medium-merged\",\n      \"family\": \"stable_audio\",\n      \"path\": \"C:\\\\models\\\\stable-audio-3-medium-merged.gguf\",\n      \"task\": \"gen\", \"mode\": \"offline\",\n      \"session_options\": { \"stable_audio.mem_saver\": \"true\" }\n    }\n  ]\n}\n```\n\n## Performance\n\nMeasured with audio.cpp 0.9.8 on an RTX 4070 Ti SUPER (16 GB), CUDA backend, 8-second clip,\n8 steps: about 3.8–4.0 s per clip (RTF ≈ 0.48), peak footprint ≈ 11.2 GB. Both files behave the\nsame. For smaller VRAM budgets use the official F16 or Q8 packages from\n[audio-cpp/audio.cpp-gguf](https://huggingface.co/audio-cpp/audio.cpp-gguf).\n\n## How they were built and verified\n\n```\n# lossless original\naudiocpp_gguf --input model_weights=stable_audio_3_medium.safetensors \\\n              --input t5_weights=t5gemma-b-b-ul2.safetensors \\\n              --output stable-audio-3-medium-orig.gguf \\\n              --type orig --family stable_audio --root <model_root>\n\n# merged: merge in float32 first, then the same conversion\npython merge_models.py      # (1 * base + 2 * medium) / 3, tensor by tensor\naudiocpp_gguf --input model_weights=stable_audio_3_medium_merged.safetensors ... --type orig\n```\n\n`--type orig` stores every tensor in its source dtype — no quantization.\n\n- **Lossless:** all 1336 tensors (10.405 GB) compared byte-for-byte against the source safetensors — 0 mismatches.\n- **Merged:** every tensor equals `(base + 2 × post-trained) / 3` bit-exactly in float32; all 1336 tensors byte-exact against the merged safetensors.\n- **Structure:** tensor names, order, dims and the 15 embedded sidecars are identical to the official `stable-audio-3-medium-f16.gguf`.\n- **Generation:** `audiocpp_cli` loads and generates from both files (tested at CFG 1.0 and 5.0).\n\n## Limitations\n\n- English prompts only; inherits all limitations and biases of Stable Audio 3 Medium.\n- The merged model is a community-style weight merge. The recipe is not from Stability AI and\n  has not been formally benchmarked; treat the CFG range as a starting point.\n- audio.cpp only — for `stable-audio-3`, `stable-audio-tools` or ComfyUI use the original safetensors.\n- Lossless precision needs ~11 GB of VRAM; use the F16/Q8 builds or `stable_audio.weight_type=f16` on smaller GPUs.\n\n## License\n\n- Weights and derivatives: [Stability AI Community License](LICENSE.md) — free for research and\n  for commercial use below USD 1M annual revenue; above that, contact\n  [Stability AI](https://stability.ai/license). Commercial use: register at\n  [stability.ai/community-license](https://stability.ai/community-license).\n- Text encoder (T5Gemma-b-b-ul2): [Gemma Terms of Use](LICENSE_GEMMA.md).\n- Attribution notice and modification statement: [NOTICE](NOTICE).\n- Weights © Stability AI Ltd. Powered by Stability AI.\n\n## References\n\n- Paper: [Stable Audio 3 (arXiv:2605.17991)](https://arxiv.org/abs/2605.17991)\n- [stabilityai/stable-audio-3-medium](https://huggingface.co/stabilityai/stable-audio-3-medium) · [stabilityai/stable-audio-3-medium-base](https://huggingface.co/stabilityai/stable-audio-3-medium-base)\n- [audio.cpp](https://github.com/0xShug0/audio.cpp) · [GGUF guide](https://github.com/0xShug0/audio.cpp/blob/main/docs/gguf.md) · [Stable Audio docs](https://github.com/0xShug0/audio.cpp/blob/main/docs/models/stable_audio.md) · [audio.cpp GGUF collection](https://huggingface.co/audio-cpp/audio.cpp-gguf)\n",
+      "arxiv_ids": [
+        "2605.17991"
+      ],
+      "datasets": [],
+      "base_models": [
+        "stabilityai/stable-audio-3-medium",
+        "stabilityai/stable-audio-3-medium-base"
+      ],
+      "variants": [],
+      "score": 44,
+      "topic_scores": {
+        "generative_music_audio": 41
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-music, text to music, audio generation",
+        "model card links an arXiv paper",
+        "declares license other"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "skipday/YuE2-3B-GGUF",
+      "author": "skipday",
+      "created_at": "2026-12-21",
+      "last_modified": "2026-12-21",
+      "pipeline_tag": "text-to-audio",
+      "tags": [
+        "gguf",
+        "text-to-music",
+        "music-generation",
+        "audio",
+        "yue2",
+        "llama.cpp",
+        "android",
+        "hexagon",
+        "vulkan",
+        "quantized",
+        "text-to-audio",
+        "arxiv:2609.33757",
+        "arxiv:2503.08638",
+        "base_model:m-a-p/YuE2-3B",
+        "base_model:quantized:m-a-p/YuE2-3B",
+        "license:cc-by-nc-4.0",
+        "endpoints_compatible",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "cc-by-nc-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/skipday/YuE2-3B-GGUF",
+      "card_text": "---\nlicense: cc-by-nc-4.0\nbase_model:\n  - m-a-p/YuE2-3B\n  - m-a-p/YuE2-Vae\nbase_model_relation: quantized\ntags:\n  - text-to-music\n  - music-generation\n  - audio\n  - yue2\n  - gguf\n  - llama.cpp\n  - android\n  - hexagon\n  - vulkan\n  - quantized\npipeline_tag: text-to-audio\n---\n\n# YuE2-3B GGUF (Android NPU / GPU / CPU)\n\nQuantized GGUF conversion of the pure base **[m-a-p/YuE2-3B](https://huggingface.co/m-a-p/YuE2-3B)** and **[m-a-p/YuE2-Vae](https://huggingface.co/m-a-p/YuE2-Vae)** models (`yue2_3b_bf16.safetensors`, no LoRA merged), split into modular components for sequential low-RAM on-device inference via **GGML / llama.cpp** across:\n\n- **Qualcomm Hexagon NPU** (`ggml-hexagon 2.0`: `htp-v73`, `htp-v75`, `htp-v79`, `htp-v81`) — runs **AR, Cond KV, NAR, and Audio VAE 100% on NPU (`splits = 1`)**\n- **Android GPU** (`ggml-vulkan`: Adreno, Mali, Immortalis, Xclipse, PowerVR)\n- **Universal ARM64 CPU** (`ggml-cpu`: NEON + FP16 + dotprod)\n\nCompanion Android app: **[skipday-io/yue2-npu-android](https://github.com/skipday-io/yue2-npu-android)** (`io.skipday.yue2`, built against [`skipday-io/llama.cpp`](https://github.com/skipday-io/llama.cpp) branch `yue2-htp-sin`).\n\n> **License & Attribution (`CC BY-NC 4.0`):**\n> Derived from **YuE2** — **[YuE2-3B](https://huggingface.co/m-a-p/YuE2-3B)** and **[YuE2-Vae](https://huggingface.co/m-a-p/YuE2-Vae)** by Multimodal Art Projection (m-a-p) — licensed under **[Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/)**.\n> **Modifications made:** converted from BF16 `safetensors` into modular GGUF files (AR, NAR, and `weight_norm`/`SnakeBeta` pre-folded F16 Audio Oobleck VAE), and quantized into `Q4_0`, `Q4_K_M`, `Q5_K_M`, `Q6_K`, and `Q8_0` tiers.\n> Verbatim upstream [`LICENSE`](LICENSE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) are included in this repository. **Non-commercial use only** unless licensed separately by M-A-P.\n\n---\n\n## Files & Quantization Tiers\n\nEvery tier pairs an AR semantic/ABC transformer (`qwen3` architecture, `output.weight` kept at `Q6_K` on 4/5-bit tiers to protect the 32,768 audio codec tokens) with a matching NAR flow-matching acoustic DiT (`yue2_nar`, keeping norms, biases, `vae2llm`, `llm2vae`, `time_embedder`, and `latent_pos_embed` in F16/F32) and the shared FP16 Audio Oobleck VAE decoder (`yue2-vae-f16.gguf`, `weight_norm` and `SnakeBeta` pre-folded).\n\n| Tier | AR File | AR Size | NAR File | NAR Size | Shared VAE | Total | Recommended RAM |\n| :--- | :--- | ---: | :--- | ---: | ---: | ---: | ---: |\n| **Q4_0** | `yue2-ar-q4_0.gguf` | 1.24 GiB | `yue2-nar-q4_0.gguf` | 862 MiB | `yue2-vae-f16.gguf` (127 MiB) | **2.20 GiB** | 6 GB+ |\n| **Q4_K_M** | `yue2-ar-q4_k_m.gguf` | 1.28 GiB | `yue2-nar-q4_k_m.gguf` | 913 MiB | `yue2-vae-f16.gguf` (127 MiB) | **2.30 GiB** | 8 GB+ |\n| **Q5_K_M** | `yue2-ar-q5_k_m.gguf` | 1.47 GiB | `yue2-nar-q5_k_m.gguf` | 1.03 GiB | `yue2-vae-f16.gguf` (127 MiB) | **2.62 GiB** | 8 GB+ |\n| **Q6_K** | `yue2-ar-q6_k.gguf` | 1.66 GiB | `yue2-nar-q6_k.gguf` | 1.18 GiB | `yue2-vae-f16.gguf` (127 MiB) | **2.97 GiB** | 12 GB+ |\n| **Q8_0** | `yue2-ar-q8_0.gguf` | 2.15 GiB | `yue2-nar-q8_0.gguf` | 1.50 GiB | `yue2-vae-f16.gguf` (127 MiB) | **3.78 GiB** | 12 GB+ |\n\n*Peak runtime RAM stays lower than the total disk size because the engine loads and unloads **AR → NAR → VAE** sequentially.*\n\nChecksums for all 11 GGUF files are listed in [`SHA256SUMS.txt`](SHA256SUMS.txt).\n\n---\n\n## How to Use in YuE2 Android\n\n1. **In-app download (easiest):** Open the **Models** tab in **YuE2** and tap **Download** on your preferred tier. When All Files Access is granted, files are saved directly into `Download/skipday_yue2/` (otherwise app external storage).\n2. **Manual sideload:** Download these 3 files for your chosen tier:\n   - `yue2-vae-f16.gguf` (shared by all tiers)\n   - `yue2-ar-<tier>.gguf` (e.g. `yue2-ar-q4_k_m.gguf`)\n   - `yue2-nar-<tier>.gguf` (e.g. `yue2-nar-q4_k_m.gguf`)\n\n   Place all 3 files in **`/sdcard/Download/skipday_yue2/`** (or `/sdcard/Android/data/io.skipday.yue2/files/models/`) and tap **Refresh** in the **Models** tab. You can also mix and match AR and NAR tiers (e.g. `yue2-ar-q4_k_m.gguf` + `yue2-nar-q6_k.gguf`).\n\n---\n\n## On-Device Benchmarks (Samsung Galaxy S24 Ultra `SM-S928B` — Snapdragon 8 Gen 3)\n\nMeasured on-device (`--cot off --steps 16 --sampler euler --cfg 1.0`):\n\n| Tier | Backend | Song Len | AR Speed | Cond KV | NAR (16 steps) | VAE (48 kHz) | Total | Peak RSS |\n| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| **`Q4_K_M`** | **100% Hexagon NPU (`ggml-hexagon 2.0`, CLI)** | 30s | **29.15 tok/s** (25.73s) | 3.45s | **4.56s** | **4.08s** | **47.60s** | **1076 MiB** |\n| **`Q4_K_M`** | **100% Hexagon NPU (`ggml-hexagon 1.x`, app)** | 30s | 24.7 tok/s (30.36s) | 1.79s | 8.63s | 5.14s | **50.71s** | 1284 MiB |\n| `Q4_K_M` | Hexagon NPU AR/NAR + Vulkan VAE (prev) | 30s | 24.9 tok/s (30.11s) | 1.83s | 8.89s | 57.40s | 104.28s | 1288 MiB |\n| `Q4_0` | ARM64 CPU only | 10s | 8.89 tok/s (28.12s) | 5.98s | 120.42s | 24.02s | 181.48s | 2409 MiB |\n\n*Every stage on Hexagon NPU (`HTP0` v75, `hvx 4`, `hmx 1`, `vtcm 8 MB`, `power mode: burst`) runs at **`splits = 1`** with zero CPU fallbacks and zero GPU stalls.*\n\n---\n\n## Numerical Parity vs PyTorch BF16 (F16 Reference)\n\nVerified against ComfyUI's reference YuE2 BF16 implementation on CUDA:\n\n| Stage | Cosine Sim | SNR | Max Abs Diff |\n| :--- | ---: | ---: | ---: |\n| AR logits (codec slice) | `0.999909` | 37.40 dB | 0.08323 |\n| AR logits (full vocab) | `0.999997` | 47.82 dB | 0.10022 |\n| AR conditioning KV (L0 Key) | `0.999996` | 50.51 dB | 0.03906 |\n| AR conditioning KV (L0 Value) | `0.999999` | 55.63 dB | 0.02344 |\n| NAR velocity (`t = 0.5`) | `0.999869` | 35.79 dB | 0.05522 |\n| Audio Oobleck VAE decoder | `1.000000` | 66.45 dB | 0.00085 |\n\n## Quantized Tier Benchmarks vs F16 (Desktop RTX 4080 Super)\n\n15s stereo 48 kHz test generation (`--cot off --steps 16 --sampler euler --seed 42`):\n\n| Tier | Total Size | AR cos (full) | AR cos (codec) | NAR cos (`t=0.5`) | NAR SNR | WAV RMS | Peak | Clip % |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| **Q4_0** | 2.20 GiB | `0.99981` | `0.98815` | `0.98564` | 15.31 dB | -19.09 dBFS | 0.918 | 0.0% |\n| **Q4_K_M** | 2.30 GiB | `0.99992` | `0.99571` | `0.99181` | 17.76 dB | -16.89 dBFS | 0.841 | 0.0% |\n| **Q5_K_M** | 2.62 GiB | `0.99996` | `0.99798` | `0.99754` | 22.92 dB | -16.95 dBFS | 0.777 | 0.0% |\n| **Q6_K** | 2.97 GiB | `0.99999` | `0.99936` | `0.99929` | 28.44 dB | -17.85 dBFS | 0.701 | 0.0% |\n| **Q8_0** | 3.78 GiB | `1.00000` | `0.99985` | `0.99973` | 32.66 dB | -17.00 dBFS | 0.870 | 0.0% |\n\n---\n\n## Citation\n\nPlease cite the original **YuE2** and **YuE** papers:\n\n```bibtex\n@article{yuan2026yue2,\n  title = {{YuE2}: Unifying Symbolic and Audio Music Generation at Frontier Quality},\n  author = {Yuan, Ruibin and Pan, Jiahao and Jiang, Junyan and Wu, Zhiyue and Zhou, Ziya and Sun, Jiankai and Li, Yizhi and Zhang, Ge and Gu, Yicheng and Tian, Zeyue and Dai, Junyu and Lin, Hanfeng and Li, Kai and Wu, Shangda and Liu, Xuanjie and Wang, Jiaming and Liu, Zihan and Wang, Yue and Ma, Yinghao and Yin, Hanzhi and Chen, Kangrui and Zhang, Xinyue and Ma, Ziyang and Liao, Mengqi and Zhao, Hejia and Huang, Guowei and Yan, Chao and Ke, Lei and Yu, Jianwei and Liu, Bei and Guo, Joe and Xue, Liumeng and Xia, Gus and Xue, Wei and Guo, Yike},\n  journal = {arXiv preprint arXiv:2609.33757},\n  year = {2026},\n  eprint = {2609.33757},\n  archivePrefix = {arXiv},\n  primaryClass = {eess.AS},\n  url = {https://arxiv.org/abs/2609.33757}\n}\n\n@article{yuan2025yue,\n  title = {{YuE}: Scaling Open Foundation Models for Long-Form Music Generation},\n  author = {Yuan, Ruibin and Lin, Hanfeng and Guo, Shuyue and Zhang, Ge and Pan, Jiahao and Zang, Yongyi and Liu, Haohe and Liang, Yiming and Ma, Wenye and Du, Xingjian and Du, Xinrun and Ye, Zhen and Zheng, Tianyu and Jiang, Zhengxuan and Ma, Yinghao and Liu, Minghao and Tian, Zeyue and Zhou, Ziya and Xue, Liumeng and Qu, Xingwei and Li, Yizhi and Wu, Shangda and Shen, Tianhao and Ma, Ziyang and Zhan, Jun and Wang, Chunhui and Wang, Yatian and Chi, Xiaowei and Zhang, Xinyue and Yang, Zhenzhu and Wang, Xiangzhou and Liu, Shansong and Mei, Lingrui and Li, Peng and Wang, Junjie and Yu, Jianwei and Pang, Guojian and Li, Xu and Wang, Zihao and Zhou, Xiaohuan and Yu, Lijun and Benetos, Emmanouil and Chen, Yong and Lin, Chenghua and Chen, Xie and Xia, Gus and Zhang, Zhaoxiang and Zhang, Chao and Chen, Wenhu and Zhou, Xinyu and Qiu, Xipeng and Dannenberg, Roger and Liu, Jiaheng and Yang, Jian and Huang, Wenhao and Xue, Wei and Tan, Xu and Guo, Yike},\n  journal = {arXiv preprint arXiv:2503.08638},\n  year = {2025},\n  eprint = {2503.08638},\n  archivePrefix = {arXiv},\n  primaryClass = {eess.AS},\n  url = {https://arxiv.org/abs/2503.08638}\n}\n```\n",
+      "arxiv_ids": [
+        "2609.33757",
+        "2503.08638"
+      ],
+      "datasets": [],
+      "base_models": [
+        "m-a-p/YuE2-3B",
+        "m-a-p/YuE2-Vae"
+      ],
+      "variants": [],
+      "score": 44,
+      "topic_scores": {
+        "generative_music_audio": 41
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-music, text to music, music generation",
+        "model card links an arXiv paper",
+        "declares license cc-by-nc-4.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "goldhub/YuE2-RS-FTW-4.6B_v2",
+      "author": "goldhub",
+      "created_at": "2026-12-13",
+      "last_modified": "2026-12-21",
+      "pipeline_tag": "text-to-audio",
+      "tags": [
+        "safetensors",
+        "gguf",
+        "yue2",
+        "audio",
+        "music",
+        "music-generation",
+        "song-generation",
+        "text-to-music",
+        "lyrics-to-song",
+        "yue",
+        "comfyui",
+        "local-ai",
+        "depth-upscaling",
+        "block-expansion",
+        "ruach-studio",
+        "suno-alternative",
+        "text-to-audio",
+        "custom_code",
+        "en",
+        "ru",
+        "uk",
+        "zh",
+        "ja",
+        "fr",
+        "it",
+        "el",
+        "pt",
+        "base_model:m-a-p/YuE2-3B",
+        "base_model:finetune:m-a-p/YuE2-3B",
+        "license:cc-by-nc-sa-4.0",
+        "region:us"
+      ],
+      "downloads": 16167,
+      "likes": 31,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "cc-by-nc-sa-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2",
+      "card_text": "---\nlicense: cc-by-nc-sa-4.0\nbase_model:\n- m-a-p/YuE2-3B\nbase_model_relation: finetune\npipeline_tag: text-to-audio\nlanguage:\n- en\n- ru\n- uk\n- zh\n- ja\n- fr\n- it\n- el\n- pt\ntags:\n- audio\n- music\n- music-generation\n- song-generation\n- text-to-music\n- lyrics-to-song\n- yue2\n- yue\n- gguf\n- comfyui\n- local-ai\n- depth-upscaling\n- block-expansion\n- ruach-studio\n- suno-alternative\n---\n\n# YuE2-RS-FTW-4.6B v2 · an open-source, local lyrics-to-song model: YuE2, grown deeper\n\n**v2 · 13 December 2026.** The same 38-layer, 4.64 B-parameter model as [v1](https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B), trained further and chosen by ear: the finalist of our training run P2.2 v2 (10 December 2026), picked over the twenty songs of the Ring. It is Ruach Studio's default model from 2.2.0.\n\n**▶ Try it in your browser, nothing to install: [YuE2-RS-FTW-4.6B Studio on Hugging Face Spaces](https://huggingface.co/spaces/goldhub/YuE2-RS-FTW-4.6B-Studio)** · [The Ring: 20 songs, 20 languages and styles](https://huggingface.co/spaces/goldhub/YuE2-RS-FTW-4.6B-Ring) · [Ruach Studio](https://github.com/igrbible/Ruach_Studio) (the app, local, open source) · [The decoders: x3 and the 256 chain](https://huggingface.co/goldhub/YuE2-VAE-RS-x3) · **[The paper of v2](paper/FTW-4.6B-v2-PAPER.md)** ([PDF](paper/FTW-4.6B-v2-PAPER.pdf), [on the model's page](https://ftw.ruachstudio.art/#the-paper2)) · [v1 and its paper](https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B)\n\n**v1 and v2 share every file name.** Tell them apart by SHA-256: [`SHA256SUMS`](SHA256SUMS) here, v1's in its own repository. A tool that reads `YuE2-RS-FTW-4.6B-Q8_0.gguf` reads either; Ruach Studio knows both by their sums and offers v2 to anyone who has v1.\n\n## What changed from v1\n\nv1 had a fault that listeners called sand: a hiss in the top octaves, loudest on drum hits and sibilants. v2 heals it in the sound tower and leaves the rest alone. The score tower is v1's, bit for bit, so the same seed writes the same song. The voice's top, 2.6 dB above our clean reference in v1, stands within 0.3 dB of it, about 95 % of what the new layers had learned is kept, and the 28 original layers of the sound tower are back almost exactly at m-a-p's. Some sand remains on some songs. How it was done, the four cures that failed and the limits of our listening are in [the paper](paper/FTW-4.6B-v2-PAPER.md).\n\n## Listen\n\nEvery song below was sung by this model from its lyrics and a style line, two seeds a song, nothing imported, nothing mixed after: only levelled to −14 LUFS for this page (true peak −1 dBTP, MP3 320k). 66 of the 72 takes are decoded by our 256 chain (U1 + D256), the rest by x3_v3.2; each is the decoder that sounded better for that take. 💎 and 🔥 are Viktor Zhuromskyy's marks.\n\n### Ruach Studio in twelve songs · English\n\nThe story of Ruach Studio in twelve styles, two arrangements each, the 💎 take first.\n\n| # | style | song | listen (the 💎 take first) | marks, decoder, length |\n|---|---|---|---|---|\n| 01 | Classical | Sing, Little Sand | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/promo/01-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/promo/01-2.mp3\"></audio> | 💎 chain, 3:10 · 🔥 chain, 2:23 |\n| 02 | Power ballad | Wind Inside the Stone | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/promo/02-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/promo/02-2.mp3\"></audio> | 💎 chain, 3:06 · 🔥 chain, 3:24 |\n| 03 | Rap | Heretic Weights | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/promo/03-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/promo/03-2.mp3\"></audio> | 💎 x3 v3.2, 2:45 · 🔥 chain, 3:26 |\n| 04 | Trance | Wind in the Wire | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/promo/04-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/promo/04-2.mp3\"></audio> | 💎 chain, 3:32 · 💎 chain, 3:41 |\n| 05 | Christian rock | Breath Into Dust | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/promo/05-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/promo/05-2.mp3\"></audio> | 💎 chain, 3:49 · 🔥 chain, 3:26 |\n| 06 | Jazz | Blue Silicon | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/promo/06-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/promo/06-2.mp3\"></audio> | 💎 chain, 2:45 · 🔥 chain, 2:38 |\n| 07 | Blues | Sand in My High End | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/promo/07-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/promo/07-2.mp3\"></audio> | 💎 chain, 4:04 · 🔥 chain, 4:01 |\n| 08 | Punk | Open the Cage | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/promo/08-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/promo/08-2.mp3\"></audio> | 💎 chain, 2:56 · 🔥 chain, 2:22 |\n| 09 | Hippie | Flower in the Machine | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/promo/09-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/promo/09-2.mp3\"></audio> | 💎 chain, 3:33 · 💎 chain, 3:44 |\n| 10 | Pop opera | The Wind Within | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/promo/10-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/promo/10-2.mp3\"></audio> | 💎 chain, 3:31 · 🔥 chain, 2:55 |\n| 11 | Musical | Teach the Sand to Sing | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/promo/11-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/promo/11-2.mp3\"></audio> | 💎 chain, 3:05 · 🔥 chain, 3:14 |\n| 12 | Shamanic | Spirit of the Stone | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/promo/12-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/promo/12-2.mp3\"></audio> | 🔥 chain, 3:17 · 🔥 chain, 4:30 |\n\n### The Ring · twenty songs\n\n| # | song | language | listen | marks, decoder, length |\n|---|---|---|---|---|\n| 01 | Rock ballad | ru | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/01-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/01-2.mp3\"></audio> | 💎🔥 chain, 2:48 · 🔥 chain, 2:45 |\n| 02 | Synth-pop | ru | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/02-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/02-2.mp3\"></audio> | 💎🔥 chain, 2:36 · 🔥 chain, 3:12 |\n| 03 | Folk-pop with a bandura | uk | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/03-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/03-2.mp3\"></audio> | 💎 chain, 2:22 · 🔥 chain, 2:24 |\n| 05 | Gospel | en-US | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/05-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/05-2.mp3\"></audio> | 💎🔥 chain, 2:12 · 🔥 chain, 2:05 |\n| 07 | Britpop, a British accent | en-UK | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/07-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/07-2.mp3\"></audio> | 💎🔥 chain, 2:50 · 🔥 chain, 3:05 |\n| 08 | Liquid drum and bass | en-UK | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/08-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/08-2.mp3\"></audio> | 💎🔥 chain, 3:02 · 💎🔥 chain, 2:08 |\n| 09 | Chicago drill | en | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/09-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/09-2.mp3\"></audio> | 💎🔥 chain, 1:36 · 🔥 chain, 1:24 |\n| 10 | Chicago blues | en | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/10-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/10-2.mp3\"></audio> | 💎🔥 chain, 2:35 · 💎🔥 chain, 3:31 |\n| 11 | Chanson, a waltz | fr | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/11-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/11-2.mp3\"></audio> | 💎🔥 chain, 1:32 · 🔥 chain, 1:34 |\n| 13 | Pop opera, a tenor | it | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/13-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/13-2.mp3\"></audio> | 💎🔥 chain, 3:33 · 💎🔥 chain, 2:18 |\n| 15 | Rebetiko, a bouzouki | el | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/15-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/15-2.mp3\"></audio> | 💎🔥 chain, 2:14 · 🔥 chain, 2:15 |\n| 17 | J-pop, an anime opening | ja | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/17-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/17-2.mp3\"></audio> | 💎🔥 chain, 1:57 · 💎🔥 chain, 2:14 |\n| 18 | City pop | ja | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/18-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/18-2.mp3\"></audio> | 💎🔥 chain, 3:31 · 💎🔥 chain, 2:59 |\n| 19 | Mandarin ballad | zh | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/19-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/19-2.mp3\"></audio> | 💎🔥 chain, 2:29 · 💎🔥 chain, 1:41 |\n| 20 | Chinese folk fusion | zh | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/20-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/20-2.mp3\"></audio> | 💎🔥 chain, 2:04 · 🔥 chain, 2:02 |\n| 21 | Fado | pt-PT | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/21-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/21-2.mp3\"></audio> | 💎🔥 chain, 1:55 · 🔥 chain, 1:36 |\n| 22 | Bossa nova | pt-BR | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/22-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/22-2.mp3\"></audio> | 💎🔥 chain, 1:34 · chain, 1:40 |\n| 23 | Samba | pt-BR | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/23-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/23-2.mp3\"></audio> | 💎 chain, 1:31 · 🔥 chain, 2:32 |\n| 24 | Duduk, our own field | ru | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/24-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/24-2.mp3\"></audio> | 💎 chain, 2:51 · 💎 chain, 3:14 |\n| 25 | Industrial metal | ru | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/25-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/ring/25-2.mp3\"></audio> | 💎🔥 x3 v3.2, 2:59 · 💎🔥 x3 v3.2, 3:08 |\n\n### The heavy four\n\n| # | song | language | listen | marks, decoder, length |\n|---|---|---|---|---|\n| 1 | Uplifting trance | ru | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/heavy/1-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/heavy/1-2.mp3\"></audio> | 💎🔥 chain, 3:02 · 🔥 chain, 3:22 |\n| 2 | Industrial metal | ru | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/heavy/2-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/heavy/2-2.mp3\"></audio> | 💎 x3 v3.2, 2:59 · 💎 x3 v3.2, 3:02 |\n| 3 | Tribal electro | ru | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/heavy/3-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/heavy/3-2.mp3\"></audio> | 💎 chain, 3:28 · 💎 chain, 2:51 |\n| 4 | Hardcore techno | ru | <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/heavy/4-1.mp3\"></audio> <audio controls preload=\"none\" src=\"https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2/resolve/main/heavy/4-2.mp3\"></audio> | 💎🔥 chain, 2:17 · 💎🔥 x3 v3.2, 2:15 |\n\n## The decoder: take the 256 chain\n\nThe model writes m-a-p's 64-channel latent; a decoder turns it into 48 kHz stereo, and every song passes through it. Our recommendation, by ear and by measure (all of it in [the x3 card](https://huggingface.co/goldhub/YuE2-VAE-RS-x3) and [`CHAIN.md`](https://huggingface.co/goldhub/YuE2-VAE-RS-x3/blob/main/VAE-RS/kit/CHAIN.md)):\n\n1. **The 256 chain, U1 v1 165K → D256 v1 60K**: stable, bright, the least frame hum in most styles. Ruach Studio's default on an NVIDIA card (PyTorch, about 6 GB).\n2. **x3_v2**: neutral and stable. Ruach Studio's default on the processor, and the one to take where a tool cannot run the chain.\n3. **x3_v3.1**: a strong sub-bass; the mids may distort.\n\nx3_v3.2 is not recommended in general: it shows the 150 Hz frame hum far more often than the chain. It is a decoder for the heaviest music, where its strong, bright sub-bass is the point: industrial metal and hardcore techno (the heavy four below). Heard on Adam Audio H200 headphones (32 Ω) through an M-Audio M-Track Plus at full volume, and checked in Ruach Studio's A/B comparator.\n\n## Tip of the week: let Auto-EQ make a version B\n\nRuach Studio 2.2.1 (20 December 2026) can equalize every new take for you. In the Musician, under the Style, turn on **Auto-EQ on denoise**: each new take then gets a second, equalized version under the same card, behind its **EQ** button, while version A stays exactly as the model sang it. The preset follows the word your style line ends on, so *christian rock*, *industrial metal* and *jazz ballad* each get their own curve. For a take you already have, open its menu and choose **EQ Transformation Preview…** to hear every preset on it and keep one as version B.\n\n## Our recommendations\n\n- **Quant**: Q8_0 on a card with 8 GB or more; Q6_K for a smaller card. On the processor, Ruach Studio keeps m-a-p's YuE2-3B Q5_K_M by design.\n- **Sampler**: Heun at 64 steps, Ruach Studio's default, sounds softest. It makes two model calls a step; on a CPU, Multistep · AB2 is the faster choice.\n- **Decoder**: the 256 chain on an NVIDIA card, x3_v2 elsewhere, as above. The chain's output is unclipped float: leave about −1 dB of headroom if you master.\n- **Prompt**: a short style line, the genre at its end (*male voice, driving drums, distorted guitars, christian rock*), and lyrics with English section tags (`[verse]`, `[chorus]`, `[bridge]`) whatever language they are sung in.\n- **LoRA**: train your own on this model in Ruach Studio's Trainer (Linux), and keep its weight low so it colours the song without drowning the words.\n- **Judge by ear**: two seeds a song at least, compared side by side; one listen on good headphones tells more than any single number.\n\n## Files\n\n| file | for | size |\n|---|---|---|\n| `YuE2-RS-FTW-4.6B-Q8_0.gguf` | Ruach Studio and other ggml engines (yue2.cpp); the default | 4.9 GB |\n| `YuE2-RS-FTW-4.6B-Q6_K.gguf` | the same, for a smaller card | 3.8 GB |\n| `YuE2-RS-FTW-4.6B-BF16.gguf` | the whole model for ggml | 9.2 GB |\n| `model.safetensors`, `config.json`, `modeling_yue2.py`, `qwen.tiktoken`, … | PyTorch and Transformers, m-a-p's layout (38 layers) | 9.3 GB |\n| `comfyui/yue2_rs_ftw_4.6b_bf16.safetensors`, `…_int8_convrot.safetensors` | ComfyUI's native YuE2 nodes, Comfy-Org's single-file layout, with `comfyui-yue2-depth-from-checkpoint.patch` | 9.8 and 5.0 GB |\n| `ring/`, `promo/`, `heavy/` | the songs above, with `manifest.json` (take, seeds, solver, decoder, marks) | |\n| `dictionary/` | the style words the model was taught (FTW vocabulary) | |\n| [`paper/`](paper) | the paper of v2, *Healing a grown model*, in English (Markdown, HTML, PDF) and in twelve more languages | |\n| [`patches/`](patches) | our two patches for yue2.cpp: guidance for the lyrics on its own, and a music cache sized to the song | |\n| [`INFERENCE.md`](INFERENCE.md), [`INTEGRATION.md`](INTEGRATION.md) | how to run it, for users and for programmers | |\n\n## Use\n\n- **Ruach Studio** (from 2.2.0; [2.2.1](https://github.com/igrbible/Ruach_Studio/releases/tag/v2.2.1) is the latest): the default model, fetched on first start; an update from 2.1.x offers v2 in place of v1.\n- **In the browser**: [the Space](https://huggingface.co/spaces/goldhub/YuE2-RS-FTW-4.6B-Studio), free GPU time on Hugging Face.\n- **Anything else**: [`INFERENCE.md`](INFERENCE.md) and [`INTEGRATION.md`](INTEGRATION.md). Pair it with the 256 chain or x3_v2, as above.\n\n## Authentic files only\n\nRuach Studio answers only for the files in this repository, exactly as they are here. Copies, re-uploads, merges and re-quantizations made by anyone else are not ours, even under our name: compare a file's SHA-256 with [`SHA256SUMS`](SHA256SUMS).\n\n## Licence\n\n**Weights: CC BY-NC-SA 4.0** ([`LICENSE`](LICENSE)), adapted from m-a-p's YuE2-3B ([`base/`](base) holds its licence and notices). **Your songs, if you make them as an individual: yes**: a musician, a content creator or a personal user may publish, sell and license the songs made with this model, as m-a-p allows individual creators for YuE2 in their [MODEL_LICENSE](https://github.com/multimodal-art-projection/YuE/blob/main/MODEL_LICENSE); LoRA adapters and merges built from them are left out of this permission.\n\n## Credits\n\nYuE2 and its VAE by [m-a-p](https://huggingface.co/m-a-p). Grown, trained and heard by Viktor Zhuromskyy with Claude at Ruach Studio.\n",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "m-a-p/YuE2-3B"
+      ],
+      "variants": [],
+      "score": 43,
+      "topic_scores": {
+        "generative_music_audio": 41
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-music, text to music, music generation",
+        "declares license cc-by-nc-sa-4.0",
+        "community likes 31"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "vanch007/MiniMax-Music3-MLX-8bit",
+      "author": "vanch007",
+      "created_at": "2026-08-13",
+      "last_modified": "2026-12-21",
+      "pipeline_tag": "text-to-audio",
+      "tags": [
+        "mlx",
+        "safetensors",
+        "apple-silicon",
+        "music-generation",
+        "text-to-music",
+        "minimax_music3",
+        "text-to-audio",
+        "base_model:MiniMaxAI/MiniMax-Music3",
+        "base_model:finetune:MiniMaxAI/MiniMax-Music3",
+        "license:other",
+        "region:us"
+      ],
+      "downloads": 133,
+      "likes": 3,
+      "trending_score": 0.0,
+      "library_name": "mlx",
+      "license": "other",
+      "gated": false,
+      "url": "https://huggingface.co/vanch007/MiniMax-Music3-MLX-8bit",
+      "card_text": "---\nlibrary_name: mlx\npipeline_tag: text-to-audio\nbase_model: MiniMaxAI/MiniMax-Music3\ntags:\n  - mlx\n  - apple-silicon\n  - music-generation\n  - text-to-music\n  - minimax_music3\nlicense: other\nlicense_name: minimax-music3-community-license\nlicense_link: LICENSE\n---\n\n# MiniMax Music 3 MLX 8-bit\n\nNative Apple MLX checkpoint for [MiniMaxAI/MiniMax-Music3](https://huggingface.co/MiniMaxAI/MiniMax-Music3), converted with selective affine 8-bit quantization and BF16 exceptions.\n\nRuntime source and installation instructions: [vanch007/mlx-minimax-music3](https://github.com/vanch007/mlx-minimax-music3).\n\n## Use\n\n```bash\npython -m pip install \"mlx-minimax-music3[server] @ git+https://github.com/vanch007/mlx-minimax-music3.git@v0.1.0\"\n\nmlx-minimax-music3 generate \\\n  --model vanch007/MiniMax-Music3-MLX-8bit \\\n  --prompt \"Warm acoustic pop with intimate female vocals and fingerpicked guitar.\" \\\n  --lyrics $'[verse]\\nMorning light across the sea\\n[chorus]\\nStay here and sing this song with me' \\\n  --duration 10 \\\n  --seed 7 \\\n  --steps 30 \\\n  --output song.wav\n```\n\nApple silicon and Metal are required. The production runtime does not use PyTorch.\n\n## Checkpoint\n\n- Weight size: 14,167,660,156 bytes (13.195 GiB)\n- Components: Qwen3 language model, RVQ depth decoder, condition encoder, flow transformer, stereo vocoder\n- Output: 44.1 kHz stereo waveform\n- Weight shards: 12\n- MLX tensors: 1,978\n- Quantization: affine 8-bit, group size 64\n\nQuantized modules:\n\n- Language-model attention and MLP matrices\n- RVQ depth-decoder attention and MLP matrices\n- Flow-transformer projections, attention, and feed-forward matrices\n\nBF16 modules and parameters:\n\n- Token, codebook, and positional embeddings\n- Language-model and RVQ output heads\n- Normalizations and biases\n- Condition encoder\n- Timestep and Fourier projections\n- Convolutions and complete vocoder\n\nEach component directory includes a conversion manifest with per-shard SHA-256 values, source-shard coverage, tensor names, and remote verification metadata.\n\n## Provenance\n\n| Item | Revision |\n|---|---|\n| Source model | `MiniMaxAI/MiniMax-Music3@c2509fd6b60d1ae169cd1df27f78a53174ba17e8` |\n| Diffusers reference | `huggingface/diffusers@c6da9936e4bda83107943a16eb8682e9a37d8527` |\n| MLX runtime | `vanch007/mlx-minimax-music3@v0.1.0` |\n\nThe full provenance record is in `source_manifest.json`.\n\n## Validation\n\nThe complete repository was downloaded from its fixed Hugging Face commit and passed strict shard, SHA-256, tensor-name, and finite-value checks.\n\nFixed-input component comparisons against the official BF16 PyTorch reference produced:\n\n| Component | Cosine similarity | Relative RMSE |\n|---|---:|---:|\n| Language model | 0.999822 | 0.025001 |\n| RVQ depth decoder | 0.999916 | 0.012956 |\n| Condition encoder | 0.999990 | 0.004654 |\n| Flow transformer | 0.998990 | 0.045071 |\n| Vocoder | 0.999877 | 0.015715 |\n\nA local Apple M3 Max release run generated 10 seconds of audio using 250 autoregressive frames, two overlapping chunks, and 30 flow steps. The result was a finite, non-silent, unclipped 44.1 kHz stereo PCM WAV lasting 9.996 seconds. Peak MLX memory was 23.34 GiB.\n\nThese checks establish implementation and numerical alignment within the recorded quantized tolerances. Human listening review is `pending`; no claim of perceptual quality parity with the source release is made.\n\n## Limitations\n\n- Apple silicon only\n- One song per generation call\n- No streaming output\n- No training or fine-tuning support\n- Generated audio may end before the requested maximum duration\n- Lower-memory Macs have not been validated for this checkpoint\n\n## License\n\nThis converted checkpoint remains subject to the [MiniMax-Music3 Community License](LICENSE), including its attribution, acceptable-use, safeguard, and commercial terms.\n\n## Author\n\n- **X (Twitter)**: [@vanchYe](https://x.com/vanchYe) — Mac Local AI / Apple Silicon MLX benchmarks & ports\n- **Hugging Face**: [vanch007](https://huggingface.co/vanch007)\n",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "MiniMaxAI/MiniMax-Music3"
+      ],
+      "variants": [],
+      "score": 42,
+      "topic_scores": {
+        "generative_music_audio": 41
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-music, text to music, music generation",
+        "declares license other"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "giddynaya/Chopstick-v1-Large",
+      "author": "giddynaya",
+      "created_at": "2026-12-21",
+      "last_modified": "2026-12-21",
+      "pipeline_tag": "audio-to-audio",
+      "tags": [
+        "gguf",
+        "chopstick-large",
+        "speech-to-speech",
+        "voice-assistant",
+        "on-device",
+        "streaming",
+        "quantized",
+        "audio-language-model",
+        "lfm3",
+        "phonon",
+        "moonshine",
+        "audio-to-audio",
+        "en",
+        "base_model:LiquidAI/LFM3-Audio-2B",
+        "base_model:quantized:LiquidAI/LFM3-Audio-2B",
+        "license:other",
+        "endpoints_compatible",
+        "region:us",
+        "conversational"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "other",
+      "gated": false,
+      "url": "https://huggingface.co/giddynaya/Chopstick-v1-Large",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "LiquidAI/LFM3-Audio-2B",
+        "gradium/phonon-31m-en"
+      ],
+      "variants": [],
+      "score": 39,
+      "topic_scores": {
+        "audio_language_models": 26,
+        "speech_models": 12
+      },
+      "matched_topics": [
+        "Audio & Speech Language Models",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Audio & Speech Language Models: audio language model, audio-language model",
+        "Speech Generation, Recognition & Dialogue: speech-to-speech",
+        "declares license other"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "Maximilian228/Geode-ACE-Music-V1-Flash",
+      "author": "Maximilian228",
+      "created_at": "2026-12-21",
+      "last_modified": "2026-12-21",
+      "pipeline_tag": "text-to-audio",
+      "tags": [
+        "text-to-music",
+        "song-generation",
+        "ace-music",
+        "on-device",
+        "android",
+        "text-to-audio",
+        "en",
+        "es",
+        "pt",
+        "ja",
+        "fr",
+        "ru",
+        "ko",
+        "de",
+        "it",
+        "tr",
+        "id",
+        "pl",
+        "th",
+        "hi",
+        "sv",
+        "vi",
+        "ar",
+        "he",
+        "nl",
+        "zh",
+        "nb",
+        "uk",
+        "el",
+        "tl",
+        "fi",
+        "hu",
+        "cs",
+        "hr",
+        "da",
+        "ca",
+        "ro",
+        "ms",
+        "fa",
+        "sr",
+        "pa",
+        "bn",
+        "af",
+        "ta",
+        "base_model:ACE-Music/ACE-Music-V1-Flash",
+        "base_model:finetune:ACE-Music/ACE-Music-V1-Flash",
+        "license:other",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "other",
+      "gated": false,
+      "url": "https://huggingface.co/Maximilian228/Geode-ACE-Music-V1-Flash",
+      "card_text": "---\nlicense: other\nlicense_name: ace-music-v1-flash-community-license\nlicense_link: LICENSE\nlanguage: [en, es, pt, ja, fr, ru, ko, de, it, tr, id, pl, th, hi, sv, vi, ar, he, nl, zh, nb, uk, el, tl, fi, hu, cs, hr, da, ca, ro, ms, fa, sr, pa, bn, af, ta]\npipeline_tag: text-to-audio\ntags: [text-to-music, song-generation, ace-music, on-device, android]\nbase_model: ACE-Music/ACE-Music-V1-Flash\n---\n\n# ACE Music v1 Flash for Geode\n\nBased on **ACE Music v1 Flash** - [ACE Music](https://acemusic.ai) (https://acemusic.ai), by TimeDomain, Inc.\n\nACE Music v1 Flash is licensed under the ACE Music v1 Flash Community License Agreement, Copyright © 2026 TimeDomain,\nInc. All Rights Reserved.\n\nThe files here are a converted copy of [ACE-Music/ACE-Music-V1-Flash](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash)\nfor [Geode](https://geode.tifu.xyz)'s music studio: songs with words, written and sung on the phone by Geode's own\nengine on its processor, graphics chip or Snapdragon NPU; nothing leaves the phone. They are a Model Derivative under\nthe licence: every file below is modified from the original (converted, and the language model and the text encoders\nquantized), as this card states. `LICENSE` is the licence agreement, unchanged; `NOTICE` carries the notice of its\nsection 3.3; `LICENSE-APACHE-2.0.txt` is the Apache License 2.0 of the language model's base (Qwen3.5-2B-Base by the\nQwen team; Exhibit B of the agreement). Use is bound to section 5 of the agreement and its Acceptable Use Policy. No\nother model may be trained on these files' outputs.\n\n## How a song is made\n\nThe language model (a looped Qwen3.5-2B: the middle 8 of its 24 layers run twice for every token) writes a plan\n(tempo, key, metre, duration, a caption), an optional score in ABC notation, then 25 music tokens a second. Two\nsmall text encoders read the caption and the lyrics; the 2 B diffusion transformer turns the music tokens into\naudio latents a 20-second window at a time; the decoder turns each window into 48 kHz stereo.\n\n## How long it takes\n\nMade for a Snapdragon 8 Elite or newer. On a RedMagic phone with that chip a one-minute song took 7 min 40 s, everything on\nthe NPU (plan and score 44 s, music tokens 63 s, diffusion 173 s, decoder 162 s); the diffusion has become faster since,\nabout 6.5 minutes by calculation. On the same phone's processor alone it is about 40 minutes (calculated from measured\nparts), and on phones without a Snapdragon's NPU it is hours.\n\n## Files\n\nOne pack, in `ace-music-v1-flash/`:\n\n| Folder / file | What it is |\n|---|---|\n| `lm/dense.bin` | the language model's 24 physical layers as 32 logical ones over the shared core, 8-bit (int8 codes, an E4M3 scale per 16 values), with the tied token table (also 8-bit) |\n| `lm/loop.bin` | the looped model's own weights (the boundary between the core's two visits) |\n| `lm/tokenizer.bin`, `lm/geode.json` | the tokenizer with the music tokens, in Geode's format; the manifest (configuration, every file's size and SHA-256) |\n| `te_prompt/`, `te_lyric/` | the two text encoders (Qwen3.5-0.8B-shaped, the caption's and the lyrics'), 4-bit (signed 4-bit levels with a zero point, an E4M3 scale per 16 values, chosen by GPTQ); their token tables 8-bit |\n| `dit.bin` | the diffusion transformer, bf16 as released (computed in fp16 on the phone) |\n| `dec.bin` | the audio decoder (EAR_VAE2's spectral decoder: 128 latent channels to the complex spectrum, then the inverse STFT), fp16 |\n| `tokenizer.bin`, `geode.json` | the text encoders' tokenizer; the manifest (every file of the pack with its size and SHA-256) |\n\nHow close the conversion is (against the release's fp32, the same plan, seed and sampler; Geode's engine on a\nRedMagic phone, measured before the last speed work, which moved one diffusion call from 0.04 % to 0.11 % off fp32): the audio latents differ by 1.30 % (the release's own bf16 default: 1.56 %), the waveform by 28.5 dB\nSNR (the bf16 default: 23.1 dB); the 4-bit caption encoder keeps a cosine of 0.997 to its fp32 rows (the release's own\n4-bit option: 0.970).\n",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "ACE-Music/ACE-Music-V1-Flash"
+      ],
+      "variants": [],
+      "score": 32,
+      "topic_scores": {
+        "generative_music_audio": 31
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-music, text to music, text-to-audio (pipeline tag)",
+        "declares license other"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "vanch007/Realtime1-Mini-Thinker-Uncensored-MLX-6bit-MTP",
+      "author": "vanch007",
+      "created_at": "2026-12-16",
+      "last_modified": "2026-12-21",
+      "pipeline_tag": "audio-text-to-text",
+      "tags": [
+        "mlx",
+        "safetensors",
+        "fish_omni",
+        "apple-silicon",
+        "fish-audio",
+        "voice-agent",
+        "audio-language-model",
+        "full-duplex",
+        "moe",
+        "mtp",
+        "uncensored",
+        "abliterated",
+        "6-bit",
+        "audio-text-to-text",
+        "en",
+        "zh",
+        "base_model:fishaudio/realtime1-mini-thinker",
+        "base_model:quantized:fishaudio/realtime1-mini-thinker",
+        "license:other",
+        "region:us"
+      ],
+      "downloads": 74,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "mlx",
+      "license": "other",
+      "gated": false,
+      "url": "https://huggingface.co/vanch007/Realtime1-Mini-Thinker-Uncensored-MLX-6bit-MTP",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "fishaudio/realtime1-mini-thinker"
+      ],
+      "variants": [],
+      "score": 29,
+      "topic_scores": {
+        "audio_language_models": 26,
+        "audio_understanding_reasoning": 2
+      },
+      "matched_topics": [
+        "Audio & Speech Language Models",
+        "Audio Understanding & Reasoning"
+      ],
+      "reasons": [
+        "Audio & Speech Language Models: audio language model, audio-language model",
+        "Audio Understanding & Reasoning: audio-text (pipeline tag)",
+        "declares license other"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "vanch007/RightNow-Duplex-v0-MLX",
+      "author": "vanch007",
+      "created_at": "2026-12-01",
+      "last_modified": "2026-12-21",
+      "pipeline_tag": "audio-to-audio",
+      "tags": [
+        "mlx",
+        "apple-silicon",
+        "full-duplex",
+        "speech",
+        "speech-to-speech",
+        "turn-taking",
+        "voice-agent",
+        "audio-to-audio",
+        "en",
+        "base_model:RightNowAI/duplex-v0",
+        "base_model:finetune:RightNowAI/duplex-v0",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "downloads": 62,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "mlx",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/vanch007/RightNow-Duplex-v0-MLX",
+      "card_text": "---\nlicense: apache-2.0\nlibrary_name: mlx\npipeline_tag: audio-to-audio\nbase_model:\n  - RightNowAI/duplex-v0\nlanguage:\n  - en\ntags:\n  - mlx\n  - apple-silicon\n  - full-duplex\n  - speech\n  - speech-to-speech\n  - turn-taking\n  - voice-agent\n---\n\n# RightNow-Duplex-v0-MLX\n\nPure Apple Silicon **MLX** release of [`RightNowAI/duplex-v0`](https://huggingface.co/RightNowAI/duplex-v0) (`Apache-2.0`): causal streaming audio encoder (`38.78M` params / `147.93 MiB`) + full-duplex interruption & backchannel controller (`88.99M` params / `339.49 MiB`) running natively on Metal GPUs with **zero PyTorch, torchaudio, scipy, or CUDA runtime dependencies**.\n\n- **GitHub (Pure MLX Inference + 80ms Streaming Runtime + Port `8791` WebSocket Server)**: https://github.com/vanch007/mlx-rightnow-duplex\n- **Upstream PyTorch Origin**: [`RightNowAI/duplex-v0`](https://huggingface.co/RightNowAI/duplex-v0)\n\n## Quick Start\n\n```bash\ngit clone https://github.com/vanch007/mlx-rightnow-duplex.git\ncd mlx-rightnow-duplex\nuv venv --python 3.12 .venv\nuv pip install --python .venv/bin/python -e .\n\n.venv/bin/mlx-duplex \\\n  --repo-id vanch007/RightNow-Duplex-v0-MLX \\\n  --wav /path/to/16khz_audio.wav \\\n  --mode controller\n```\n\nOr launch the real-time 80 ms WebSocket server on port `8791`:\n\n```bash\n.venv/bin/mlx-duplex-server \\\n  --host 127.0.0.1 \\\n  --port 8791 \\\n  --backend mock \\\n  --repo-id vanch007/RightNow-Duplex-v0-MLX\n```\n\n## Key Engineering Highlights & Numerical Parity\n\n- **Long-Session RoPE Precision Fix (`float64` `RotaryCache`)**: Built-in `mx.fast.rope` uses `float32` angles and drifts by `1.15e-02` at `pos=50000` (~33 minutes at 25 Hz). Our pure MLX implementation precomputes rotary angles in `np.float64` and passes them into compiled Metal SDPA (`mx.fast.scaled_dot_product_attention`), matching PyTorch `float64` RoPE within `< 1e-06` at `pos=50000`.\n- **Unmodified Upstream MPS Crash Fixed**: Stock `duplex/streaming.py:_rope` crashes on Apple MPS (`TypeError: Cannot convert a MPS Tensor to float64 dtype`). Pure MLX runs unmodified out of the box.\n- **Exact Checkpoints**: Losslessly preserves all 152 encoder tensors (`38,775,056` values) and 152 controller tensors (`88,992,772` values), verified against `encoder.json` and `controller.json`.\n\n| Test Stream | Frames | Streaming Encoder `max_abs_diff` | Controller Logits `max_abs_diff` | Probs `max_abs_diff` | Argmax Agreement |\n|---|---:|---:|---:|---:|---:|\n| `prompt_af_heart_short.wav` (solo) | 46 | `1.29e-05` | `1.81e-05` | `1.49e-07` | `46/46` (`100%`) |\n| `prompt_af_heart_short.wav` (overlap) | 46 | `4.82e-05` | `3.34e-05` | `6.11e-06` | `46/46` (`100%`) |\n| `prompt_af_heart.wav` (solo, `w=250`) | 129 | `1.94e-05` | `2.10e-05` | `1.49e-07` | `129/129` (`100%`) |\n| `prompt_af_heart.wav` (real overlap, 4 classes) | 129 | `1.34e-04` | `2.19e-05` | `1.91e-06` | `129/129` (`100%`) |\n| Synthetic 32s stream (`w=375`) | 400 | `7.39e-05` | `7.68e-05` | `1.70e-05` | `400/400` (`100%`) |\n\n## Same-Mac M3 Max Benchmarks (`30` warmup + `400` steady 80 ms frames)\n\n*Measured in isolated fresh subprocesses on Apple M3 Max (with `omlx-server` ~9.4% RAM and 2 parallel background workspace tasks resident under identical host conditions).*\n\n| Engine | Load (ms) | Steady Mean (ms / 80ms) | Steady p99 (ms) | Steady RTF | 1-Thread Concurrency | `ru_maxrss` (MiB) | Mach `phys_footprint` (MiB) |\n|---|---:|---:|---:|---:|---:|---:|---:|\n| PyTorch CPU (unmodified) | 864.05 | 20.172 | 22.182 | 0.252x | 3.97 | 1052.02 | 850.17 |\n| PyTorch MPS (benchmark RoPE patch*) | 1041.20 | 17.241 | 29.151 | 0.216x | 4.64 | 1031.19 | 1394.24 |\n| Pure MLX (uncompiled) | 27.10 | 7.832 | 10.673 | 0.098x | 10.21 | **577.53** | **841.61** |\n| **Pure MLX (`mx.compile`)** | **29.93** | **6.958** | **9.104** | **0.087x** | **11.50** | 581.17 | 844.99 |\n\n- **2.90x** faster than PyTorch CPU and **2.48x** faster than patched PyTorch MPS.\n- **29x–35x** faster cold load; **44.8%** lower `ru_maxrss` vs PyTorch CPU and **39.4%** lower `phys_footprint` vs PyTorch MPS.\n\n## Companion Speech Backbone Note\n\nLike [`RightNowAI/duplex-v0`](https://huggingface.co/RightNowAI/duplex-v0), this repository ships only the causal audio encoder and full-duplex turn-taking controller (`489.69 MiB` total). Upstream companion response models (`stepfun-ai/Step-Audio-R1.1` at `62.39 GiB` and `stepfun-ai/Step-Audio-2-mini` `token2wav/` at `1.15 GiB`) remain separate; the WebSocket server exposes pluggable `MockEchoBackend`, `OMLXHTTPBackend`, and `StepAudioBackend` adapters.\n\n## Author\n\n- **X (Twitter)**: [@vanchYe](https://x.com/vanchYe) — Mac Local AI / Apple Silicon MLX benchmarks & ports\n- **Hugging Face**: [vanch007](https://huggingface.co/vanch007)\n",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "RightNowAI/duplex-v0"
+      ],
+      "variants": [],
+      "score": 27,
+      "topic_scores": {
+        "speech_models": 26
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: speech-to-speech, full duplex speech",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "audio-cpp/audio.cpp-gguf",
+      "author": "audio-cpp",
+      "created_at": "2026-07-14",
+      "last_modified": "2026-12-21",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "audio.cpp",
+        "gguf",
+        "quantized",
+        "text-to-speech",
+        "automatic-speech-recognition",
+        "voice-conversion",
+        "text-to-audio",
+        "audio-to-audio",
+        "source-separation",
+        "speaker-diarization",
+        "speech",
+        "base_model:ACE-Music/Ace-Step1.5",
+        "base_model:quantized:ACE-Music/Ace-Step1.5",
+        "license:other",
+        "region:us"
+      ],
+      "downloads": 11863860,
+      "likes": 391,
+      "trending_score": 0.0,
+      "library_name": "audio.cpp",
+      "license": "other",
+      "gated": false,
+      "url": "https://huggingface.co/audio-cpp/audio.cpp-gguf",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "myned-ai/pocket-tts-greek",
+        "KittenML/kitten-tts-2-mini",
+        "KittenML/kitten-tts-mini-0.8",
+        "ASLP-lab/YingMusic-Singer-Plus",
+        "Ekam/Libra-TTS",
+        "kobimusic/dettato",
+        "kobimusic/dettato-evidence",
+        "kobimusic/dettato-grouper",
+        "kobimusic/dettato-drums",
+        "gradium/phonon-40m-fr",
+        "gradium/phonon-40m-multilingual",
+        "Reson8/Rumble-2-Flash",
+        "ASLP-lab/M5-TTS-50M-VoiceClone",
+        "ASLP-lab/M5-TTS-50M-CustomVoice",
+        "ASLP-lab/M5-TTS-Audio-Tokenizer",
+        "ibm-granite/granite-speech-5.0-2b",
+        "VoxDance-Lab/VoxMel-0.6B",
+        "charactr/vocos-mel-24khz",
+        "alibabasglab/MossFormer2_SR_48K",
+        "alibabasglab/MossFormer2_SE_48K",
+        "alibabasglab/MossFormer2_SS_16K",
+        "oruk/orukeet",
+        "HeartMuLa/MuLaCover",
+        "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+        "MiniMaxAI/MiniMax-H3",
+        "ACE-Step/Ace-Step1.5",
+        "ACE-Step/acestep-v15-base",
+        "Aratako/Irodori-TTS-500M-v3",
+        "Aratako/Irodori-TTS-600M-v3-VoiceDesign",
+        "Aratako/Irodori-TTS-v4.1-Small",
+        "Aratako/MioCodec-25Hz-44.1kHz-v2",
+        "Aratako/MioTTS-1.7B",
+        "Aratako/Semantic-DACVAE-Japanese-32dim",
+        "Banafo/Kroko-ASR",
+        "ConwayResearch/Underdog-Bark-3.0",
+        "dots-studio/dots.tts-mf",
+        "dots-studio/dots.tts-soar",
+        "FermionResearch/Phonon-2",
+        "fishaudio/s2-pro",
+        "FunAudioLLM/Fun-ASR-Nano-2512-hf",
+        "ai-sage/GigaAM-Multilingual",
+        "ai-sage/GigaAM-Multilingual-v2",
+        "ai-sage/GigaAM-v3",
+        "HeartMuLa/HeartCodec-oss-20260123",
+        "HeartMuLa/HeartMuLa-oss-3B",
+        "HeartMuLa/HeartMuLaGen",
+        "IndexTeam/IndexTTS-2",
+        "IndexTeam/IndexTTS-2.5",
+        "ASLP-lab/MeanVC2",
+        "OpenBMB/VoxCPM2",
+        "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano",
+        "OpenMOSS-Team/MOSS-Audio-Tokenizer-v2",
+        "OpenMOSS-Team/MOSS-TTS-Local-Transformer-v1.5",
+        "OpenMOSS-Team/MOSS-TTS-Nano-100M",
+        "Qwen/Qwen3-ASR-0.6B",
+        "Qwen/Qwen3-ASR-1.7B-hf",
+        "Qwen/Qwen3-ForcedAligner-0.6B",
+        "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+        "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+        "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "Qwen/Qwen3-TTS-Tokenizer-12Hz",
+        "ResembleAI/chatterbox",
+        "RMSnow/Vevo2",
+        "bosonai/higgs-audio-v3-stt",
+        "bosonai/higgs-audio-v3-tts-4b",
+        "k2-fsa/OmniVoice",
+        "KaleComputer/kale-tts-1-nano",
+        "KaleComputer/kale-tts-1-tiny",
+        "KittenML/kitten-tts-2",
+        "kyutai/pocket-tts",
+        "llm-jp/llm-jp-3-150m",
+        "microsoft/VibeVoice-1.5B",
+        "microsoft/VibeVoice-ASR",
+        "microsoft/VibeVoice-ASR-Streaming-7B",
+        "mistralai/Voxtral-Mini-4B-Realtime-2602",
+        "mlx-community/SeedVC-MLX",
+        "mlx-community/mel-roformer-mlx",
+        "mlx-community/supertonic-3-mlx",
+        "mlx-community/wavlm-base-plus-mlx",
+        "MuScriptor/muscriptor-small",
+        "neuphonic/neutts-2e",
+        "syvai/hviske-v5.3",
+        "nvidia/diar_sortformer_4spk-v1",
+        "nvidia/magpie_tts_multilingual_357m",
+        "nvidia/nemotron-3.5-asr-streaming-0.6b",
+        "nvidia/parakeet-tdt-0.6b-v3",
+        "nvidia/personaplex-7b-v1",
+        "owensong/Inflect-Micro-v2",
+        "stabilityai/stable-audio-3-medium",
+        "stabilityai/stable-audio-3-small-music",
+        "stabilityai/stable-audio-3-small-sfx",
+        "third-intelligence/Haas-ja-v1.0"
+      ],
+      "variants": [],
+      "score": 24,
+      "topic_scores": {
+        "generative_music_audio": 14,
+        "speech_models": 8
+      },
+      "matched_topics": [
+        "Generative Music & Audio",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-audio",
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), automatic speech recognition",
+        "declares license other",
+        "community likes 391"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "Trelis/streaming-text-to-speech-1",
+      "author": "Trelis",
+      "created_at": "2026-12-21",
+      "last_modified": "2026-12-21",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "transformers",
+        "safetensors",
+        "qwen3_tts",
+        "text-generation",
+        "tts",
+        "streaming-tts",
+        "multilingual",
+        "voice-cloning",
+        "dialects",
+        "real-time-speech",
+        "qwen3-tts",
+        "trelis",
+        "text-to-speech",
+        "en",
+        "fr",
+        "de",
+        "es",
+        "pt",
+        "it",
+        "base_model:Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+        "base_model:finetune:Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+        "license:apache-2.0",
+        "endpoints_compatible",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 3,
+      "trending_score": 0.0,
+      "library_name": "transformers",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/Trelis/streaming-text-to-speech-1",
+      "card_text": "---\nlicense: apache-2.0\nlanguage:\n- en\n- fr\n- de\n- es\n- pt\n- it\npipeline_tag: text-to-speech\ntags:\n- tts\n- streaming-tts\n- multilingual\n- voice-cloning\n- dialects\n- real-time-speech\n- qwen3-tts\n- trelis\nbase_model: Qwen/Qwen3-TTS-12Hz-0.6B-Base\nlibrary_name: transformers\n---\n\n# Trelis Streaming Text-to-Speech 1 (`Trelis/streaming-text-to-speech-1`)\n\n> **Hosted API:** [https://trelis.com/api/streaming-english-tts/](https://trelis.com/api/streaming-english-tts/)\n\n`Trelis/streaming-text-to-speech-1` is a real-time clocked multilingual streaming text-to-speech model built on `Qwen/Qwen3-TTS-12Hz-0.6B-Base` (`Qwen3-TTS`), producing `24 kHz` mono speech on an `80 ms` (`12.5 Hz`) frame clock with a fixed `240 ms` (`3`-frame) causal lookahead. It supports **6 languages and 17 explicit regional dialect tokens**, zero-shot voice cloning and cross-dialect steering, reliable turn-end stopping across streamed and full-text modes, and continuous synthesis up to 60 seconds.\n\n## Key Capabilities\n\n- **True `240 ms` causal streaming:** Streams `24 kHz` audio directly from live LLM token output on an `80 ms` frame clock without waiting for full sentences, and also supports buffered full-text synthesis on the same weights.\n- **6 languages and 17 explicit regional dialect tokens:** Dedicated conditioning slots in `codec_language_id` cover regional varieties including Quebec French (`fr-ca`), Brazilian Portuguese (`pt-br`), Indian English (`en-in`), Irish English (`en-ie`), Swiss German (`de-ch`), Mexican Spanish (`es-mx`), and Australian English (`en-au`).\n- **Zero-shot voice cloning and dialect steering:** Clone a speaker from a clean `3` to `10 s` reference clip (`icl` mode with reference text for highest fidelity, or `x_vector_only` speaker embedding mode where passing a dialect token steers the output accent).\n- **Reliable turn-end stopping:** Passes `0.00%` missed stops (`0 / 1,296` renders across all 6 languages, streamed and whole-text modes, and multiple voices) on the Trelis Internal Benchmarks stop gate.\n- **Long-form stability:** Sustains clean continuous synthesis up to 60 seconds in streamed and whole-text modes without early truncation.\n- **Spoken-form input recommended:** For best pronunciation of dates, currencies, codes, and abbreviations, pass clean spoken-form text or apply lightweight locale-aware text normalization before synthesis.\n- **Drop-in safetensors format:** Distributed strictly as `.safetensors` weights with `SHA256SUMS.txt` integrity hashes and zero pickle files.\n\n## Supported Languages and Dialect Tokens\n\nPass either a base language slot or an explicit lowercase regional dialect token via `codec_language_id` in `config.json`:\n\n| Language | Base Slot | Explicit Regional Dialect Tokens |\n| --- | --- | --- |\n| English (`en`) | `english` | `en-in`, `en-ie`, `en-gb`, `en-au`, `en-ca`, `en-za`, `en-us` |\n| French (`fr`) | `french` | `fr-ca`, `fr-fr` |\n| Portuguese (`pt`) | `portuguese` | `pt-br`, `pt-pt` |\n| German (`de`) | `german` | `de-ch`, `de-at`, `de-de` |\n| Spanish (`es`) | `spanish` | `es-mx`, `es-es` |\n| Italian (`it`) | `italian` | `it-it` |\n\n## Bundled Reference Voices (`voices/`)\n\nThis repository includes **17 ready-to-use `24 kHz` FLAC reference voices** (one per regional dialect) with verified transcripts in `voices/catalog.json`:\n\n| Dialect | Voice ID | File | Gender |\n| --- | --- | --- | --- |\n| `en-us` | `maya` | `voices/maya.flac` | Female |\n| `en-gb` | `claire` | `voices/claire.flac` | Female |\n| `en-ie` | `aoife` | `voices/aoife.flac` | Female |\n| `en-au` | `en_au_m1` | `voices/en_au_m1.flac` | Male |\n| `en-in` | `arjun` | `voices/arjun.flac` | Male |\n| `en-za` | `en_za_m2` | `voices/en_za_m2.flac` | Male |\n| `en-ca` | `en_ca_m1` | `voices/en_ca_m1.flac` | Male |\n| `fr-fr` | `fr_fr_f2` | `voices/fr_fr_f2.flac` | Female |\n| `fr-ca` | `fr_ca_f1` | `voices/fr_ca_f1.flac` | Female |\n| `de-de` | `de_de_m2` | `voices/de_de_m2.flac` | Male |\n| `de-at` | `de_at_m1` | `voices/de_at_m1.flac` | Male |\n| `de-ch` | `de_ch_f1` | `voices/de_ch_f1.flac` | Female |\n| `es-mx` | `es_mx_m1` | `voices/es_mx_m1.flac` | Male |\n| `es-es` | `es_es_f2` | `voices/es_es_f2.flac` | Female |\n| `pt-br` | `pt_br_m1` | `voices/pt_br_m1.flac` | Male |\n| `pt-pt` | `pt_pt_f1` | `voices/pt_pt_f1.flac` | Female |\n| `it-it` | `it_it_m1` | `voices/it_it_m1.flac` | Male |\n\n## Recommended Inference Settings\n\n- **Audio tokenizer:** `Qwen/Qwen3-TTS-Tokenizer-12Hz` (revision `7dd38ad4e9bad454aae9cd937d0cd577604fe229`).\n- **Lead layout:** `lead_mode=\"icl_multiturn\"`, `lead_frames=3` (`240 ms` causal lookahead at `12.5 Hz`).\n- **Sampling defaults:** `do_sample=True`, `temperature=0.80`, `top_k=50`, `repetition_penalty=1.05`, `subtalker_dosample=False`.\n- **Voice conditioning modes:**\n  - `icl`: Clean `3` to `10 s` reference clip plus its transcript for highest voice and phrasing fidelity.\n  - `x_vector_only`: Speaker embedding plus an explicit language or regional dialect token (`fr-ca`, `pt-br`, `en-in`, etc.) for dialect steering.\n\n## Quickstart\n\n### 1. Hosted Streaming WebSocket API\n\nCreate an API key at [console.trelis.com](https://console.trelis.com) to stream `24 kHz` PCM directly over WebSockets:\n\n```python\nimport asyncio\nimport json\nimport websockets\n\nAPI_KEY = \"tk_live_...\"\nURL = (\n    \"wss://api.trelis.com/v1/audio/speech/stream\"\n    \"?model=streaming-text-to-speech-1&voice=aoife&timestamps=true\"\n)\n\nasync def stream_tts(chunks: list[str]) -> bytes:\n    pcm = bytearray()\n    async with websockets.connect(URL, additional_headers={\"Authorization\": f\"Bearer {API_KEY}\"}) as ws:\n        _ready = json.loads(await ws.recv())\n        for text in chunks:\n            await ws.send(json.dumps({\"type\": \"text\", \"text\": text}))\n        await ws.send(json.dumps({\"type\": \"flush\"}))\n        async for msg in ws:\n            if isinstance(msg, bytes):\n                pcm.extend(msg)\n            else:\n                ev = json.loads(msg)\n                if ev.get(\"type\") == \"done\":\n                    break\n    return bytes(pcm)\n```\n\n### 2. Local Weight Inspection\n\n```bash\npip install torch safetensors transformers huggingface_hub\n```\n\n```python\nimport json\nfrom pathlib import Path\nfrom huggingface_hub import snapshot_download\nfrom safetensors.torch import load_file\n\nlocal_dir = Path(snapshot_download(\"Trelis/streaming-text-to-speech-1\"))\ncfg = json.loads((local_dir / \"config.json\").read_text(encoding=\"utf-8\"))\ndialect_slots = {\n    k: v for k, v in cfg[\"talker_config\"][\"codec_language_id\"].items() if \"-\" in k\n}\nweights = load_file(str(local_dir / \"model.safetensors\"), device=\"cpu\")\nprint(\"Dialect tokens:\", sorted(dialect_slots))\nprint(\"Loaded safetensors:\", len(weights))\n```\n\n## Responsible Use and Limitations\n\n- **Honest AI:** Do not use this model to impersonate real individuals without explicit consent or to mislead listeners.\n- **Language scope:** Built for `en`, `fr`, `de`, `es`, `pt`, and `it` across the 17 listed regional dialects; languages outside this set are not supported natively.\n- **Reference audio quality:** Zero-shot cloning reproduces background noise or line static present in the reference clip; supply clean, dry speech references (`3` to `10 s`).\n",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "Qwen/Qwen3-TTS-12Hz-0.6B-Base"
+      ],
+      "variants": [],
+      "score": 23,
+      "topic_scores": {
+        "speech_models": 22
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech, voice cloning",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "vanch007/Index-Echo-S2ST-9B-MLX",
+      "author": "vanch007",
+      "created_at": "2026-10-08",
+      "last_modified": "2026-12-21",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "mlx",
+        "safetensors",
+        "dubbing_bridge",
+        "audio",
+        "speech-to-speech-translation",
+        "video-dubbing",
+        "apple-silicon",
+        "text-to-speech",
+        "zh",
+        "en",
+        "ja",
+        "es",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "downloads": 22,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "mlx",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/vanch007/Index-Echo-S2ST-9B-MLX",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 23,
+      "topic_scores": {
+        "speech_models": 22
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), speech translation, speech-to-speech",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "mradermacher/gemma-3n-E4B-it-GGUF",
+      "author": "mradermacher",
+      "created_at": "2025-07-03",
+      "last_modified": "2026-12-21",
+      "pipeline_tag": "automatic-speech-recognition",
+      "tags": [
+        "transformers",
+        "gguf",
+        "automatic-speech-recognition",
+        "automatic-speech-translation",
+        "audio-text-to-text",
+        "video-text-to-text",
+        "en",
+        "base_model:google/gemma-3n-E4B-it",
+        "base_model:quantized:google/gemma-3n-E4B-it",
+        "license:gemma",
+        "endpoints_compatible",
+        "region:us",
+        "conversational"
+      ],
+      "downloads": 604,
+      "likes": 1,
+      "trending_score": 0.0,
+      "library_name": "transformers",
+      "license": "gemma",
+      "gated": false,
+      "url": "https://huggingface.co/mradermacher/gemma-3n-E4B-it-GGUF",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "google/gemma-3n-E4B-it"
+      ],
+      "variants": [],
+      "score": 20,
+      "topic_scores": {
+        "audio_understanding_reasoning": 10,
+        "speech_models": 9
+      },
+      "matched_topics": [
+        "Audio Understanding & Reasoning",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Audio Understanding & Reasoning: audio-text",
+        "Speech Generation, Recognition & Dialogue: automatic speech recognition (pipeline tag), speech translation",
+        "declares license gemma"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "laion/acoustic-scene-graph",
+      "author": "laion",
+      "created_at": "2026-12-21",
+      "last_modified": "2026-12-21",
+      "pipeline_tag": "audio-text-to-text",
+      "tags": [
+        "transformers",
+        "safetensors",
+        "moss_audio",
+        "feature-extraction",
+        "audio",
+        "acoustic-scene-graph",
+        "audio-captioning",
+        "sound-event-detection",
+        "acoustic-regimes",
+        "moss-audio",
+        "audio-text-to-text",
+        "custom_code",
+        "en",
+        "dataset:laion/High-Quality-Soundscapes",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "transformers",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/laion/acoustic-scene-graph",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [
+        "laion/High-Quality-Soundscapes"
+      ],
+      "base_models": [],
+      "variants": [],
+      "score": 19,
+      "topic_scores": {
+        "audio_understanding_reasoning": 18
+      },
+      "matched_topics": [
+        "Audio Understanding & Reasoning"
+      ],
+      "reasons": [
+        "Audio Understanding & Reasoning: audio captioning, sound event detection, audio-text (pipeline tag)",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "Neurobrix/Voxtral-Mini-3B-2507-nbx",
+      "author": "Neurobrix",
+      "created_at": "2026-11-13",
+      "last_modified": "2026-12-21",
+      "pipeline_tag": "audio-text-to-text",
+      "tags": [
+        "neurobrix",
+        "nbx",
+        "triton",
+        "local-inference",
+        "audio-llm",
+        "audio-text-to-text",
+        "base_model:mistralai/Voxtral-Mini-3B-2507",
+        "base_model:finetune:mistralai/Voxtral-Mini-3B-2507",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "downloads": 700,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "neurobrix",
+      "license": "apache-2.0",
+      "gated": true,
+      "url": "https://huggingface.co/Neurobrix/Voxtral-Mini-3B-2507-nbx",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "mistralai/Voxtral-Mini-3B-2507"
+      ],
+      "variants": [],
+      "score": 17,
+      "topic_scores": {
+        "audio_language_models": 14,
+        "audio_understanding_reasoning": 2
+      },
+      "matched_topics": [
+        "Audio & Speech Language Models",
+        "Audio Understanding & Reasoning"
+      ],
+      "reasons": [
+        "Audio & Speech Language Models: audio llm",
+        "Audio Understanding & Reasoning: audio-text (pipeline tag)",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "ldenoue/phonon-13.3m-en",
+      "author": "ldenoue",
+      "created_at": "2026-12-21",
+      "last_modified": "2026-12-21",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "transformers",
+        "gguf",
+        "gradium_phonon_tts",
+        "text-to-audio",
+        "text-to-speech",
+        "tts",
+        "streaming",
+        "on-device",
+        "phonon",
+        "en",
+        "license:cc-by-nc-4.0",
+        "endpoints_compatible",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "transformers",
+      "license": "cc-by-nc-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/ldenoue/phonon-13.3m-en",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 17,
+      "topic_scores": {
+        "generative_music_audio": 14,
+        "speech_models": 2
+      },
+      "matched_topics": [
+        "Generative Music & Audio",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-audio",
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag)",
+        "declares license cc-by-nc-4.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "ldenoue/phonon-6.8m-en",
+      "author": "ldenoue",
+      "created_at": "2026-12-21",
+      "last_modified": "2026-12-21",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "transformers",
+        "gguf",
+        "gradium_phonon_tts",
+        "text-to-audio",
+        "text-to-speech",
+        "tts",
+        "streaming",
+        "on-device",
+        "phonon",
+        "en",
+        "license:cc-by-nc-4.0",
+        "endpoints_compatible",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "transformers",
+      "license": "cc-by-nc-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/ldenoue/phonon-6.8m-en",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 17,
+      "topic_scores": {
+        "generative_music_audio": 14,
+        "speech_models": 2
+      },
+      "matched_topics": [
+        "Generative Music & Audio",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-audio",
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag)",
+        "declares license cc-by-nc-4.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "Xylolabs/dots.scribe-NVFP4",
+      "author": "Xylolabs",
+      "created_at": "2026-12-21",
+      "last_modified": "2026-12-21",
+      "pipeline_tag": "automatic-speech-recognition",
+      "tags": [
+        "transformers",
+        "safetensors",
+        "qwen3_omni_moe",
+        "text-to-audio",
+        "nvfp4",
+        "fp4",
+        "modelopt",
+        "quantized",
+        "audio",
+        "speaker-diarization",
+        "asr",
+        "automatic-speech-recognition",
+        "base_model:dots-studio/dots.scribe",
+        "base_model:quantized:dots-studio/dots.scribe",
+        "license:apache-2.0",
+        "endpoints_compatible",
+        "8-bit",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "transformers",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/Xylolabs/dots.scribe-NVFP4",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "dots-studio/dots.scribe"
+      ],
+      "variants": [],
+      "score": 16,
+      "topic_scores": {
+        "generative_music_audio": 14,
+        "speech_models": 1
+      },
+      "matched_topics": [
+        "Generative Music & Audio",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-audio",
+        "declares license apache-2.0",
+        "Speech Generation, Recognition & Dialogue: automatic speech recognition (pipeline tag)"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "vanch007/mlx-indextts2-standard-fp32",
+      "author": "vanch007",
+      "created_at": "2026-05-05",
+      "last_modified": "2026-12-21",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "mlx",
+        "indextts2",
+        "mlx-indextts",
+        "voice-cloning",
+        "fp32",
+        "zh",
+        "en",
+        "text-to-speech",
+        "apple-silicon",
+        "license:mit",
+        "region:us"
+      ],
+      "downloads": 499,
+      "likes": 3,
+      "trending_score": 0.0,
+      "library_name": "mlx",
+      "license": "mit",
+      "gated": false,
+      "url": "https://huggingface.co/vanch007/mlx-indextts2-standard-fp32",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [],
+      "variants": [
+        "vanch007/mlx-indextts2-standard-fp16",
+        "vanch007/mlx-indextts2-standard-8bit"
+      ],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license mit"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "stephvax/pocket-tts-onnx",
+      "author": "stephvax",
+      "created_at": "2026-07-10",
+      "last_modified": "2026-12-21",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "onnx",
+        "text-to-speech",
+        "voice-cloning",
+        "en",
+        "fr",
+        "de",
+        "es",
+        "it",
+        "pt",
+        "base_model:kyutai/pocket-tts",
+        "base_model:quantized:kyutai/pocket-tts",
+        "license:cc-by-4.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 3,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/stephvax/pocket-tts-onnx",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "kyutai/pocket-tts"
+      ],
+      "variants": [],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license cc-by-4.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "vanch007/mlx-indextts2-2.5-8bit",
+      "author": "vanch007",
+      "created_at": "2026-08-11",
+      "last_modified": "2026-12-21",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "mlx",
+        "indextts2",
+        "indextts-2.5",
+        "apple-silicon",
+        "text-to-speech",
+        "voice-cloning",
+        "emotion-control",
+        "8bit",
+        "zh",
+        "en",
+        "ja",
+        "es",
+        "ar",
+        "base_model:IndexTeam/IndexTTS-2.5",
+        "base_model:finetune:IndexTeam/IndexTTS-2.5",
+        "license:other",
+        "region:us"
+      ],
+      "downloads": 1903,
+      "likes": 2,
+      "trending_score": 0.0,
+      "library_name": "mlx",
+      "license": "other",
+      "gated": false,
+      "url": "https://huggingface.co/vanch007/mlx-indextts2-2.5-8bit",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "IndexTeam/IndexTTS-2.5"
+      ],
+      "variants": [
+        "vanch007/mlx-indextts2-2.5-fp16",
+        "vanch007/mlx-indextts2-2.5-fp32"
+      ],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license other"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "vanch007/mlx-indextts2-vietnamese-fp16",
+      "author": "vanch007",
+      "created_at": "2026-05-05",
+      "last_modified": "2026-12-21",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "mlx",
+        "indextts2",
+        "mlx-indextts",
+        "voice-cloning",
+        "fp16",
+        "vi",
+        "text-to-speech",
+        "apple-silicon",
+        "license:mit",
+        "region:us"
+      ],
+      "downloads": 117,
+      "likes": 2,
+      "trending_score": 0.0,
+      "library_name": "mlx",
+      "license": "mit",
+      "gated": false,
+      "url": "https://huggingface.co/vanch007/mlx-indextts2-vietnamese-fp16",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [],
+      "variants": [
+        "vanch007/mlx-indextts2-vietnamese-8bit",
+        "vanch007/mlx-indextts2-vietnamese-fp32"
+      ],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license mit"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "vanch007/Sirocco-MLX-4bit",
+      "author": "vanch007",
+      "created_at": "2026-09-01",
+      "last_modified": "2026-12-21",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "mlx",
+        "safetensors",
+        "breeze",
+        "apple-silicon",
+        "text-to-speech",
+        "voice-cloning",
+        "speech",
+        "streaming",
+        "en",
+        "zh",
+        "base_model:BreezeBlue/Breeze-TTS-2",
+        "base_model:quantized:BreezeBlue/Breeze-TTS-2",
+        "license:other",
+        "4-bit",
+        "region:us"
+      ],
+      "downloads": 16,
+      "likes": 1,
+      "trending_score": 0.0,
+      "library_name": "mlx",
+      "license": "other",
+      "gated": true,
+      "url": "https://huggingface.co/vanch007/Sirocco-MLX-4bit",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "BreezeBlue/Breeze-TTS-2"
+      ],
+      "variants": [
+        "vanch007/Sirocco-MLX-8bit",
+        "vanch007/Sirocco-MLX-BF16"
+      ],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license other"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "vanch007/VoxMel-0.3B-MLX",
+      "author": "vanch007",
+      "created_at": "2026-11-13",
+      "last_modified": "2026-12-21",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "mlx",
+        "voxmel",
+        "voice-cloning",
+        "mel-spectrogram",
+        "tts",
+        "audio",
+        "apple-silicon",
+        "text-to-speech",
+        "en",
+        "zh",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 1,
+      "trending_score": 0.0,
+      "library_name": "mlx",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/vanch007/VoxMel-0.3B-MLX",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "vanch007/VoxMel-0.6B-MLX",
+      "author": "vanch007",
+      "created_at": "2026-11-13",
+      "last_modified": "2026-12-21",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "mlx",
+        "voxmel",
+        "voice-cloning",
+        "mel-spectrogram",
+        "tts",
+        "audio",
+        "apple-silicon",
+        "text-to-speech",
+        "en",
+        "zh",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 1,
+      "trending_score": 0.0,
+      "library_name": "mlx",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/vanch007/VoxMel-0.6B-MLX",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "vanch007/Audio8-TTS-MLX-8bit",
+      "author": "vanch007",
+      "created_at": "2026-09-03",
+      "last_modified": "2026-12-21",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "mlx",
+        "safetensors",
+        "arktts",
+        "apple-silicon",
+        "tts",
+        "8-bit",
+        "voice-cloning",
+        "streaming",
+        "text-to-speech",
+        "yue",
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "fr",
+        "de",
+        "es",
+        "it",
+        "nl",
+        "pl",
+        "base_model:Edge0/Audio8-TTS-Preview-0.6b",
+        "base_model:finetune:Edge0/Audio8-TTS-Preview-0.6b",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "downloads": 50,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "mlx",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/vanch007/Audio8-TTS-MLX-8bit",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "Audio8/Audio8-TTS-Preview-0.6b"
+      ],
+      "variants": [
+        "vanch007/Audio8-TTS-MLX-BF16"
+      ],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "vanch007/Drama-3-MLX-4bit",
+      "author": "vanch007",
+      "created_at": "2026-10-14",
+      "last_modified": "2026-12-21",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "mlx",
+        "safetensors",
+        "fish_omni",
+        "audio",
+        "text-to-speech",
+        "tts",
+        "voice-cloning",
+        "fish-audio",
+        "drama-3",
+        "moe",
+        "4bit",
+        "apple-silicon",
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "es",
+        "fr",
+        "de",
+        "it",
+        "ru",
+        "pt",
+        "license:other",
+        "bsgemm-moe",
+        "region:us"
+      ],
+      "downloads": 35,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "mlx",
+      "license": "other",
+      "gated": false,
+      "url": "https://huggingface.co/vanch007/Drama-3-MLX-4bit",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [],
+      "variants": [
+        "vanch007/Drama-3-MLX-BF16",
+        "vanch007/Drama-3-MLX-8bit"
+      ],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license other"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "vanch007/FireRedAudio-MLX-8bit",
+      "author": "vanch007",
+      "created_at": "2026-08-22",
+      "last_modified": "2026-12-21",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "mlx",
+        "safetensors",
+        "firered_audio",
+        "apple-silicon",
+        "audio",
+        "speech-recognition",
+        "text-to-speech",
+        "voice-cloning",
+        "speech-editing",
+        "voice-design",
+        "multimodal",
+        "zh",
+        "en",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "downloads": 32,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "mlx",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/vanch007/FireRedAudio-MLX-8bit",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "vanch007/mlx-pocket-tts",
+      "author": "vanch007",
+      "created_at": "2026-09-02",
+      "last_modified": "2026-12-21",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "mlx",
+        "safetensors",
+        "pocket_tts",
+        "apple-silicon",
+        "text-to-speech",
+        "voice-cloning",
+        "pocket-tts",
+        "en",
+        "base_model:kyutai/pocket-tts",
+        "base_model:finetune:kyutai/pocket-tts",
+        "license:cc-by-4.0",
+        "region:us"
+      ],
+      "downloads": 29,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "mlx",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/vanch007/mlx-pocket-tts",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "kyutai/pocket-tts"
+      ],
+      "variants": [],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license cc-by-4.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "SebastianBodza/Kartoffel-TinyVoca-Small",
+      "author": "SebastianBodza",
+      "created_at": "2026-12-17",
+      "last_modified": "2026-12-21",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "pytorch",
+        "onnx",
+        "safetensors",
+        "text-to-speech",
+        "tts",
+        "german",
+        "kartoffel",
+        "tinyvoca",
+        "expressive-tts",
+        "emotion-tts",
+        "conformer",
+        "meanflow",
+        "adaln",
+        "speech-generation",
+        "cpu-tts",
+        "de",
+        "license:cc-by-4.0",
+        "region:us"
+      ],
+      "downloads": 679,
+      "likes": 28,
+      "trending_score": 0.0,
+      "library_name": "pytorch",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/SebastianBodza/Kartoffel-TinyVoca-Small",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 14,
+      "topic_scores": {
+        "speech_models": 12
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: speech generation, text-to-speech (pipeline tag)",
+        "declares license cc-by-4.0",
+        "community likes 28"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "SebastianBodza/Kartoffel-TinyVoca-Nano",
+      "author": "SebastianBodza",
+      "created_at": "2026-12-16",
+      "last_modified": "2026-12-21",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "pytorch",
+        "onnx",
+        "safetensors",
+        "text-to-speech",
+        "tts",
+        "german",
+        "kartoffel",
+        "tinyvoca",
+        "speech-generation",
+        "cpu-tts",
+        "fast-tts",
+        "nsf-istftnet",
+        "wavlm",
+        "de",
+        "license:cc-by-4.0",
+        "region:us"
+      ],
+      "downloads": 669,
+      "likes": 26,
+      "trending_score": 0.0,
+      "library_name": "pytorch",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/SebastianBodza/Kartoffel-TinyVoca-Nano",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 14,
+      "topic_scores": {
+        "speech_models": 12
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: speech generation, text-to-speech (pipeline tag)",
+        "declares license cc-by-4.0",
+        "community likes 26"
+      ],
+      "is_new": true
+    }
+  ]
+}
