@@ -1,0 +1,1999 @@
+{
+  "generated_at": "2026-12-30",
+  "window_start": "2026-12-23",
+  "source_counts": {
+    "arxiv": 75,
+    "semantic_scholar": 53
+  },
+  "errors": [
+    "Semantic Scholar / Audio Understanding & Reasoning: HTTP Error 429: "
+  ],
+  "papers": [
+    {
+      "source": "arxiv",
+      "source_id": "2612.46332",
+      "title": "NAJD: A Parameter-Efficient End-to-End Speech-to-Speech Assistant for Gulf Arabic with a Focus on Najdi",
+      "abstract": "End-to-end spoken language models have demonstrated significant advances in speech understanding and generation. However, Gulf Arabic dialects remain underrepresented in existing research. We introduce NAJD (Najdi Audio for Joint Dialogue), a parameter-efficient end-to-end speech-to-speech assistant for Gulf Arabic, with a particular focus on Najdi, the dialect of central Saudi Arabia. It extends a released two-billion- parameter audio language model to listen to a question, answer it in Najdi text and speak the answer, while its language model stays frozen. Listening and answering train only 24.1M parameters, about 1.4% of the size of the language model. The voice is trained separately and switched on only after the answer is written, so it leaves the text unchanged. A frozen Arabic self-supervised encoder with a small adapter, together with a low-rank adapter on the frozen language model and more training speech, lowers the character error rate (CER) on held-out Najdi speech from 64.0% to 7.7%, the second-lowest of the six systems tested. After training on synthetic conversations, the share of replies that only repeat the question falls from 85% to at most 2%. The talker reads held-out texts with a CER of 3.5% by our listening model and 4.1% by Whisper large-v3. We also show why standard preference optimisation fails on a small talker, and present a guarded version whose CER is about 5 points lower than that of the standard version. On 500 spoken Najdi questions, the system answers 26.6% correctly, against 1.2% for the released model, and two native speakers rate the clarity of 30 spoken answers 3.7 out of 5.",
+      "authors": [
+        "Jumana Alsubhi",
+        "Ahmed Alhusayni",
+        "Abdulrahman Gharawi",
+        "Israa Hamdine",
+        "Ibrahim Aldailami",
+        "Ahmad Shabana"
+      ],
+      "published": "2026-12-29",
+      "updated": "2026-12-29",
+      "url": "https://arxiv.org/abs/2612.46332",
+      "pdf_url": "https://arxiv.org/pdf/2612.46332v1",
+      "doi": "",
+      "venue": "",
+      "categories": [
+        "cs.CL",
+        "cs.SD"
+      ],
+      "code_urls": [],
+      "sources": [
+        "arxiv",
+        "semantic_scholar"
+      ],
+      "score": 25,
+      "topic_scores": {
+        "audio_language_models": 12,
+        "speech_models": 12
+      },
+      "matched_topics": [
+        "Audio & Speech Language Models",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: speech-to-speech",
+        "Audio & Speech Language Models: audio language model, spoken language model",
+        "found in multiple academic sources"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.46938",
+      "title": "When Does Encoder Depth Improve Speech Deepfake Detection? A Study Across Neural Audio Codecs and Bitrates",
+      "abstract": "Truncating a pretrained speech encoder reduces inference cost in speech deepfake detection, but its impact on robustness to neural audio coding remains unclear. We investigate this trade-off by truncating a frozen WavLM Large encoder at different depths and training a separate attentive statistics pooling head for each. Retaining the first third of the encoder reduces median inference latency by 46\\% and achieves a mean equal error rate (EER) of 4.47\\% on the ASVspoof 2021 deepfake benchmark. Through paired evaluations of the same utterances, we find that increasing encoder depth reduces EER under EnCodec but increases it under Descript Audio Codec at 6 kb/s. Doubling the EnCodec bitrate reverses the EER ranking between the two depths, while the deeper detector consistently produces fewer false alarms at the original decision thresholds.",
+      "authors": [
+        "Yuheng Zhang",
+        "Yuxuan Zhou",
+        "Xinshuai Guo",
+        "Tianchi Xu",
+        "Fan Mo",
+        "Shu-Tao Xia"
+      ],
+      "published": "2026-12-29",
+      "updated": "2026-12-29",
+      "url": "https://arxiv.org/abs/2612.46938",
+      "pdf_url": "https://arxiv.org/pdf/2612.46938v1",
+      "doi": "",
+      "venue": "",
+      "categories": [
+        "cs.CR",
+        "cs.SD"
+      ],
+      "code_urls": [],
+      "sources": [
+        "arxiv"
+      ],
+      "score": 24,
+      "topic_scores": {
+        "generative_music_audio": 12,
+        "evaluation_alignment_safety": 12
+      },
+      "matched_topics": [
+        "Generative Music & Audio",
+        "Evaluation, Alignment, Safety & Copyright"
+      ],
+      "reasons": [
+        "Generative Music & Audio: neural audio codec",
+        "Evaluation, Alignment, Safety & Copyright: speech deepfake"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.46294",
+      "title": "LegatoServe: Goodput-Optimized Serving for Real-Time Streaming Text-to-Speech",
+      "abstract": "Streaming text-to-speech (TTS) and speech-output omni-modal serving balances time-to-first-audio (TTFA) and playback-continuity service-level objectives (SLOs) against per-GPU goodput. Unlike text generation, where prefill produces the first token, typical streaming TTS runs several autoregressive (AR) decode steps before the vocoder emits the first audio chunk, whereas subsequent decode steps only need to keep pace with playback. Prefill-decode disaggregation still places all decode steps on the same GPUs, trading TTFA-bounded step latency against large-batch throughput. We present LegatoServe, a goodput-optimized streaming TTS serving system coordinating execution, scheduling, and placement. LegatoServe separates first-audio generation from large-batch continuation across dedicated prefill, initial-decode, and continuation-decode pools. Requests migrate at frame boundaries while buffered audio masks the handoff, allowing continuation GPUs to form large batches without delaying TTFA. LegatoServe pairs this architecture with profile-driven capacity planning, duration-aware continuation routing, playback-slack scheduling under bursts, and a state-reuse audio detokenizer. On 24 NVIDIA H20 GPUs under a 200 ms TTFA and stall-free playback SLO, LegatoServe outperforms optimized monolithic and AR/vocoder-split baselines by up to 4.55x and 2.84x in goodput across short, medium, and mixed S2-Pro workloads. On Qwen3-TTS, where a lightweight vocoder reverses the optimal placement, our planner selects monolithic in-process detokenization on short-to-mixed workloads, avoiding the over-4x goodput loss of AR/vocoder-split, and activates P-I-C on extended-long passages for a 1.26x gain over monolithic serving. On Drama 3, a 35B mixture-of-experts model, LegatoServe on eight H20 GPUs sustains 1.39-1.40x the goodput of optimized monolithic serving and 1.70-1.91x that of AR/vocoder-split.",
+      "authors": [
+        "Fei Fang",
+        "Yuchu Luo",
+        "Yuhan Zhou",
+        "Bokai Xu",
+        "Shaolei Zhang",
+        "Ziyang Ma",
+        "Chen Qian"
+      ],
+      "published": "2026-12-29",
+      "updated": "2026-12-29",
+      "url": "https://arxiv.org/abs/2612.46294",
+      "pdf_url": "https://arxiv.org/pdf/2612.46294v1",
+      "doi": "",
+      "venue": "Code: https://github.com/Open-Interaction-Lab/LegatoServe",
+      "categories": [
+        "cs.DC"
+      ],
+      "code_urls": [
+        "https://github.com/Open-Interaction-Lab/LegatoServe"
+      ],
+      "sources": [
+        "arxiv",
+        "semantic_scholar"
+      ],
+      "score": 18,
+      "topic_scores": {
+        "generative_music_audio": 5,
+        "speech_models": 10
+      },
+      "matched_topics": [
+        "Generative Music & Audio",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech",
+        "Generative Music & Audio: audio generation",
+        "has open-source code link",
+        "found in multiple academic sources"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.41009",
+      "title": "Creating Music as a Go Player: a Process Reward Model of Music Generation",
+      "abstract": "Evaluating and aligning music generation systems remains challenged by the gap between static, outcome-level labels and the intrinsically dynamic, process-dependent nature of musical quality. Existing post-training methods rely primarily on coarse global rewards, restricting fine-grained policy optimization and leaving models incapable of localized error correction. Inspired by value function temporal difference (TD) learning in computer Go (e.g., AlphaGo)--where dense intermediate values are derived from sparse outcomes--we introduce MusicGo, a process reward model that assigns dense temporal rewards to partial musical sequences. By framing process reward estimation as predicting the likelihood that a prefix leads to a high-quality completion within a TD framework, MusicGo converts sparse track-level preferences into fine-grained process supervision with minimal human process annotations. Correspondingly, we release MusPR, the first dataset for training and validating process reward models in music generation. Furthermore, we evaluate MusicGo in offline and online reinforcement learning settings and present PassGRPO (Passage-level Group Relative Policy Optimization), an enhanced GRPO variant that executes policy updates at passage granularity to produce structurally coherent generations. By establishing frame-level reward diagnostics and passage-wise gradient updating, our framework lays a precedent for targeted music revision, localized inpainting, and fine-grained interactive editing.",
+      "authors": [
+        "Ziya Zhou",
+        "Hongrui Wang",
+        "Haotian Zhou",
+        "Jiahao Pan",
+        "Bei Liu",
+        "Zecheng Li",
+        "Jing Li",
+        "Jiaxin Yang",
+        "Wei Xue",
+        "Yike Guo"
+      ],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.41009",
+      "pdf_url": "https://arxiv.org/pdf/2612.41009v1",
+      "doi": "10.48550/arxiv.2612.41009",
+      "venue": "16 pages, 2 figures, 11 tables",
+      "categories": [
+        "cs.CL",
+        "cs.SD"
+      ],
+      "code_urls": [],
+      "sources": [
+        "arxiv",
+        "semantic_scholar"
+      ],
+      "score": 11,
+      "topic_scores": {
+        "generative_music_audio": 10
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: music generation",
+        "found in multiple academic sources"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.46221",
+      "title": "RAPTORS: Overlap-aware Speech-augmented Language Modeling for Speaker Diarization and Recognition via Overlap Event Vector",
+      "abstract": "Speaker diarization and recognition (SDR) aims to jointly determine 'who spoke when and what was said,' figuring prominently in conversational speech. Recent advances in large language models (LLMs) have catalyzed the development of unified speech-language models (SLMs), recasting SDR into next-word prediction. Despite impressive progress, the performance of SLM-based SDR models remains capped in overlapping regions, resulting in degraded transcription quality and diarization accuracy. To this end, we propose RAPTORS (Robust Acoustic Prompting for Temporal Overlap-aware Recognition with SLMs), a novel SLM-based SDR system augmenting the backbone LLM with overlap acoustic cues. To seamlessly integrate with any off-the-shelf overlapping speech detector, we introduce an overlap event vector for adapting speech representations in overlapped regions. Furthermore, a perturbation training strategy is devised to bolster model robustness against potential detection errors. Experiments on AMI-SDM and AliMeeting across performance levels of overlapping speech detectors demonstrate the superiority of RAPTORS over several cutting-edge baselines.",
+      "authors": [
+        "Jhih-Rong Guo",
+        "Bi-Cheng Yan",
+        "Tien-Hong Lo",
+        "Jeih-weih Hung",
+        "Berlin Chen"
+      ],
+      "published": "2026-12-29",
+      "updated": "2026-12-29",
+      "url": "https://arxiv.org/abs/2612.46221",
+      "pdf_url": "https://arxiv.org/pdf/2612.46221v1",
+      "doi": "",
+      "venue": "Submitted to ICASSP 2027",
+      "categories": [
+        "eess.AS"
+      ],
+      "code_urls": [],
+      "sources": [
+        "arxiv",
+        "semantic_scholar"
+      ],
+      "score": 8,
+      "topic_scores": {
+        "audio_language_models": 7
+      },
+      "matched_topics": [
+        "Audio & Speech Language Models"
+      ],
+      "reasons": [
+        "Audio & Speech Language Models: speech-language model",
+        "found in multiple academic sources"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.46021",
+      "title": "PATH: Policy Learning for Audio-Grounded Tool Use in Hop-Aware Agentic Retrieval-Augmented Spoken Question Answering",
+      "abstract": "Existing spoken question answering (SQA) benchmarks are largely closed-book, with answers available from speech alone. Yet real-world questions often require external and potentially time-varying knowledge. To answer such questions, a Large Audio-Language Model (LALM) must identify spoken clues, decide whether to search, formulate a query and reason over retrieved evidence. We define this setting as agentic retrieval-augmented SQA (RagSQA). To learn this policy, we introduce RagSQA-Corpus, containing 11,332 audio-grounded tool-use trajectories over 38.68 hours of audio. Building on this corpus, we propose a Policy learning framework for Audio-grounded Tool use with adaptive retrieval Hops (PATH). We introduce RagSQA-Bench for live web-rollout evaluation with 1,189 held-out samples spanning Direct Answer, Single Retrieval and Multiple Retrieval questions. Under live web rollouts, PATH improves overall F1 by 38.4 points over direct answering and by 40.2 points over an agent harness with the same Qwen2-Audio backbone. PATH turns web search from a callable tool into an audio-grounded retrieval policy for SQA. Data and code will be released.",
+      "authors": [
+        "Yuwen Wang",
+        "Tian-hao Zhang",
+        "Ziyang Jiang",
+        "Yilin Ren",
+        "Xueyan Chen",
+        "Qingyu Pan",
+        "Chen Feng",
+        "Xinyuan Qian"
+      ],
+      "published": "2026-12-29",
+      "updated": "2026-12-29",
+      "url": "https://arxiv.org/abs/2612.46021",
+      "pdf_url": "https://arxiv.org/pdf/2612.46021v1",
+      "doi": "",
+      "venue": "",
+      "categories": [
+        "cs.AI"
+      ],
+      "code_urls": [],
+      "sources": [
+        "arxiv",
+        "semantic_scholar"
+      ],
+      "score": 8,
+      "topic_scores": {
+        "audio_language_models": 7
+      },
+      "matched_topics": [
+        "Audio & Speech Language Models"
+      ],
+      "reasons": [
+        "Audio & Speech Language Models: audio-language model",
+        "found in multiple academic sources"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "semantic_scholar",
+      "source_id": "a88880732813274b52a3a2abd3779a27f9ade0c6",
+      "title": "Syllable-Level CTC Decoding with Frozen Self-Supervised Encoders for Low-Resource Automatic Speech Recognition",
+      "abstract": "Frozen self-supervised encoders with a lightweight trainable decoder are a low-compute ASR recipe for low-resource languages. We study this recipe for Nepali using a frozen WavLM encoder and a Connectionist Temporal Classification (CTC)-based decoder, comparing character-level and pronunciation-aware syllable-level tokenization. A syllable-level CTC head with a single linear layer initially performs far worse than a character-level one. This is a capacity problem, not a weakness of syllable tokenization: a single encoder frame cannot resolve the larger syllable vocabulary. Adding a bidirectional LSTM fixes this, and syllable tokenization then outperforms character tokenization. Auditing the benchmark split, we find that 66.5% of test transcripts appear verbatim in the training data. This leakage changes which language-model fusion configuration performs best. Our strongest in-domain encoder, WavLM-large, fails on a second, outof-domain test set (Common Voice ne-NP), consistent with an untuned frozen-layer choice. The best honest, leakage-free result reaches 32.76% WER. Based on this observation, we can conclude that standard evaluation practices can substantially overstate ASR performance, specially in low-resource settings.",
+      "authors": [
+        "Rupak Raj Ghimire",
+        "Prakash Poudyal",
+        "Bal Krishna Bal"
+      ],
+      "published": "2026-12-30",
+      "updated": "2026-12-30",
+      "url": "https://www.semanticscholar.org/paper/a88880732813274b52a3a2abd3779a27f9ade0c6",
+      "pdf_url": "https://doi.org/10.5121/ijnlc.2026.15602",
+      "doi": "10.5121/ijnlc.2026.15602",
+      "venue": "International Journal on Natural Language Computing",
+      "categories": [],
+      "code_urls": [],
+      "sources": [
+        "semantic_scholar"
+      ],
+      "score": 6,
+      "topic_scores": {
+        "speech_models": 6
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: automatic speech recognition"
+      ],
+      "is_new": true
+    },
+    {
+      "source": "arxiv",
+      "source_id": "2612.41246",
+      "title": "Dual-Contrastive Sparse Autoencoders Reveal Features of Musical Interpretation",
+      "abstract": "For decades, philosophers and musicologists have debated which features of a performance are constitutive of the work and which express how it is being interpreted. Computational evidence has been hard to assemble: audio embedding models conflate work identity with performance style, and existing interpretability tools for music generators recover flat dictionaries that mix the two. We address this gap with the dual-contrastive sparse autoencoder (DC-SAE), a two-branch sparse autoencoder that uses coarse work-level metadata to factor a frozen music transformer's residual stream into work-identity and performance-variation subspaces. Across jazz-standard, classical-work, and pop-cover corpora of Western art and popular music, and two generative music transformers (MusicGen and Magenta RealTime 2), the resulting decomposition is supported by probes and a feature gallery that surfaces musically interpretable concepts. Without performer supervision, the variation branch predicts performer labels, which on these corpora entangle musicianship with instrumentation, venue, and production. Steering generation along single variation-branch features shifts outputs toward the features' descriptions, which listeners rate as a better fit than alternatives. Together, these results indicate that generative music transformers contain a model-internal representation of musical interpretation that can be recovered, interpreted, and steered.",
+      "authors": [
+        "Jan Chen",
+        "Manuel Cherep",
+        "Pattie Maes",
+        "Nikhil Singh"
+      ],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.41246",
+      "pdf_url": "https://arxiv.org/pdf/2612.41246v1",
+      "doi": "10.48550/arxiv.2612.41246",
+      "venue": "Published at NeurIPS 2026 (main track)",
+      "categories": [
+        "cs.AI"
+      ],
+      "code_urls": [],
+      "sources": [
+        "arxiv",
+        "semantic_scholar"
+      ],
+      "score": 6,
+      "topic_scores": {
+        "generative_music_audio": 5
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: musicgen",
+        "found in multiple academic sources"
+      ],
+      "is_new": true
+    }
+  ],
+  "models": [
+    {
+      "repo_id": "LiZesheng/ShiKuang",
+      "author": "LiZesheng",
+      "created_at": "2026-12-29",
+      "last_modified": "2026-12-30",
+      "pipeline_tag": "text-to-audio",
+      "tags": [
+        "pytorch",
+        "symbolic-music",
+        "midi",
+        "music-generation",
+        "discrete-diffusion",
+        "text-to-music",
+        "polyphonic-music",
+        "autoregressive",
+        "text-to-audio",
+        "dataset:amaai-lab/MidiCaps",
+        "arxiv:2612.39052",
+        "license:mit",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 13,
+      "trending_score": 0.0,
+      "library_name": "pytorch",
+      "license": "mit",
+      "gated": false,
+      "url": "https://huggingface.co/LiZesheng/ShiKuang",
+      "card_text": "---\ndatasets:\n- amaai-lab/MidiCaps\nlibrary_name: pytorch\nlicense: mit\npipeline_tag: text-to-audio\ntags:\n- symbolic-music\n- midi\n- music-generation\n- discrete-diffusion\n- text-to-music\n- polyphonic-music\n- autoregressive\n---\n\n# ShiKuang: Autoregressive in Time, Parallel in Polyphony\n\nOfficial model weights for **ShiKuang** and **Text-ShiKuang** — a hierarchical symbolic music generator that is *autoregressive across musical onsets* and *parallel discrete masked diffusion across simultaneous polyphonic notes*, presented in [ShiKuang: Autoregressive in Time, Parallel in Polyphony](https://huggingface.co/papers/2612.39052).\n\n- **Code Repository:** [https://github.com/LIZESHENG13/ShiKuang](https://github.com/LIZESHENG13/ShiKuang)\n- **Interactive Audio Showcase:** [https://lizesheng13.github.io/ShiKuang/](https://lizesheng13.github.io/ShiKuang/)\n\n---\n\n## Released Checkpoints\n\nAll five checkpoints are pure inference weights (`model`, `step`, `val_score`, `args` in FP32, zero optimizer state) selected at their validation minimum (`best.pt`).\n\n| Directory | Task & Corpus | Params | Training Budget (`best.pt` step) | Headline Metrics | Size |\n| :--- | :--- | :---: | :---: | :--- | :---: |\n| `shikuang-sod-127m/` | Unconditional & Zero-Shot C1–C4 (SOD Orchestral) | 127M | 12k updates (`step=3,000`) | OA **0.9000** ($T{=}1$) · FMD **4.46** ($T{=}2$) · Cons **0.9240** ($T{=}4$) · 111.9 n/s | 488 MB |\n| `shikuang-lakhclean-127m/` | Unconditional Multi-Track (LakhClean) | 127M | 16k updates (`step=16,000`) | OA **0.8800** ($T{=}4$) · FMD **3.30** ($T{=}1$) · Cons **0.8804** ($T{=}4$) | 487 MB |\n| `shikuang-pop909-127m/` | Unconditional Pop Piano (POP909) | 127M | 6k updates (`step=500`) | OA **0.9174** ($T{=}2$) · FMD **7.29** ($T{=}2$) | 486 MB |\n| `shikuang-pop1k7-127m/` | Unconditional Pop Piano (Pop1k7) | 127M | 7.5k updates (`step=1,000`) | OA **0.9143** ($T{=}1$) · FMD **2.58** ($T{=}4$) | 486 MB |\n| `text-shikuang-midicaps-164m/` | Text-to-MIDI (MidiCaps, 151k train) | 164M + frozen Flan-T5-Base | **40k updates** (`step=40,000`) | **82.30%** Inst F1 / **68.0%** Exact Cov / 132.8 n/s ($T{=}1$); **81.55%** F1 / **0.9716** SC / **73.5%** Key ($T{=}4$) | 637 MB |\n\n> **4-Corpus Unconditional Mean (Table 1):** `ShiKuang` achieves **0.8968 OA** ($T{=}1$) and **4.56 FMD** ($T{=}2$), outperforming REMI (0.8664 / 6.40), Compound Word (0.8539 / 9.96), MMT (0.7852 / 67.14), NMT (0.8718 / 7.08), and Amadeus (0.8743 / 14.02) at **1.6–4.3×** higher single-stream speed.\n>\n> **Blinded Audio-LLM-as-a-Judge (MidiCaps 5-Way, 12 prompts × 5 cyclic rotations × 3 judge families = 180 runs):** Full 40k `Text-ShiKuang (T=4)` ranks **#1 in both Text Alignment and Musical Quality across all three judges** (Gemini Neon, GPT-6.3 Astra, Qwen2.5-Omni-7B), beating 8-step `AMADEUS-S (T=8)` at half the diffusion passes (`3.61/3.47` vs. `3.13/3.12`; `41.1%` solo win rate, `63.3%` combined `T=1+T=4` win share vs. `31.1%` for `AMADEUS-S T=8` and `2.2%` for `Text2midi`).\n\n---\n\n## Quickstart\n\nInstall `huggingface_hub` and clone the official code repository:\n\n```bash\npip install huggingface_hub torch\ngit clone https://github.com/LIZESHENG13/ShiKuang.git\ncd ShiKuang\n```\n\nDownload any checkpoint directly via Python:\n\n```python\nfrom huggingface_hub import hf_hub_download\n\n# Example 1: Full 40k Text-to-MIDI checkpoint (MidiCaps)\ntext_ckpt = hf_hub_download(\n    repo_id=\"LiZesheng/ShiKuang\",\n    filename=\"text-shikuang-midicaps-164m/best.pt\",\n)\n\n# Example 2: Unconditional & Zero-Shot C1-C4 Orchestral checkpoint (SOD) + vocab\nsod_ckpt = hf_hub_download(\n    repo_id=\"LiZesheng/ShiKuang\",\n    filename=\"shikuang-sod-127m/best.pt\",\n)\nsod_vocab = hf_hub_download(\n    repo_id=\"LiZesheng/ShiKuang\",\n    filename=\"shikuang-sod-127m/vocab_SOD_nb5.json\",\n)\n```\n\n> **Note for `text-shikuang-midicaps-164m`:** The text encoder is standard frozen `google/flan-t5-base` (downloaded automatically via `transformers` on first run).\n\nVerify integrity against `SHA256SUMS.txt`:\n\n```bash\nsha256sum -c SHA256SUMS.txt\n```\n\n---\n\n## License\n\nReleased under the **MIT License** (see `LICENSE`). Underlying training corpora (SOD, LakhClean, POP909, Pop1k7, MidiCaps) remain governed by their respective academic dataset licenses.",
+      "arxiv_ids": [
+        "2612.39052"
+      ],
+      "datasets": [
+        "amaai-lab/MidiCaps"
+      ],
+      "base_models": [],
+      "variants": [],
+      "score": 53,
+      "topic_scores": {
+        "music_foundation_models": 8,
+        "generative_music_audio": 41
+      },
+      "matched_topics": [
+        "Music Foundation Models & Representations",
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-music, text to music, music generation",
+        "Music Foundation Models & Representations: symbolic music",
+        "model card links an arXiv paper",
+        "declares license mit"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "goldhub/Ruach_Studio_Models_v2",
+      "author": "goldhub",
+      "created_at": "2026-10-04",
+      "last_modified": "2026-12-30",
+      "pipeline_tag": "text-to-audio",
+      "tags": [
+        "ggml",
+        "diffusers",
+        "safetensors",
+        "gguf",
+        "music-generation",
+        "yue2",
+        "text-to-image",
+        "ruach-studio",
+        "text-to-music",
+        "song-generation",
+        "lyrics-to-song",
+        "suno-alternative",
+        "text-to-audio",
+        "arxiv:2503.08638",
+        "base_model:m-a-p/YuE2-3B",
+        "base_model:quantized:m-a-p/YuE2-3B",
+        "license:other",
+        "region:us"
+      ],
+      "downloads": 228022,
+      "likes": 533,
+      "trending_score": 0.0,
+      "library_name": "ggml",
+      "license": "other",
+      "gated": false,
+      "url": "https://huggingface.co/goldhub/Ruach_Studio_Models_v2",
+      "card_text": "---\nlicense: other\nlicense_name: mixed-non-commercial\nlicense_link: LICENSE.md\ntags:\n- music-generation\n- yue2\n- gguf\n- text-to-image\n- ruach-studio\n- text-to-music\n- song-generation\n- lyrics-to-song\n- suno-alternative\nlibrary_name: ggml\nbase_model: m-a-p/YuE2-3B\nbase_model_relation: quantized\npipeline_tag: text-to-audio\n---\n\n# Ruach Studio · Models v2\n\n<p align=\"center\"><img src=\"https://ruachstudio.art/assets/ruach-banner.png\" alt=\"Ruach Studio · OSEM: Open Source, Engaged &amp; Musical\" width=\"760\"></p>\n\n<p align=\"center\"><a href=\"https://ruachstudio.art\">Website</a> · <a href=\"https://github.com/igrbible/Ruach_Studio\">GitHub</a> · <a href=\"https://github.com/igrbible/Ruach_Studio/blob/main/docs/GUIDE.md\">The guide</a></p>\n\n> Ruach Studio is open music generation that runs on your own hardware: the model, the score, the adapters and every take stay yours, and nothing is rented by the token. Open models are now good enough to stand on their own, and what was missing is the studio around them: that is what we build, in the open. Music should be free to make and to share: whoever has no voice, no instrument and no studio still has the right to lay their thoughts and feelings onto sound.\n\n> **⚠ Not on free cloud GPUs.** Ruach Studio does not run on Google Colab, Kaggle or any free notebook GPU, so don't spend an evening on it there: it is a whole studio, not a notebook. It builds its C++/CUDA engine on the machine it lives on, keeps a server and a lab of Python services running beside it, and takes about 30–34 GB of disk (70–77 GB with the Artist). A free session's card, memory, wiped disk and hours-long limit cannot hold that. It wants your own computer (Linux first; Windows 11 as a beta, a Mac with Apple Silicon as an experiment), or a server you rent and keep, with an NVIDIA card: 24 GB for everything, 8 GB or more for songs with the smaller model copies.\n\nEverything [Ruach Studio](https://github.com/igrbible/Ruach_Studio) runs on, in one place and laid out as its own folders: the music model and its decoders, the transcriber, the stems' and the sound upscaler's models, Whisper, the style listener, the studio's own adapters, the LoRA Trainer's base, and the Artist's painters with the adapters their authors let be shared. About 1,700 files, 501 GB. What lies here is what the studio paints, sings and trains with. Its own models are not here but in their own repositories: [YuE2-RS-FTW-4.6B v2](https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2), its default, [the fine-tunes](https://huggingface.co/goldhub/YuE2-RS-Finetunes) and [the decoders](https://huggingface.co/goldhub/YuE2-VAE-RS-x3); a few files whose licence names no right to copy them come from their authors.\n\n**Nothing here is ours but the conversions and the studio's own adapters.** Every other file is its authors' work, unchanged, under its authors' licence, credited below and line by line in `MANIFEST.tsv`. Not affiliated with M-A-P, Comfy Org, Mothersuperior, HaileyStorm, atomtanstudio, storagejuju, OpenAI, Systran, Meta, the Qwen team, Unsloth, lightx2v, Falconsai, prithivMLmods, Civitai or the authors named below. If you are an author and want a file of yours taken down, open a discussion here and it goes.\n\n> **An independent project · 独立项目.** Ruach Studio is an independent project. We are not affiliated with [m-a-p](https://huggingface.co/m-a-p) and not endorsed by it. Our fine-tunes and grown models are based on the weights m-a-p published openly, and that is all that connects us.\n>\n> Ruach Studio 是独立项目，与 m-a-p 没有任何隶属关系，也未获其背书。我们的微调模型和加深模型以 m-a-p 公开发布的权重为基础，我们之间的联系仅此而已。\n\n## Take what you need\n\nThe studio's own install (`./fetch-models.sh`) takes what your card can run, at a pinned revision, checking each file. By hand, from the studio's root:\n\n```bash\nhf download goldhub/Ruach_Studio_Models_v2 --local-dir . --include \"models/YuE2-3B-Q8_0.gguf\" \"models/YuE2-Vae-F32.gguf\" \"models/SheetSage2-Q8_0.gguf\" \"models/MERT-v2-FullSong-Q8_0.gguf\"   # to sing: 5.3 GB\nhf download goldhub/Ruach_Studio_Models_v2 --local-dir . --include \"models/YuE2-Vae-*\"                                                                   # the other decoders\nhf download goldhub/Ruach_Studio_Models_v2 --local-dir . --include \"models/SheetSage2-Refined-F16.gguf\" \"models/SheetSage2-Refined/*\"                 # the second transcriber (beside SheetSage2): 0.16 GB\nhf download goldhub/Ruach_Studio_Models_v2 --local-dir . --include \"whisper/*\" \"separation/*\" \"universr/*\"                                               # Whisper, stems, the sound's upscaler\nhf download goldhub/Ruach_Studio_Models_v2 --local-dir . --include \"artwork/upscalers/*\" \"licenses/upscalers/*\"                                    # the Artist's upscalers\nhf download goldhub/Ruach_Studio_Models_v2 --local-dir . --include \"artwork/Qwen-Image-2512/gguf/*Q4_K_M*\" \"artwork/Qwen-Image-2512/lightning/*\" \"artwork/Qwen-Image-2512/*.json\" \"artwork/Qwen-Image-2512/scheduler/*\" \"artwork/Qwen-Image-2512/tokenizer/*\" \"artwork/Qwen-Image-2512/text_encoder/*\" \"artwork/Qwen-Image-2512/vae/*\" \"artwork/Qwen-Image-2512/transformer/*\"   # the Artist on 16 GB\nhf download goldhub/Ruach_Studio_Models_v2 --local-dir . --include \"checkpoints/comfy/checkpoints/yue2_3b_bf16.safetensors\" \"checkpoints/MERT-v2-FullSong/*\" \"checkpoints/yue2-mothersuperior-realaudio-tokenizer-v4/*\"   # the LoRA Trainer's base: 10.5 GB\n```\n\n## Known by its content, not its name\n\n`SHA256SUMS` holds each file's SHA-256 (as `sha256sum -c SHA256SUMS` reads it, and as Hugging Face knows the file). `MANIFEST.tsv` adds, for each `.safetensors`, the SHA-256 of its tensors alone (their names and data, its header's metadata aside), with each file's origin and licence. A file renamed after download, or an adapter whose header was rewritten, is the same file or the same adapter all the same: the studio looks for what it needs by these sums, not by the name it was published under.\n\n## What is here\n\n| folder | size | what for | from | licence |\n|---|---|---|---|---|\n| `models/` | 22.1 GB | **YuE2-3B** (BF16, Q8_0, Q6_K, Q5_K_M), its decoders (**Standard**, **Legacy**, the 0.666 **Blend**) and the score's transcriber: **SheetSage2**'s head with **MERT-v2-FullSong** beside it (F32, Q8_0 each), and Mothersuperior's realaudio **tokenizer** head (F32, Q8_0) | [m-a-p/YuE2-3B](https://huggingface.co/m-a-p/YuE2-3B) and its siblings as GGUF ([Serveurperso/YuE2-GGUF](https://huggingface.co/Serveurperso/YuE2-GGUF)); Legacy and Blend converted by the studio from [m-a-p/YuE2-Vae-legacy](https://huggingface.co/m-a-p/YuE2-Vae-legacy) and [Mothersuperior/YuE2-Vae-merge-0.666](https://huggingface.co/Mothersuperior/YuE2-Vae-merge-0.666) | CC BY-NC 4.0 |\n| `whisper/` | 3.1 GB | Whisper large-v3 (CTranslate2, float16): the lyrics heard, the takes checked | [Systran/faster-whisper-large-v3](https://huggingface.co/Systran/faster-whisper-large-v3) | MIT |\n| `separation/demucs/` | 0.39 GB | the stems (htdemucs_ft) and the stemmer's HTDemucs 6s engine (drums, bass, guitar, piano, other) | [facebookresearch/demucs](https://github.com/facebookresearch/demucs) | MIT |\n| `universr/` | 0.23 GB | the sound's upscaler (the top of a take redrawn) | [woongzip1/universr-audio](https://huggingface.co/woongzip1/universr-audio) | CC BY 4.0 |\n| `checkpoints/comfy/`, `checkpoints/MERT-v2-FullSong/`, `checkpoints/yue2-mothersuperior-realaudio-tokenizer-v4/` | 14.5 GB | the LoRA Trainer's base: YuE2-3B whole in one file (bf16, or int8 for a smaller card), MERT-v2-FullSong (the set's latent cache hears with it) and the realaudio tokenizer head | [Comfy-Org/YuE2](https://huggingface.co/Comfy-Org/YuE2), [m-a-p/MERT-v2-FullSong](https://huggingface.co/m-a-p/MERT-v2-FullSong) (its `LICENSE` and notices beside it), [Mothersuperior/yue2-mothersuperior-realaudio-tokenizer-v4](https://huggingface.co/Mothersuperior/yue2-mothersuperior-realaudio-tokenizer-v4) (its card beside it) | CC BY-NC 4.0 |\n| `checkpoints/Qwen2.5-Omni-7B-GGUF/` | 35.7 GB | the style listener (hears a training set and writes each song's tags) and the Artist's critic: six quants, two projectors | Qwen2.5-Omni-7B as GGUF: [ggml-org](https://huggingface.co/ggml-org/Qwen2.5-Omni-7B-GGUF), [unsloth](https://huggingface.co/unsloth/Qwen2.5-Omni-7B-GGUF) in `unsloth/`, [mradermacher](https://huggingface.co/mradermacher/Qwen2.5-Omni-7B-GGUF) in `mradermacher/` | Apache-2.0 (Qwen's `LICENSE`, beside the GGUFs; ggml-org's card names it qwen-research, its link leads to the same Apache-2.0) |\n| `checkpoints/Qwopus3.5-9B-GGUF/` | 12.1 GB | the Writer's own language model, through llama.cpp's llama-server, text only: **quality** (the AutoRound 4 bits moved into Q4_0 bit for bit, what was kept in BF16 at Q8_0; 6.7 GB, a 12 GB card) and **compact** (the same 4 bits byte for byte, the embeddings Q4_K, the output Q6_K, the linear attention Q5_K; 5.5 GB, an 8 GB card) | [Jackrong/Qwopus3.5-9B-v3](https://huggingface.co/Jackrong/Qwopus3.5-9B-v3), a fine-tune of [Qwen/Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B); quantized for Ruach Studio with [AutoRound](https://github.com/intel/auto-round) (W4A16, symmetric, group 32), the vision tower and the MTP head left out | Apache-2.0 (the `LICENSE` beside the GGUFs) |\n| `loras/` | 1.9 GB | the Kit's library of adapters, the ones their authors license (below); the studio's own: duduk and shofar, six voices by their kind (contralto, baritenor, bass) | the authors below; [goldhub/Ruach_Studio_LoRAs](https://huggingface.co/goldhub/Ruach_Studio_LoRAs) | CC BY-NC 4.0 |\n| `artwork/Qwen-Image-2512/` | 129.5 GB | the Artist's main painter: its parts, the GGUFs (Q4_K_M for 16 GB, Q6_K for 24 GB), Lightning (8 steps), and four fp8 single files for 24 GB: its own **BASE** and the fine-tunes **IntoRealism**, **JibMix**, **Real** | [Qwen/Qwen-Image-2512](https://huggingface.co/Qwen/Qwen-Image-2512), [unsloth/Qwen-Image-2512-GGUF](https://huggingface.co/unsloth/Qwen-Image-2512-GGUF), [lightx2v/Qwen-Image-2512-Lightning](https://huggingface.co/lightx2v/Qwen-Image-2512-Lightning); the fine-tunes from Civitai by enzino, J1B and wikeeyang | Apache-2.0; the fine-tunes their authors' (share and sell) |\n| `artwork/Qwen-Image-2.1/` | 33.1 GB | the painter that letters and edits a finished picture | [Qwen/Qwen-Image-2.1](https://huggingface.co/Qwen/Qwen-Image-2.1), unchanged, with its `LICENSE` and the `NOTICE` it asks for | Qwen Research Licence: research and evaluation only |\n| `artwork/Qwen3-4B-Instruct-2507/` | 8.1 GB | the covers' prompt writer | [Qwen/Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) | Apache-2.0 |\n| `artwork/nsfw-filter/` | 0.34 GB | the covers' content filter | [Falconsai/nsfw_image_detection](https://huggingface.co/Falconsai/nsfw_image_detection) | Apache-2.0 |\n| `artwork/upscalers/` | 2.83 GB | the Artist's upscalers (a picture made 2 or 4 times as large, in passes): the 35 whose authors let them be shared | their authors on OpenModelDB and Civitai, below | CC BY 4.0, CC BY-NC-SA 4.0, WTFPL, BSD-3-Clause, Apache-2.0, CC0 |\n| `artwork/loras/` | 7.5 GB | the Artist's adapters their authors let be shared: for 2512 Film Photography, Photostyle by Sean Archer (SFW), Sketch Smudge, Lightning in 4 steps (bf16, fp32) and 8 (fp32); for 2.1 Fantasy ArtStyle, Frank Frazetta, GPT-Image-2 Anime, Lenovo UltraReal | Civitai: bluejaysierra, FASCIUM, aimann, tarn59, makimakimakima12138, Danrisi; [prithivMLmods/Qwen-Image-Sketch-Smudge](https://huggingface.co/prithivMLmods/Qwen-Image-Sketch-Smudge); Lightning by lightx2v | each its author's: share and sell (Civitai); Sketch Smudge and Lightning Apache-2.0 |\n| `models/muscriptor/` | 3.57 GB | the Refiner's sound to MIDI (MuScriptor small, medium, large; f16 GGUF), its `LICENSE` and `NOTICE.md` beside it | [DamRsn/muscriptor-gguf](https://huggingface.co/DamRsn/muscriptor-gguf), of [MuScriptor](https://huggingface.co/MuScriptor) by Mirelo and Kyutai | CC BY-NC 4.0 |\n| `checkpoints/YuE2-Vae/`, `checkpoints/YuE2-Vae-legacy/`, `checkpoints/YuE2-Vae-merge-0.666/` | 1.59 GB | the three decoders as their authors publish them (safetensors), the sources of the GGUFs in `models/`, with their cards and licences | [m-a-p/YuE2-Vae](https://huggingface.co/m-a-p/YuE2-Vae), [m-a-p/YuE2-Vae-legacy](https://huggingface.co/m-a-p/YuE2-Vae-legacy), [Mothersuperior/YuE2-Vae-merge-0.666](https://huggingface.co/Mothersuperior/YuE2-Vae-merge-0.666) | CC BY-NC 4.0 |\n| `checkpoints/MERT-v2-30s/` | 2.53 GB | MERT-v2 for 30-second clips, kept beside MERT-v2-FullSong as m-a-p publishes it, its `LICENSE` and notices beside it | [m-a-p/MERT-v2-30s](https://huggingface.co/m-a-p/MERT-v2-30s) | CC BY-NC 4.0 |\n| `checkpoints/SheetSage2/` | 0.23 GB | the transcriber as m-a-p publishes it (safetensors and its code), the source of `models/SheetSage2-*.gguf` | [m-a-p/SheetSage2](https://huggingface.co/m-a-p/SheetSage2) | CC BY-NC 4.0 |\n| `models/SheetSage2-Refined-F16.gguf`, `models/SheetSage2-Refined/` | 0.16 GB | the second transcriber: anime-song's **SheetSage2-Refined** (odd meters and meter changes, slash and tension chords, keys with modes), an overlay the engine reads with `models/SheetSage2-*.gguf` and its MERT beside it; its `LICENSE` and `NOTICE.md` in the folder | [anime-song/SheetSage2-Refined](https://huggingface.co/anime-song/SheetSage2-Refined), as GGUF by the studio with the converter of scragnog's [HOT-Step CPP](https://github.com/scragnog/HOT-Step-CPP) (its `NOTICE.md` says it step by step) | CC BY-NC 4.0 |\n| `checkpoints/yue2-mothersuperior-realaudio-tokenizer-v4/` (the rest) | 2.70 GB | the realaudio tokenizer's other heads and NAR adapters (v4, v5, v8, v9; fp32, bf16, ComfyUI), beside the head the LoRA Trainer reads | [Mothersuperior/yue2-mothersuperior-realaudio-tokenizer-v4](https://huggingface.co/Mothersuperior/yue2-mothersuperior-realaudio-tokenizer-v4) | CC BY-NC 4.0 |\n| `checkpoints/YuE2-hum-to-song/` | 1.60 GB | a hummed melody into a song: the prosody adapter and its regularizer pack, its card and scripts (not yet a room's button) | [Mothersuperior/YuE2-hum-to-song](https://huggingface.co/Mothersuperior/YuE2-hum-to-song) | CC BY-NC 4.0 |\n| `checkpoints/audiobox-aesthetics/` | 0.42 GB | Meta's aesthetics scorer (content enjoyment, usefulness, complexity, quality), kept for the Studio's probe measures | [facebook/audiobox-aesthetics](https://huggingface.co/facebook/audiobox-aesthetics) | CC BY 4.0 (its text in `licenses/upscalers/CC-BY-4.0.txt`) |\n| `models/eagle3/` | 0.15 GB | an EAGLE-3 draft head for the semantic phase of YuE2-3B (speculative decoding, not yet in the engine), its card beside it | [engival/YuE2-3B-EAGLE3-draft-GGUF](https://huggingface.co/engival/YuE2-3B-EAGLE3-draft-GGUF) | CC BY-NC 4.0 |\n| `models/reader/resemble-enhance/` | 0.71 GB | the Narrator's TTS Voice Upscaler: Resemble Enhance's enhancer (denoise and enhance a speaking voice) | [ResembleAI/resemble-enhance](https://huggingface.co/ResembleAI/resemble-enhance) | MIT |\n| `checkpoints/particle-sliders/` | 2.36 GB | the genre and voice sliders (rank-8 distilled v1 and v2, the particle weights), their card, loader and notes | [ntc-ai/yue2-particle-sliders](https://huggingface.co/ntc-ai/yue2-particle-sliders) | CC BY-NC 4.0; the loader's code MIT (its `LICENSE`, `LOADER_LICENSE`) |\n| `checkpoints/YuE2-3B/` | 7.30 GB | YuE2-3B as m-a-p publishes it (safetensors, its code, card, licences and notices): the engine's GGUFs and the Trainer's single file are made from it | [m-a-p/YuE2-3B](https://huggingface.co/m-a-p/YuE2-3B) | CC BY-NC 4.0 |\n| `checkpoints/Qwen2.5-Omni-7B-AWQ/` | 12.72 GB | the style listener at 4 bits (AWQ), its `LICENSE` beside it | [Qwen/Qwen2.5-Omni-7B-AWQ](https://huggingface.co/Qwen/Qwen2.5-Omni-7B-AWQ) | Apache-2.0 |\n| `checkpoints/Qwen2.5-Omni-7B/` | 22.38 GB | the style listener whole, at bf16 (the listener's `bf16` choice), its `LICENSE` beside it | [Qwen/Qwen2.5-Omni-7B](https://huggingface.co/Qwen/Qwen2.5-Omni-7B) | Apache-2.0 |\n| `models/seedvr2/` | 69.38 GB | the Videographer's and the Artist's upscaler: SeedVR2 3B and 7B (7B sharp the Studio's own) in fp16, fp8 and GGUF, and its VAE | [ByteDance-Seed/SeedVR2-3B](https://huggingface.co/ByteDance-Seed/SeedVR2-3B) and [-7B](https://huggingface.co/ByteDance-Seed/SeedVR2-7B), as [numz/SeedVR2_comfyUI](https://huggingface.co/numz/SeedVR2_comfyUI), [AInVFX/SeedVR2_comfyUI](https://huggingface.co/AInVFX/SeedVR2_comfyUI) and [cmeka/SeedVR2-GGUF](https://huggingface.co/cmeka/SeedVR2-GGUF) pack it | Apache-2.0 |\n| `models/reader/drama-3-gguf/` | 98.22 GB | the Narrator's voice: Drama 3 as GGUF for audio.cpp (Q8_0, experts Q6_K, experts Q4_K), its `LICENSE`, `NOTICE` and card beside it. **Built with Fish Audio.** | [fishaudio/drama-3](https://huggingface.co/fishaudio/drama-3), converted by Ruach Studio (not an official Fish Audio release) | Fish Audio Community License 1.0 (its `LICENSE`, `NOTICE`) |\n| `models/reader/dicts/uk/` | 0.16 GB | the Narrator's Ukrainian stresses: 2.85 million word forms under their keys, the homographs kept with both stresses (named, never guessed), the names apart; its `NOTICE` names every link | [lang-uk/ukrainian-word-stress](https://github.com/lang-uk/ukrainian-word-stress) (its stress dictionary, generated by Oleksiy Syvokon), from [«Словники України»](https://lcorp.ulif.org.ua/dictua/) of the Ukrainian Lingua-Information Fund (ULIF, NAS of Ukraine); indexed by Ruach Studio | MIT (its `NOTICE`) |\n| `models/reader/dicts/ru/` | 0.12 GB | the Narrator's Russian stresses: every form of A. A. Zaliznyak's Grammatical Dictionary, 2.2 million word forms | [gramdict/zalizniak-2010](https://github.com/gramdict/zalizniak-2010) (the 6th edition, 2010; the rights: Anna A. Zaliznyak), unfolded and indexed by Ruach Studio | CC BY-NC 4.0 (its `LICENSE`, `NOTICE`); commercial use needs gramdict's licence |\n| `models/reader/dicts/be/` | 0.06 GB | the Narrator's Belarusian stresses: 1.26 million word forms | [GrammarDB](https://github.com/Belarus/GrammarDB) of the Belarusian NLP community, RELEASE-202601, indexed by Ruach Studio | CC BY-SA 4.0 (its `LICENSE`, `NOTICE`) |\n| `models/upbundle/` | 3.51 GB | the Refiner's Voice upscale: Apollo-vocal and FlashSR | [baicai1145/Apollo-vocal-msst](https://huggingface.co/baicai1145/Apollo-vocal-msst), on Apollo by JusperLee; [jakeoneijk/FlashSR_weights](https://huggingface.co/datasets/jakeoneijk/FlashSR_weights) | Apollo-vocal CC BY-NC-SA 4.0 (the model's code CC BY-SA 4.0); FlashSR's weights Apache-2.0 |\n| `nam/` | 3 MB | the Refiner's Amp (NAM): ten captures of guitar amps, a bass amp, a pedal and a rig | their authors, each named in `nam/README.md` | MIT |\n\n**The fine-tunes and the Artist's adapters are here because their authors let them be shared.** On Civitai each of these allows sharing and selling the model itself and its merges; they are credited all the same. Many others the Artist paints with allow running and renting but not sharing the file (Outpaint, Turbo 4 steps, High Resolution, More Real, Cinematic Photography, Flux Pro Style, the FinalCut fine-tune of 2.1 and more): they stay with their authors on Civitai; taken from there into `artwork/loras/` or `artwork/Qwen-Image-2.1/checkpoints/`, the Artist offers them.\n\n**Not here, and why (26.12.2026).** MiniMax H3 (the Videographer): its licence lets it be passed on only inside its own territory (not the US, the EU, the UK or South Korea), which a public repository cannot keep, so the studio fetches it from Comfy-Org and FastVideo. The stems' RoFormer and VR models: their licences are being checked. The Artist's newer Civitai adapters and fine-tunes: each one's sharing terms are being checked. The studio's own model (YuE2-RS-FTW-4.6B), its fine-tunes (RS-FW, RS-TW), its decoders and every voice are not in this repository by design.\n\n### The Artist's upscalers\n\nUnchanged, each under its author's licence (texts in `licenses/upscalers/`). Left out: 8x NMKD-Faces and 8x NMKD-Superscale (no licence named) and GFPGAN 1.4 (parts under NVIDIA's non-commercial licence); the studio fetches none of them for you.\n\n| upscaler | for | author | licence |\n|---|---|---|---|\n| [`1x_SkinContrast-SuperUltraCompact.pth`](https://openmodeldb.info/models/1x-SkinContrast-SuperUltraCompact) | Not an upscaler: the same size, more contrast in skin (backgrounds change a little). A pass of its own in a chain. | Brigadeiro | CC0-1.0 |\n| [`4x-UltraSharpV2.safetensors`](https://openmodeldb.info/models/4x-UltraSharpV2) | UltraSharp V2 again: the same file as 4x_UltraSharp_v2. Slow. Non-commercial. | Kim2091 | CC-BY-NC-SA-4.0 |\n| [`4x_ClearRealityV1.pth`](https://openmodeldb.info/models/4x-ClearRealityV1) | Realistic pictures, best on faces, hair and nature; a soft, natural look with few artifacts, for fairly clean input (not grainy). Quick. Non-commercial. | Kim2091 | CC-BY-NC-SA-4.0 |\n| [`4x_ClearRealityV1_Soft.pth`](https://openmodeldb.info/models/4x-ClearRealityV1) | ClearReality's softer sister: kinder to rendered and game pictures, weaker on real photos. Quick. Non-commercial. | Kim2091 | CC-BY-NC-SA-4.0 |\n| [`4x_FaceUpDAT.pth`](https://openmodeldb.info/models/4x-FaceUpDAT) | Faces in good-quality photos. Slow. | Helaman (Philip Hofmann) | CC-BY-4.0 |\n| [`4x_FaceUpSharpDAT.pth`](https://openmodeldb.info/models/4x-FaceUpSharpDAT) | Faces in good-quality photos, sharper. Slow. | Helaman (Philip Hofmann) | CC-BY-4.0 |\n| [`4x_NMKD-Siax_200k.pth`](https://openmodeldb.info/models/4x-NMKD-Siax-CX) | An all-rounder for clean or lightly compressed pictures (JPEG quality 75 and up). Quick. | NMKD | WTFPL |\n| [`4x_NMKD-Superscale-SP_178000_G.pth`](https://openmodeldb.info/models/4x-NMKD-Superscale) | Realistic photos with noise and compression. Quick. | NMKD | WTFPL |\n| [`4x_NMKD-UltraYandere_300k.pth`](https://openmodeldb.info/models/4x-NMKD-UltraYandere) | 2D art and anime, JPEG and dithering mended. Quick. | NMKD | WTFPL |\n| [`4x_NMKD-YandereNeoXL_200k.pth`](https://openmodeldb.info/models/4x-NMKD-YandereNeo-XL) | Anime and cartoons. Quick. | NMKD | WTFPL |\n| [`4x_Nomos2_hq_dat2.pth`](https://openmodeldb.info/models/4x-Nomos2-hq-dat2) | Clean photos (not compressed, not blurred): the most faithful detail on good input. Slow. | Helaman (Philip Hofmann) | CC-BY-4.0 |\n| [`4x_Nomos8kDAT.pth`](https://openmodeldb.info/models/4x-Nomos8kDAT) | Photos, also JPEG-compressed or a little blurred: detailed and natural. The studio's default; slow. | Helaman (Philip Hofmann) | CC-BY-4.0 |\n| [`4x_Nomos8kHAT-L_otf.pth`](https://openmodeldb.info/models/4x-Nomos8kHAT-L-otf) | Degraded photos, faces too: a large model trained on blur, noise and compression. Slow, and the heaviest on the card. | Helaman (Philip Hofmann) | CC-BY-4.0 |\n| [`4x_Nomos8kSCHAT-L.pth`](https://openmodeldb.info/models/4x-Nomos8kSCHAT-L) | Photos with JPEG compression and blur: a large model for realistic detail. Slow and heavy. | Helaman (Philip Hofmann) | CC-BY-4.0 |\n| [`4x_Nomos8k_atd_jpg.pth`](https://openmodeldb.info/models/4x-Nomos8k-atd-jpg) | Photos with JPEG compression; keeps the grain and the noise. The slowest here, and in full precision only. | Helaman (Philip Hofmann) | CC-BY-4.0 |\n| [`4x_Nomos8k_span_otf_medium.pth`](https://openmodeldb.info/models/4x-Nomos8k-span-otf-medium) | Photos, quick: mends blur, noise and compression in the middle measure. | Helaman (Philip Hofmann) | CC-BY-4.0 |\n| [`4x_Nomos8k_span_otf_strong.pth`](https://openmodeldb.info/models/4x-Nomos8k-span-otf-strong) | Photos, quick: mends strongly (smoother). The first pass of Viktor's ComfyUI chain. | Helaman (Philip Hofmann) | CC-BY-4.0 |\n| [`4x_Nomos8k_span_otf_weak.pth`](https://openmodeldb.info/models/4x-Nomos8k-span-otf-weak) | Photos, quick: mends little, keeps the most of the picture's own texture. | Helaman (Philip Hofmann) | CC-BY-4.0 |\n| [`4x_RealWebPhoto_v4_dat2.pth`](https://openmodeldb.info/models/4x-RealWebPhoto-v4-dat2) | Photos taken from the web: JPEG or WebP compression, blur and noise mended as it upscales. Slow. | Helaman (Philip Hofmann) | CC-BY-4.0 |\n| [`4x_RealisticRescaler_100000_G.pth`](https://openmodeldb.info/models/4x-RealisticRescaler) | Small realistic textures crushed by JPEG or BC1, and outdoor photos. Quick. | Mutin Choler | WTFPL |\n| [`4x_UltraMix_Balanced.pth`](https://huggingface.co/Kim2091/UltraSharp/blob/main/Interpolations/4x-UltraMix_Balanced.pth) | Natural pictures with sharpness and detail in balance. Quick. Non-commercial. The last pass of Viktor's chain. | Kim2091 | CC-BY-NC-SA-4.0 |\n| [`4x_UltraMix_Restore.pth`](https://huggingface.co/Kim2091/UltraSharp/blob/main/Interpolations/4x-UltraMix_Restore.pth) | UltraMix leaning to repair: damaged and compressed input. Quick. Non-commercial. | Kim2091 | CC-BY-NC-SA-4.0 |\n| [`4x_UltraMix_Smooth.pth`](https://huggingface.co/Kim2091/UltraSharp/blob/main/Interpolations/4x-UltraMix_Smooth.pth) | UltraMix, smoother: soft surfaces, little sharpening. Quick. Non-commercial. | Kim2091 | CC-BY-NC-SA-4.0 |\n| [`4x_UniversalUpscalerV2-Neutral_115000_swaG.pth`](https://openmodeldb.info/models/4x-UniversalUpscalerV2-Neutral) | Realistic pictures, neither soft nor sharp. Quick. | Mutin Choler | WTFPL |\n| [`4x_UniversalUpscalerV2-Sharp_101000_G.pth`](https://openmodeldb.info/models/4x-UniversalUpscalerV2-Sharp) | Realistic pictures, sharper. Quick. | Mutin Choler | WTFPL |\n| [`4x_UniversalUpscalerV2-Sharper_103000_G.pth`](https://openmodeldb.info/models/4x-UniversalUpscalerV2-Sharper) | Realistic pictures, the sharpest of the three. Quick. | Mutin Choler | WTFPL |\n| [`4x_foolhardy_Remacri.pth`](https://openmodeldb.info/models/4x-Remacri) | General pictures with more detail and less smoothing: skin and fine texture do not turn mushy. Quick. Non-commercial. The third pass of Viktor's chain. | Foolhardy | CC-BY-NC-SA-4.0 |\n| [`4x_foolhardy_Remacri_ExtraSmoother.pth`](https://civitai.com/models/147759?modelVersionId=164822) | Remacri, smoother: fewer edges and less grain. Quick. Non-commercial. | Foolhardy | CC-BY-NC-SA-4.0 |\n| [`OmniSR_X4_DF2K.pth`](https://openmodeldb.info/models/4x-OmniSR-DF2K) | A research model trained on clean pictures: for clean input only. Small, yet slow. A free licence. | Hang Wang | Apache-2.0 |\n| [`RealESR-General-WDN-x4v3.pth`](https://openmodeldb.info/models/4x-realesr-general-wdn-x4v3) | The tiny general model with denoising. The quickest here. A free licence. | Xintao Wang | BSD-3-Clause |\n| [`RealESR-General-x4v3.pth`](https://openmodeldb.info/models/4x-realesr-general-x4v3) | A tiny model for everyday pictures: the quickest here. A free licence. | Xintao Wang | BSD-3-Clause |\n| [`RealESRGAN_x2plus.pth`](https://openmodeldb.info/models/2x-realesrgan-x2plus) | Real-ESRGAN at 2×. Quick; a free licence. | Xintao Wang | BSD-3-Clause |\n| [`RealESRGAN_x4plus.pth`](https://openmodeldb.info/models/4x-realesrgan-x4plus) | The classic for real-world photos: compression, noise and blur mended. Quick; a free licence. | Xintao Wang | BSD-3-Clause |\n| [`RealESRGAN_x4plus_anime_6B.pth`](https://openmodeldb.info/models/4x-realesrgan-x4plus-anime-6b) | Anime pictures, a small model. Quick; a free licence. | Xintao Wang | BSD-3-Clause |\n| [`nmkdSiaxCX_200k.safetensors`](https://openmodeldb.info/models/4x-NMKD-Siax-CX) | NMKD Siax again, as safetensors: the same model as 4x_NMKD-Siax_200k. Quick. | NMKD | WTFPL |\n\n### The Kit's library of adapters\n\nThe adapters the [YuE2 Kit](https://github.com/IronWolve/yue2-kit) offers, unchanged, at the revisions it pins, laid out as its own downloader lays them out (`loras/<folder>/`, the small side files the studio reads beside each):\n\n| adapter | what it brings | folder | author | licence |\n|---|---|---|---|---|\n| Instrumental | no vocals, planned sections | `loras/YuE2-instrumental-cot-full-loras/` | [Mothersuperior](https://huggingface.co/Mothersuperior/YuE2-instrumental-cot-full-loras) | CC BY-NC 4.0 |\n| sv-billie | hushed bedroom pop | `loras/sv-billie-yue2-lora/` | [HaileyStorm](https://huggingface.co/HaileyStorm/sv-billie-yue2-lora) | CC BY-NC 4.0, its `LICENSE` beside it |\n| DreamPop v2 | hazy dream pop | `loras/sv-dreampop/` | [atomtanstudio](https://huggingface.co/atomtanstudio/lora-library) | CC BY-NC 4.0 |\n| J-pop | bright modern J-pop sound | `loras/yue2-jpop-t4-lora/` | [storagejuju](https://huggingface.co/storagejuju/yue2-jpop-t4-lora) | CC BY-NC 4.0 |\n| Real audio v4, v9 | real-audio sound, the older and the newest | `loras/yue2-mothersuperior-realaudio-tokenizer-v4/` | [Mothersuperior](https://huggingface.co/Mothersuperior/yue2-mothersuperior-realaudio-tokenizer-v4) | CC BY-NC 4.0 |\n| Industrial rock · Epic trailer · Death metal | riffs and mechanical tone · orchestra and choir · melodic death metal | not here | monsterovich ([1](https://huggingface.co/monsterovich/yue2-industrial-rock-lora/discussions/4), [2](https://huggingface.co/monsterovich/yue2-steps-from-hell/discussions/3)) · pduncan ([3](https://huggingface.co/pduncan/YuE2_Deathmetalv1_lora/discussions/1)) | none stated: asked |\n\n**What is not here, and why.** Three adapters of the Kit's library carry no licence (Industrial rock, Epic trailer, Death metal): the studio fetches them from their authors' repositories, and they are not copied here until their authors say so (asked, linked above). The vocal stem's BS-RoFormer comes through audio-separator, and Qwen2.5-Omni-7B whole (the listener at bf16) from Qwen. The studio's private adapters (a person's own voice, a person's likeness) and its datasets are never published.\n\n## Authentic files only\n\nRuach Studio answers only for the files in this repository, exactly as they are here. Copies, re-uploads, merges and re-quantizations made by anyone else from these weights (GGUF of other sizes, EXL2, AWQ, MLX or any other format) are not ours, even when they carry our name or link here: we have not tested them, they may sound or behave differently, and we take no responsibility for them and give no support for them.\n\nTo check that a file is ours, compare its SHA-256 with ours: `sha256sum <file>` against [SHA256SUMS](SHA256SUMS) in this repository, or against the SHA256 that Hugging Face shows on each file's page. A file whose sum is not listed here is not ours.\n\n## Licences\n\nThe strictest terms bind what you take: most of this repository is **non-commercial**. Every file keeps its source's licence, named in `MANIFEST.tsv` and in [`LICENSE.md`](LICENSE.md); `THIRD_PARTY_NOTICES.md` groups them by origin, and `licenses/` holds the full texts of the code the decoders name (stable-audio-tools and SnakeBeta/BigVGAN, MIT). MERT-v2-FullSong keeps its `LICENSE` (CC BY-NC 4.0, its full text) and `THIRD_PARTY_NOTICES.md` beside its weights. Qwen-Image 2.1 is used under the Qwen Research Licence: research and evaluation only, its notice kept. Using YuE2 in research, please cite [YuE](https://arxiv.org/abs/2503.08638), as M-A-P asks.\n\n## Commercial use\n\n**Your songs, if you make them as an individual: yes.** A musician, a content creator or a personal user acting in an individual capacity may use our weights free of charge to make songs, and may publish, distribute, sell and license those songs: on streaming services and other commercial platforms, or to clients, and earn from them. You need no licence from us and owe us no fee or royalty. This is the permission m-a-p gives individual creators for YuE2 in their [MODEL_LICENSE](https://github.com/multimodal-art-projection/YuE/blob/main/MODEL_LICENSE) (section «Individual creator permission and academic use», 2026-09-16; the LICENSE in their Hugging Face repositories does not carry it, the one on GitHub does), and we keep it for the models we publish: YuE2-RS-FTW-4.6B, the RS fine-tunes and the VAE-RS decoders, each under its licence as it stands. Every LoRA adapter is left out of this permission, and so are the merges built from adapters: the examples for the 3B in [Ruach_Studio_LoRAs](https://huggingface.co/goldhub/Ruach_Studio_LoRAs) (the duduk, the shofar, a style, a vocal and six voices, each voice trained on one audiobook reader), the same adapters in `loras/` of Ruach_Studio_Models_v2, and the IRA and IRAE merges of [YuE2-3B-Ruach_Studio-IRA-Merge](https://huggingface.co/goldhub/YuE2-3B-Ruach_Studio-IRA-Merge). We give no permission for selling songs made with them.\n\n**A company or an organisation** needs a licence for commercial use: from m-a-p for YuE2 ([their contact](https://github.com/multimodal-art-projection/YuE#contact)), and from us for our weights: write to us in this repository's [Community tab](https://huggingface.co/goldhub/Ruach_Studio_Models_v2/discussions) or in [GitHub Discussions](https://github.com/igrbible/Ruach_Studio/discussions).\n\n**Most files here are not ours.** Each keeps its author's licence (`MANIFEST.tsv`, `LICENSE.md`), and our permission does not reach it: for m-a-p's YuE2 weights, m-a-p's own terms apply, their individual creator permission included; for every other file, ask its author. Ours here are the studio's adapters in `loras/` (the duduk, the shofar and the six voices): examples for the 3B, left out of the permission for songs, and CC BY-NC 4.0 binds them. No selling or commercial redistribution of them; credit when you share them.\n\n**Responsible use.** As in m-a-p's terms, the permission holds only for responsible use: nothing illegal, harmful or deceptive, no fraud, harassment or deceptive impersonation. You answer for your inputs and your songs, and for any rights and consent they need. We grant only what is ours to grant: nothing in anyone else's material, and nothing for other authors' models you use beside ours, whose LoRAs, upscalers and the like keep their own terms.\n\n**Credit** for the songs is welcome and never required: the model's name, «Ruach Studio», or the #YuE2 tag.\n\nThis is not legal advice. For a release that matters a lot, ask a lawyer where you live.\n\n## Talk to us\n\nQuestions, ideas and the songs you made are welcome in Ruach Studio's [GitHub Discussions](https://github.com/igrbible/Ruach_Studio/discussions).\n\n| where | what for |\n|---|---|\n| [Q&A](https://github.com/igrbible/Ruach_Studio/discussions/categories/q-a) | questions about the models and the Studio, commercial use among them |\n| [Ideas](https://github.com/igrbible/Ruach_Studio/discussions/categories/ideas) | what the models and the Studio should do next |\n| [Show and tell](https://github.com/igrbible/Ruach_Studio/discussions/categories/show-and-tell) | the songs you made |\n| [Announcements](https://github.com/igrbible/Ruach_Studio/discussions/categories/announcements) | releases and news |\n| [The Studio in your language (#38)](https://github.com/igrbible/Ruach_Studio/discussions/38) | help us check the translations |\n| [This repository's Community tab](https://huggingface.co/goldhub/Ruach_Studio_Models_v2/discussions) | this card and these files |\n\n## Credits\n\nYuE2, its decoders and SheetSage2: the Multimodal Art Projection team ([m-a-p](https://huggingface.co/m-a-p)), as GGUF by Serveurperso. SheetSage2-Refined: [anime-song](https://huggingface.co/anime-song/SheetSage2-Refined), as GGUF through the converter of [scragnog](https://huggingface.co/scragnog/SheetSage2-Refined-GGUF), whose [HOT-Step CPP](https://github.com/scragnog/HOT-Step-CPP) the engine's port follows. YuE2-3B in one file for ComfyUI: [Comfy Org](https://huggingface.co/Comfy-Org). MERT-v2-FullSong: m-a-p. The 0.666 decoder merge, the instrumental adapter, the realaudio tokenizer head and its NAR adapters: [Mothersuperior](https://huggingface.co/Mothersuperior). The Kit's library: HaileyStorm (sv-billie), atomtanstudio (DreamPop v2), storagejuju (J-pop), gathered by IronWolve's YuE2 Kit. Whisper: OpenAI, in CTranslate2 by Systran. Demucs: Meta AI. UniverSR: woongzip1. Qwen2.5-Omni, Qwen-Image 2512 and 2.1, Qwen3-4B: the Qwen team (Alibaba), the GGUFs by ggml-org, unsloth and mradermacher. Lightning: lightx2v. The content filter: Falconsai. The fine-tunes: enzino (IntoRealism Qwen), J1B (Jib Mix Qwen), wikeeyang (Real-Qwen-Image); 2512's own fp8 as Civitai publishes it. The adapters: bluejaysierra (Film Photography), FASCIUM (Photostyle by Sean Archer), aimann (Fantasy ArtStyle), tarn59 (Frank Frazetta Style), makimakimakima12138 (GPT-Image-2 Anime), Danrisi (Lenovo UltraReal), prithivMLmods (Qwen-Image Sketch Smudge). The conversions: `convert-extras.py` of the YuE2 Kit by IronWolve ([yue2-kit](https://github.com/IronWolve/yue2-kit)), through the converter of [yue2.cpp](https://github.com/ServeurpersoCom/yue2.cpp) by Serveurperso.\n\n**[Awesome YUE2](https://github.com/igrbible/Awesome-YUE2)**: our curated list of everything the YuE2 community has made.\n\nGathered for Ruach Studio by Viktor Zhuromskyy (ЙирмиЙа́Ѓу) with Claude (Anthropic) · HERETICAL TANDEM™. The card before 14 October 2026 is kept as [`README.OLD.md`](README.OLD.md).\n",
+      "arxiv_ids": [
+        "2503.08638"
+      ],
+      "datasets": [],
+      "base_models": [
+        "m-a-p/YuE2-3B"
+      ],
+      "variants": [
+        "goldhub/YuE2-RS-FTW-4.6B",
+        "goldhub/YuE2-RS-FTW-4.6B_v2",
+        "goldhub/Ruach-FTW-6.3B",
+        "goldhub/YuE2-RS-Finetunes",
+        "goldhub/Ruach_Studio_LoRAs"
+      ],
+      "score": 45,
+      "topic_scores": {
+        "generative_music_audio": 41
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-music, text to music, music generation",
+        "model card links an arXiv paper",
+        "declares license other",
+        "community likes 18"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "inclusionAI/GroovaMusic",
+      "author": "inclusionAI",
+      "created_at": "2026-12-17",
+      "last_modified": "2026-12-30",
+      "pipeline_tag": "text-to-audio",
+      "tags": [
+        "pytorch",
+        "safetensors",
+        "groovamusic",
+        "music",
+        "music-generation",
+        "text-to-music",
+        "lyrics-to-song",
+        "text-to-audio",
+        "license:other",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 17,
+      "trending_score": 0.0,
+      "library_name": "pytorch",
+      "license": "other",
+      "gated": false,
+      "url": "https://huggingface.co/inclusionAI/GroovaMusic",
+      "card_text": "---\nlicense: other\nlicense_name: groovamusic-academic-research-license\nlicense_link: https://huggingface.co/inclusionAI/GroovaMusic/blob/main/LICENSE.txt\nlibrary_name: pytorch\npipeline_tag: text-to-audio\ntags:\n- music\n- music-generation\n- text-to-music\n- lyrics-to-song\n- groovamusic\n---\n\n# GroovaMusic\n\n<p align=\"left\">\n  <a href=\"https://github.com/inclusionAI/GroovaMusic\"><img src=\"https://img.shields.io/badge/GitHub-Repository-181717?logo=github\" alt=\"GitHub repository\"></a>\n  <a href=\"https://www.inclusion-ai.org/GroovaMusic/\"><img src=\"https://img.shields.io/badge/Web%20Demo-Listen-2ea44f\" alt=\"Web demo\"></a>\n</p>\n\n## Model Summary\n\nGroovaMusic is an end-to-end music generation agent that transforms multimodal user requests (text, images, or both) into coherent, full-length songs. It comprises two components, Composer and Producer, which respectively translate user intent into structured musical conditions and synthesize high-fidelity audio from these conditions.\n\nWe release the inference code and pretrained weights for **Producer**, an autoregressive model that operates on continuous music representations to generate complete 48 kHz stereo songs from style prompts and structured lyrics.\n\n## Highlights\n\n- Style- and lyric-conditioned music generation\n- Long-form song generation with section-level structure\n- Continuous autoregressive acoustic representations\n- 48 kHz stereo waveform output\n- Optional intermediate ABC planning through the inference interface\n\n## Model Architecture\n\nThe Producer contains three inference stages:\n\n1. A language model conditions generation on a style prompt and lyrics.\n2. An autoregressive model generates continuous acoustic representations.\n3. The Msvae decoder converts the representations into a 48 kHz stereo waveform.\n\nThe complete GroovaMusic system adds planning and agent orchestration around\nthis Producer. Those components are not included in this model release.\n\n<!-- Add the final architecture figure here, for example assets/architecture.png. -->\n\n## Checkpoint Files\n\nThe checkpoint is organized as follows:\n\n```text\ncheckpoint/\n|-- config.json\n|-- groova/\n|   |-- config.json\n|   |-- model.safetensors\n|   |-- tokenizer.json\n|   `-- tokenizer_config.json\n`-- msvae/\n    |-- bigvgan_v2_48khz_25hz_base_vae64.json\n    `-- model.safetensors\n```\n\nThe `groova/` directory contains the autoregressive Producer checkpoint and\ntokenizer files. The `msvae/` directory contains the waveform decoder.\n\n## Quick Start\n\nInstall the inference code and dependencies from the source repository:\n\n```bash\ngit clone https://github.com/inclusionAI/GroovaMusic.git\ncd GroovaMusic\npython -m pip install -r requirements.txt\n```\n\nUse the Hugging Face CLI to download the full [model repository](https://huggingface.co/inclusionAI/GroovaMusic), including the root `config.json`, and run the example.\n\n```bash\nexport MODEL_DIR=\"$PWD/../GroovaMusic-checkpoint\"\nhf download inclusionAI/GroovaMusic --local-dir \"$MODEL_DIR\"\npython infer.py --model-dir \"$MODEL_DIR\" --output-dir outputs/demo\n```\n\nThe final waveform is written to `outputs/demo/song.wav`.\n\nTo enable the optional intermediate ABC planning mode:\n\n```bash\npython infer.py --model-dir \"$MODEL_DIR\" --cot --output-dir outputs/cot\n```\n\n## Input\n\nThe inference request contains a style prompt and lyrics. Section tags such as\n`[intro]`, `[verse]`, `[chorus]`, `[bridge]`, and `[outro]` can be used in the\nlyrics to describe song structure.\n\n```json\n{\n  \"style_prompt\": \"Mandarin acoustic folk ballad with fingerpicked guitar and warm male vocals\",\n  \"lyrics\": \"[verse]\\\\nYour lyrics here\\\\n[chorus]\\\\nYour chorus here\"\n}\n```\n\n## Output\n\nThe Producer returns a 48 kHz stereo waveform. The command-line inference\nexample saves the complete result as `song.wav`.\n\n<!--\n## Evaluation\n\nBenchmark results will be added after the evaluation protocol and comparison\nsettings are finalized.\n\n| Evaluation suite | Metric | GroovaMusic | Baselines |\n| --- | --- | ---: | ---: |\n| GroovaScore | Overall | TBD | TBD |\n| SongBench | Average | TBD | TBD |\n| SongEval | Average | TBD | TBD |\n| MuQ-MuLan | Text alignment | TBD | TBD |\n| AudioBox | PQ | TBD | TBD |\n-->\n\n<!-- Add the final benchmark radar chart here. -->\n\n## Limitations\n\n- Generated content can vary across hardware, dependency versions, attention kernels, and inference backends.\n- The model does not guarantee factual, stylistic, lyric, or copyright correctness.\n- Users are responsible for the prompts, lyrics, references, and generated audio they use or distribute.\n- The released checkpoint is intended for non-commercial academic research under `LICENSE.txt`.\n\n## License\n\nThis model is released under the [GroovaMusic Academic Research License](./LICENSE.txt). Commercial use and production deployment are prohibited. Third-party components retain their respective upstream licenses.\n\n## Citation\n\nPlease cite the GroovaMusic technical report when using this model.\n",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 43,
+      "topic_scores": {
+        "generative_music_audio": 41
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-music, text to music, music generation",
+        "declares license other",
+        "community likes 17"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "zenlm/zen-musician",
+      "author": "zenlm",
+      "created_at": "2025-11-13",
+      "last_modified": "2026-12-30",
+      "pipeline_tag": "text-to-audio",
+      "tags": [
+        "transformers",
+        "safetensors",
+        "llama",
+        "text-generation",
+        "text-to-audio",
+        "text-to-music",
+        "zen",
+        "zenlm",
+        "hanzo",
+        "music-generation",
+        "audio",
+        "en",
+        "base_model:m-a-p/YuE-s1-7B-anneal-en-cot",
+        "base_model:finetune:m-a-p/YuE-s1-7B-anneal-en-cot",
+        "license:apache-2.0",
+        "text-generation-inference",
+        "endpoints_compatible",
+        "region:us"
+      ],
+      "downloads": 54,
+      "likes": 11,
+      "trending_score": 0.0,
+      "library_name": "transformers",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/zenlm/zen-musician",
+      "card_text": "---\nlanguage: en\nlicense: apache-2.0\nbase_model: m-a-p/YuE-s1-7B-anneal-en-cot\ntags:\n  - text-to-audio\n  - text-to-music\n  - zen\n  - zenlm\n  - hanzo\n  - music-generation\n  - audio\npipeline_tag: text-to-audio\nlibrary_name: transformers\n---\n\n# Zen Musician\n\n[Zen LM](https://zenlm.io) · [Zen Musician collection](https://huggingface.co/collections/zenlm/zen-musician-music-generation)\n\nLyrics-to-song / music generation model (stage-1 of the YuE pipeline).\n\nDerived from [m-a-p/YuE-s1-7B-anneal-en-cot](https://huggingface.co/m-a-p/YuE-s1-7B-anneal-en-cot) (Apache-2.0); repackaged by Zen.\n\n## Overview\n\nThis repository repackages M-A-P's YuE stage-1 7B model (LlamaForCausalLM, hidden 4096 / 32 layers, vocab 83968 - the YuE signature). No weights were trained from scratch by Zen. Full song generation also requires the YuE stage-2 model ([m-a-p/YuE-s2-1B-general](https://huggingface.co/m-a-p/YuE-s2-1B-general)).\n\nDeveloped/repackaged by [Hanzo AI](https://hanzo.ai) and the [Zoo Labs Foundation](https://zoo.ngo).\n\n## Model Details\n\n| Attribute | Value |\n|-----------|-------|\n| Base model | m-a-p/YuE-s1-7B-anneal-en-cot |\n| Architecture | LlamaForCausalLM, 7B (stage-1) |\n| Vocab | 83968 (YuE) |\n| License | Apache 2.0 |\n\n## License & Attribution\n\nApache 2.0. This is a derivative repackaging of [YuE-s1-7B-anneal-en-cot](https://huggingface.co/m-a-p/YuE-s1-7B-anneal-en-cot) by the M-A-P team, released under the Apache License 2.0. All rights and attribution for the underlying model belong to the original authors. See the [YuE project](https://github.com/multimodal-art-projection/YuE) for details.\n\n## NOTICE\n\nThis product includes the YuE (stage-1, 7B) model developed by the M-A-P team, licensed under the Apache License 2.0.\n",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "m-a-p/YuE-s1-7B-anneal-en-cot"
+      ],
+      "variants": [],
+      "score": 43,
+      "topic_scores": {
+        "generative_music_audio": 41
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-music, text to music, music generation",
+        "declares license apache-2.0",
+        "community likes 11"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "goldhub/YuE2-3B-Ruach_Studio-IRA-Merge",
+      "author": "goldhub",
+      "created_at": "2026-10-16",
+      "last_modified": "2026-12-30",
+      "pipeline_tag": "text-to-audio",
+      "tags": [
+        "safetensors",
+        "gguf",
+        "yue2",
+        "audio",
+        "music",
+        "merge",
+        "lora",
+        "ruach-studio",
+        "text-to-music",
+        "song-generation",
+        "lyrics-to-song",
+        "suno-alternative",
+        "text-to-audio",
+        "custom_code",
+        "base_model:Mothersuperior/YuE2-instrumental-cot-full-loras",
+        "base_model:merge:Mothersuperior/YuE2-instrumental-cot-full-loras",
+        "base_model:Mothersuperior/yue2-mothersuperior-realaudio-tokenizer-v4",
+        "base_model:merge:Mothersuperior/yue2-mothersuperior-realaudio-tokenizer-v4",
+        "base_model:m-a-p/YuE2-3B",
+        "base_model:merge:m-a-p/YuE2-3B",
+        "base_model:monsterovich/yue2-industrial-rock-lora",
+        "base_model:merge:monsterovich/yue2-industrial-rock-lora",
+        "base_model:monsterovich/yue2-steps-from-hell",
+        "base_model:merge:monsterovich/yue2-steps-from-hell",
+        "license:cc-by-nc-4.0",
+        "region:us"
+      ],
+      "downloads": 6732,
+      "likes": 9,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "cc-by-nc-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/goldhub/YuE2-3B-Ruach_Studio-IRA-Merge",
+      "card_text": "---\nlicense: cc-by-nc-4.0\nbase_model:\n- m-a-p/YuE2-3B\n- Mothersuperior/YuE2-instrumental-cot-full-loras\n- Mothersuperior/yue2-mothersuperior-realaudio-tokenizer-v4\n- monsterovich/yue2-steps-from-hell\n- monsterovich/yue2-industrial-rock-lora\nbase_model_relation: merge\ntags:\n- audio\n- music\n- yue2\n- gguf\n- merge\n- lora\n- ruach-studio\n- text-to-music\n- song-generation\n- lyrics-to-song\n- suno-alternative\npipeline_tag: text-to-audio\n---\n\n# YuE2-3B · IRA and IRAE merges\n\n> Ruach Studio is open music generation that runs on your own hardware: the model, the score, the adapters and every take stay yours, and nothing is rented by the token. Open models are now good enough to stand on their own, and what was missing is the studio around them: that is what we build, in the open. Music should be free to make and to share: whoever has no voice, no instrument and no studio still has the right to lay their thoughts and feelings onto sound.\n\n> **⚠ Not on free cloud GPUs.** Ruach Studio does not run on Google Colab, Kaggle or any free notebook GPU, so don't spend an evening on it there: it is a whole studio, not a notebook. It builds its C++/CUDA engine on the machine it lives on, keeps a server and a lab of Python services running beside it, and takes about 30–34 GB of disk (70–77 GB with the Artist). A free session's card, memory, wiped disk and hours-long limit cannot hold that. It wants your own computer (Linux first; Windows 11 as a beta, a Mac with Apple Silicon as an experiment), or a server you rent and keep, with an NVIDIA card: 24 GB for everything, 8 GB or more for songs with the smaller model copies. The weights on this page load wherever YuE2-3B does, ComfyUI among them: the warning is about the studio.\n\n**IRA** stands for **I**nstrumental + **R**eal **A**udio. Two community LoRAs are folded into the weights of [m-a-p's YuE2-3B](https://huggingface.co/m-a-p/YuE2-3B), so the model plays them with no adapter loaded. The merge was made and checked in [Ruach Studio](https://github.com/igrbible/Ruach_Studio), a free studio built on YuE2 ([its page](https://ruachstudio.art)).\n\n| adapter | author | half of YuE2 | strength |\n|---|---|---|---|\n| [YuE2-instrumental-cot-full-loras](https://huggingface.co/Mothersuperior/YuE2-instrumental-cot-full-loras) · `ar_lora_inst_v3abc` | Mothersuperior | music (AR: the score and the music tokens) | 0.75 |\n| [yue2-mothersuperior-realaudio-tokenizer-v4](https://huggingface.co/Mothersuperior/yue2-mothersuperior-realaudio-tokenizer-v4) · `nar_lora_joint_v9` | Mothersuperior | sound (NAR: the decoder of the latents) | 0.85 |\n\nThe Instrumental adapter gives the music half a feel for arrangement and section plans. The Real Audio adapter moves the sound half toward real-production recordings.\n\n*Newer than these: [YuE2-RS-FTW-4.6B v2](https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B_v2), our own model and Ruach Studio's default since 2.2.0 (v1 was in 2.1). IRA and IRAE stay for the sound they have.*\n\n> **An independent project · 独立项目.** Ruach Studio is an independent project. We are not affiliated with [m-a-p](https://huggingface.co/m-a-p) and not endorsed by it. Our fine-tunes and grown models are based on the weights m-a-p published openly, and that is all that connects us.\n>\n> Ruach Studio 是独立项目，与 m-a-p 没有任何隶属关系，也未获其背书。我们的微调模型和加深模型以 m-a-p 公开发布的权重为基础，我们之间的联系仅此而已。\n\n## IRAE: IRA with an epic-trailer adapter\n\n**IRAE** is IRA plus [monsterovich's Epic Trailer adapter](https://huggingface.co/monsterovich/yue2-steps-from-hell) (`yue2-steps-from-hell`: a music-half file, `adapter-ar-195`, and a sound-half file, `adapter-nar-194`). Three strengths, all heard and kept:\n\n| merge | Epic Trailer, music / sound | by ear |\n|---|---|---|\n| **IRAE** | 0.32 / 0.32 | the best of the three |\n| **IRAEv2** | 0.28 / 0.24 | cleaner |\n| **IRAEv3** | 0.5 / 0.375, the strengths its author recommends | more grain in the voice; at its best on instrumentals |\n\nEvery IRAE carries IRA whole (Instrumental 0.75 on the music half, Real Audio v9 0.85 on the sound half). All four adapters were added in one pass from the stock BF16, in F32, exactly as IRA was made.\n\n- **Measured:** the Epic Trailer's music half at 1.0 broke every score (9 plans out of 9 had no key line). At 0.5 and below the scores held (18 out of 18 for IRAEv2 and IRAEv3). Its sound half raised the hiss in the quietest fifth even at 0.32–0.4, and the ear still preferred it.\n- **Do not load Epic Trailer again on top of an IRAE,** nor Instrumental or Real Audio: they are inside.\n\n## IRAE-IR and IRAE-IRv2: experimental, for rock instrumentals\n\n> ⚠ **Highly unstable on lyrics. Experimental: mostly for rock instrumentals.**\n\n**IRAE-IR** is IRAE plus [monsterovich's Industrial Rock adapter](https://huggingface.co/monsterovich/yue2-industrial-rock-lora) (`yue2-industrial-rock-lora`: a music-half file, `adapter-ar-179`, and a sound-half file, `adapter-nar-179-v2`). Each carries IRAE whole (IRA plus Epic Trailer 0.32 / 0.32); all six adapters were added in one pass from the stock BF16, in F32.\n\n| merge | Industrial Rock, music / sound | by ear |\n|---|---|---|\n| **IRAE-IR** | 0.4 / 0.6 | richer than IRA and IRAE, with the rock colour the adapter brings, and raw rock sounds good; the words are what suffers: the phonetics get worse, the voice can drown in the band, a ballad can lose words and its feel. A sung poem over a duduk came out well |\n| **IRAE-IRv2** | 0.32 / 0.6 | the music half lowered further for steadier words; made after that verdict, not yet heard |\n\n- **Measured:** Industrial Rock's music half at 0.6 broke two plans out of seven (no key line); its limit measured at 0.45, and both merges stay under it.\n- **Do not load Industrial Rock again on top,** nor Epic Trailer, Instrumental or Real Audio: they are inside.\n\n## Files\n\n| file | for | size |\n|---|---|---|\n| `model.safetensors` + `config.json`, `modeling_yue2.py`, `qwen.tiktoken`, the generation configs | anything that loads m-a-p/YuE2-3B (Transformers with `trust_remote_code`, ComfyUI conversions, your own code): the same layout and names, BF16 | 7.3 GB |\n| `YuE2-3B-IRA-BF16.gguf` | [yue2.cpp](https://github.com/ServeurpersoCom/yue2.cpp) and Ruach Studio, the whole merge | 7.2 GB |\n| `YuE2-3B-IRA-Q8_0.gguf` | the same, quantized from the merged BF16 | 3.8 GB |\n| `YuE2-3B-IRA-Q6_K.gguf` | the same, smaller | 2.9 GB |\n\nThe three IRAE merges sit beside IRA in the same three GGUF sizes: `YuE2-3B-IRAE-BF16.gguf`, `YuE2-3B-IRAE-Q8_0.gguf`, `YuE2-3B-IRAE-Q6_K.gguf`, and the same for `IRAEv2`, `IRAEv3`, `IRAE-IR` and `IRAE-IRv2`. Their safetensors are in the folders `IRAE/`, `IRAEv2/`, `IRAEv3/`, `IRAE-IR/` and `IRAE-IRv2/`, each in m-a-p's layout: load one with `subfolder=\"IRAE\"`.\n\nThe VAE is not part of this repo. Use m-a-p's [YuE2-Vae](https://huggingface.co/m-a-p/YuE2-Vae) as before; in GGUF form it is in [Serveurperso/YuE2-GGUF](https://huggingface.co/Serveurperso/YuE2-GGUF).\n\n**Do not load these two adapters again on top of IRA.** They are already inside, and loading them again would double them. Other adapters stack as usual.\n\n## How it was merged\n\n- Both adapters were taken in their fp32 files (`ar_lora_inst_v3abc.safetensors`, `nar_lora_joint_v9.safetensors`), not their bf16 copies: they are only merged, never loaded, so the larger file costs nothing.\n- Each LoRA pair was added as `W + strength × alpha/rank × B @ A` in F32 and stored back in BF16. The arithmetic is yue2.cpp's own LoRA merge (its `lora.h`): the merged BF16 GGUF loads into the same weights as the stock model with these two adapters at these strengths at load time.\n- Real Audio ships full `vae2llm` / `llm2vae` weights rather than a low-rank pair. At 0.85 they enter as `base + 0.85 × (theirs − base)`, as yue2.cpp applies them.\n- The quants were made from the merged BF16 (yue2.cpp's `quantize`), not by merging into a quant.\n- `model.safetensors` is m-a-p's own file with the 396 merged tensors taken from the BF16 GGUF. It was checked tensor by tensor after writing: the 2-D weights are the GGUF's bit for bit, and the two biases are rounded to BF16 as m-a-p stores them.\n\n## What we measured (preliminary)\n\nThese are first numbers from two prompts, an epic instrumental and a sung Russian ballad, taken on RTX 3090s in October 2026. They are a start, not a verdict.\n\n- **Exactness.** The merged BF16 GGUF and the stock BF16 with the two adapters at runtime gave the same audio and the same latents, byte for byte (same score, same seeds).\n- **The score holds.** Three prompts × three seeds on the BF16, the Q8_0 and the Q6_K all wrote a valid ABC score (key, meter, note length): 36 plans, none broken. Only the music half writes the score, and it is the same in IRA and in the neighbouring recipe whose quants were planned (Real Audio at 0.9).\n- **Sound.** The hiss in the quietest fifth of each take was not above the stock model's, and the 2–6 kHz share stayed at 1–4 % of the energy. Recipes that carried an epic-trailer adapter raised both, even at 0.32–0.4.\n- **By ear.** Approved for release. It is strongest on sung songs; a pure instrumental can carry a little noise.\n\nIf you hear it differently, tell us. The numbers are ours, not laws.\n\n## Use\n\n- **Ruach Studio:** Engine › Models and LoRAs › More models › «IRA merge» (and, from 2.0.0, «IRAE», «IRAEv2», «IRAEv3», «IRAE-IR», «IRAE-IRv2») fetches a GGUF. Engine › Compute then chooses it beside m-a-p's weights.\n- **yue2.cpp:** pass the GGUF as the backbone (`--model YuE2-3B-IRA-Q8_0.gguf`), with the stock VAE.\n- **Transformers and other shells:** load this repo as you load `m-a-p/YuE2-3B`.\n\n## Authentic files only\n\nRuach Studio answers only for the files in this repository, exactly as they are here. Copies, re-uploads, merges and re-quantizations made by anyone else from these weights (GGUF of other sizes, EXL2, AWQ, MLX or any other format) are not ours, even when they carry our name or link here: we have not tested them, they may sound or behave differently, and we take no responsibility for them and give no support for them.\n\nTo check that a file is ours, compare its SHA-256 with ours: `sha256sum <file>` against [SHA256SUMS](SHA256SUMS) in this repository, or against the SHA256 that Hugging Face shows on each file's page. A file whose sum is not listed here is not ours.\n\n## Credits and licence\n\n- [m-a-p](https://huggingface.co/m-a-p) for [YuE2-3B](https://huggingface.co/m-a-p/YuE2-3B) and its VAE, CC BY-NC 4.0.\n- [Mothersuperior](https://huggingface.co/Mothersuperior) for both adapters, CC BY-NC 4.0.\n- [monsterovich](https://huggingface.co/monsterovich) for the Epic Trailer adapter in every IRAE and the [Industrial Rock adapter](https://huggingface.co/monsterovich/yue2-industrial-rock-lora) in IRAE-IR and IRAE-IRv2. His word on them: «I'm not opposed to any use of them, including commercial use. Just make sure to credit the author».\n- [Serveurperso](https://huggingface.co/Serveurperso) for [yue2.cpp](https://github.com/ServeurpersoCom/yue2.cpp), its GGUF format, its LoRA merge and its quantizer.\n- [IronWolve](https://github.com/IronWolve/yue2-kit) for the YuE2 Kit that Ruach Studio grew from.\n- The merge, the checks and the measurements were done in [Ruach Studio](https://github.com/igrbible/Ruach_Studio).\n- The YuE2 community, whose work we gather in [Awesome YUE2](https://github.com/igrbible/Awesome-YUE2), our curated list of everything it has made.\n\nThe weights derive from YuE2-3B and keep its licence: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), non-commercial use, with credit as above. `LICENSE`, `THIRD_PARTY_NOTICES.md` and `licenses/` are m-a-p's, copied unchanged.\n\n## Commercial use\n\n**Your songs, if you make them as an individual: yes.** A musician, a content creator or a personal user acting in an individual capacity may use our weights free of charge to make songs, and may publish, distribute, sell and license those songs: on streaming services and other commercial platforms, or to clients, and earn from them. You need no licence from us and owe us no fee or royalty. This is the permission m-a-p gives individual creators for YuE2 in their [MODEL_LICENSE](https://github.com/multimodal-art-projection/YuE/blob/main/MODEL_LICENSE) (section «Individual creator permission and academic use», 2026-09-16; the LICENSE in their Hugging Face repositories does not carry it, the one on GitHub does), and we keep it for the models we publish: YuE2-RS-FTW-4.6B, the RS fine-tunes and the VAE-RS decoders, each under its licence as it stands. Every LoRA adapter is left out of this permission, and so are the merges built from adapters: the examples for the 3B in [Ruach_Studio_LoRAs](https://huggingface.co/goldhub/Ruach_Studio_LoRAs) (the duduk, the shofar, a style, a vocal and six voices, each voice trained on one audiobook reader), the same adapters in `loras/` of Ruach_Studio_Models_v2, and the IRA and IRAE merges of [YuE2-3B-Ruach_Studio-IRA-Merge](https://huggingface.co/goldhub/YuE2-3B-Ruach_Studio-IRA-Merge). We give no permission for selling songs made with them.\n\n**A company or an organisation** needs a licence for commercial use: from m-a-p for YuE2 ([their contact](https://github.com/multimodal-art-projection/YuE#contact)), and from us for our weights: write to us in this repository's [Community tab](https://huggingface.co/goldhub/YuE2-3B-Ruach_Studio-IRA-Merge/discussions) or in [GitHub Discussions](https://github.com/igrbible/Ruach_Studio/discussions).\n\n**The weights stay under their licence.** The permission is about the songs, not the files: CC BY-NC 4.0 still binds the merges here. No selling or commercial redistribution of them; credit when you share them. Our permission for songs leaves these merges out (above). Every merge here also holds Mothersuperior's two adapters, which their author publishes for non-commercial use only; monsterovich allows any use of his adapters in IRAE, commercial use included, with credit.\n\n**Responsible use.** As in m-a-p's terms, the permission holds only for responsible use: nothing illegal, harmful or deceptive, no fraud, harassment or deceptive impersonation. You answer for your inputs and your songs, and for any rights and consent they need. We grant only what is ours to grant: nothing in anyone else's material, and nothing for other authors' models you use beside ours, whose LoRAs, upscalers and the like keep their own terms.\n\n**Credit** for the songs is welcome and never required: the model's name, «Ruach Studio», or the #YuE2 tag.\n\nThis is not legal advice. For a release that matters a lot, ask a lawyer where you live.\n\n## Talk to us\n\nQuestions, ideas and the songs you made are welcome in Ruach Studio's [GitHub Discussions](https://github.com/igrbible/Ruach_Studio/discussions).\n\n| where | what for |\n|---|---|\n| [Q&A](https://github.com/igrbible/Ruach_Studio/discussions/categories/q-a) | questions about the models and the Studio, commercial use among them |\n| [Ideas](https://github.com/igrbible/Ruach_Studio/discussions/categories/ideas) | what the models and the Studio should do next |\n| [Show and tell](https://github.com/igrbible/Ruach_Studio/discussions/categories/show-and-tell) | the songs you made |\n| [Announcements](https://github.com/igrbible/Ruach_Studio/discussions/categories/announcements) | releases and news |\n| [The Studio in your language (#38)](https://github.com/igrbible/Ruach_Studio/discussions/38) | help us check the translations |\n| [This repository's Community tab](https://huggingface.co/goldhub/YuE2-3B-Ruach_Studio-IRA-Merge/discussions) | this card and these files |\n",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "m-a-p/YuE2-3B",
+        "Mothersuperior/YuE2-instrumental-cot-full-loras",
+        "Mothersuperior/yue2-mothersuperior-realaudio-tokenizer-v4",
+        "monsterovich/yue2-steps-from-hell",
+        "monsterovich/yue2-industrial-rock-lora"
+      ],
+      "variants": [],
+      "score": 37,
+      "topic_scores": {
+        "generative_music_audio": 36
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-music, text to music, music generation",
+        "declares license cc-by-nc-4.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "Skywalker0410/SkydiveDuo",
+      "author": "Skywalker0410",
+      "created_at": "2026-12-22",
+      "last_modified": "2026-12-30",
+      "pipeline_tag": "audio-to-audio",
+      "tags": [
+        "safetensors",
+        "speech-to-speech",
+        "full-duplex",
+        "automatic-speech-recognition",
+        "text-to-speech",
+        "audio-mot",
+        "skydive-duo",
+        "audio-to-audio",
+        "en",
+        "zh",
+        "arxiv:2612.27098",
+        "base_model:Qwen/Qwen3.8-27B",
+        "base_model:finetune:Qwen/Qwen3.8-27B",
+        "license:cc0-1.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 7,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "cc0-1.0",
+      "gated": false,
+      "url": "https://huggingface.co/Skywalker0410/SkydiveDuo",
+      "card_text": "",
+      "arxiv_ids": [
+        "2612.27098"
+      ],
+      "datasets": [],
+      "base_models": [
+        "Qwen/Qwen3.8-27B"
+      ],
+      "variants": [],
+      "score": 31,
+      "topic_scores": {
+        "speech_models": 28
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech, automatic speech recognition, speech-to-speech",
+        "model card links an arXiv paper",
+        "declares license cc0-1.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "OctoNodeAI/LLaDA3.0-Live-NVFP4",
+      "author": "OctoNodeAI",
+      "created_at": "2026-12-30",
+      "last_modified": "2026-12-30",
+      "pipeline_tag": "audio-to-audio",
+      "tags": [
+        "safetensors",
+        "nvfp4",
+        "quantization",
+        "full-duplex",
+        "speech-to-speech",
+        "audio",
+        "multimodal",
+        "triton",
+        "gb10",
+        "sm121",
+        "blackwell",
+        "dgx-spark",
+        "OctoNodeAI",
+        "audio-to-audio",
+        "zh",
+        "en",
+        "base_model:inclusionAI/LLaDA3.0-Live",
+        "base_model:quantized:inclusionAI/LLaDA3.0-Live",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/OctoNodeAI/LLaDA3.0-Live-NVFP4",
+      "card_text": "---\nlicense: apache-2.0\nbase_model:\n  - inclusionAI/LLaDA3.0-Live\nbase_model_relation: quantized\npipeline_tag: audio-to-audio\nlanguage:\n  - zh\n  - en\ntags:\n  - nvfp4\n  - quantization\n  - full-duplex\n  - speech-to-speech\n  - audio\n  - multimodal\n  - triton\n  - gb10\n  - sm121\n  - blackwell\n  - dgx-spark\n  - OctoNodeAI\n---\n\n<div align=\"center\">\n\n# LLaDA3.0-Live · NVFP4 Mixed-Precision (`W4A16`)\n\n**Blackwell-compliant NVFP4 (`FP4 E2M1` + block-16 `FP8 E4M3` + `FP32` reciprocal global scale) quantized checkpoint for [`inclusionAI/LLaDA3.0-Live`](https://huggingface.co/inclusionAI/LLaDA3.0-Live), paired with fused register-dequant Triton `W4A16` kernels.**  \n**`8.85 GiB` Disk (-57.0%) · `9.91 GiB` GPU (-62.4%) · `31.7 ms` Talker `P50` (`1.63×` faster) · `64.2 ms` Thinker `P50` (`1.24×` faster) · `0` Protocol Errors**\n\n[![Platform](https://img.shields.io/badge/Platform-NVIDIA_GB10_(SM121)_%26_CUDA-76B900?style=flat-square&logo=nvidia&logoColor=white)](#quick-start--dgx-spark-recipe)\n[![Quantization](https://img.shields.io/badge/Quant-NVFP4_(W4A16)-087DFF?style=flat-square)](#disk--memory-breakdown)\n[![GPU Memory](https://img.shields.io/badge/GPU_Alloc-9.91_GiB_(-62.4%25)-087DFF?style=flat-square)](#benchmarks-gb10-dedicated-single-gpu)\n[![Total Disk](https://img.shields.io/badge/Total_Disk-8.85_GiB_(-57.0%25)-090D16?style=flat-square)](#disk--memory-breakdown)\n[![Talker P50](https://img.shields.io/badge/Talker_P50-31.7_ms_(RTF_0.396)-10B981?style=flat-square)](#benchmarks-gb10-dedicated-single-gpu)\n[![ASR Fidelity](https://img.shields.io/badge/ASR_Round--Trip-100%25_Identical-10B981?style=flat-square)](#benchmarks-gb10-dedicated-single-gpu)\n[![Runtime & Scripts](https://img.shields.io/badge/GitHub-Runtime_%26_Quant_Scripts-181717?style=flat-square&logo=github)](https://github.com/OctoNodeAI/llada3-live-nvfp4)\n[![License](https://img.shields.io/badge/License-Apache_2.0-087DFF?style=flat-square)](LICENSE-APACHE-2.0)\n\n[Highlights](#highlights) · [Quick Start](#quick-start--dgx-spark-recipe) · [Disk & Memory](#disk--memory-breakdown) · [Benchmarks](#benchmarks-gb10-dedicated-single-gpu) · [Duplex Dynamics](#reproducible-full-duplex-dynamics-mini-suite-14-bilingual-scenarios) · [Runtime Support](#runtime-support--compatibility-matrix) · [中文说明](#中文说明)\n\n</div>\n\n---\n\n## Highlights\n\n- **Standard Blackwell NVFP4 Format (`W4A16`)**: `FP4 E2M1` packed nibbles (`uint8`) + block-16 `FP8 E4M3` local scales (`float8_e4m3fn`) + `FP32` reciprocal global scale (`hf_quant_config.json` explicitly declares `\"global_scale_kind\": \"reciprocal\"`). Zero underflow blocks across all `9,142` quantized tensors.\n- **Strict Mixed-Precision Protection Zones**:\n  - **NVFP4 (`9,142` tensors)**: Thinker 23L × 128 routed MoE experts (`8,832` tensors) + Talker 28L dense backbone (`196` tensors) + Talker Acoustic MTP `shared`/`residual` (`114` tensors).\n  - **Bit-Identical Preserved (`1,601` tensors)**: `Code2Wav` vocoder (`speech_decoder`, **FP32**), `BiKDA` `*_conv1d_right` / `A_log` / `dt_bias` / MoE `router` (**FP32**), `audio_encoder` (AuT) / `shared_experts` / `embeddings` / `lm_head` / `heads` (**BF16/FP32**).\n- **Fused Register-Dequant Triton Kernels**: Micro-benchmark on `6144 × 2048` (`M=1`, GB10) runs in **`37.5 μs`** vs `218.4 μs` FP32 cuBLAS (**`5.8×` faster**) and `152.2 μs` BF16 cuBLAS (**`4.1×` faster**).\n- **Lossless Duplex & Speech Quality**: `0` duplex protocol errors across all tests; `18.48s` (`231`-frame) bilingual speech synthesis produces **100% character- and punctuation-identical** ASR round-trip transcription vs original BF16 (listen to `samples/bf16_sample.wav` vs `samples/nvfp4_sample.wav`).\n- **Environment-Agnostic Standard Release**: Works out of the box on NVIDIA DGX Spark (`GB10 / sm_121a / aarch64`) and standard `x86_64` CUDA GPUs via [OctoNodeAI/llada3-live-nvfp4](https://github.com/OctoNodeAI/llada3-live-nvfp4).\n\n---\n\n## Quick Start & DGX Spark Recipe\n\n### 1. Clone Runtime & Upstream HF Code\n\n```bash\ngit clone https://github.com/inclusionAI/LLaDA3.0-Live.git\ngit clone https://github.com/OctoNodeAI/llada3-live-nvfp4.git\ncd llada3-live-nvfp4\n```\n\n### 2. Install Dependencies (DGX Spark / GB10 `aarch64` CUDA 13.x Recipe)\n\n```bash\nuv venv --python 3.12 .venv && source .venv/bin/activate\nuv pip install torch triton --index-url https://download.pytorch.org/whl/cu130\nuv pip install -r requirements.txt\n```\n\n### 3. Download Weights & Run Full-Duplex Demo (`HF Serve`)\n\n```bash\n# Download pre-quantized NVFP4 weights (~8.85 GiB)\nhf download OctoNodeAI/LLaDA3.0-Live-NVFP4 --local-dir ./models/LLaDA3.0-Live-NVFP4\n\n# Persist Triton JIT cache for fast restarts\nexport TRITON_CACHE_DIR=\"$HOME/.cache/triton_llada3_nvfp4\"\n\n# Run end-to-end offline smoke test\npython scripts/smoke_test.py \\\n  --model-dir ./models/LLaDA3.0-Live-NVFP4 \\\n  --repo-hf ../LLaDA3.0-Live/hf \\\n  --mode ar\n\n# Launch official full-duplex browser demo\npython scripts/serve_web_nvfp4.py \\\n  --model-root ./models/LLaDA3.0-Live-NVFP4 \\\n  --repo-hf ../LLaDA3.0-Live/hf \\\n  --mode ar \\\n  --port 18884\n```\n\n> **Decoding Mode Note**: Always use `--mode ar` with NVFP4 weights. On memory-bandwidth-bound `batch=1` GPUs, `ar` (`tokens=1`) hits the single-token direct Triton MoE kernel (`8` active experts) and is significantly faster than `self_spec` (`tokens=8`).\n\n---\n\n## Disk & Memory Breakdown\n\n| Path | Disk Size | Quantized / Preserved Tensors | Steady GPU Alloc |\n| --- | ---: | --- | ---: |\n| `thinker/` | **`6.61 GiB`** | `8,832` NVFP4 routed MoE experts · `1,030` preserved (`0` underflow) | **`6.63 GiB`** |\n| `talker/` | **`2.24 GiB`** | `310` NVFP4 (`196` 28L + `114` MTP) · `571` preserved (`Code2Wav` FP32) | **`3.28 GiB`** |\n| `router/` | **`6.7 MiB`** | Copied verbatim from upstream `inclusionAI/LLaDA3.0-Live` | — |\n| `samples/` | **`1.8 MiB`** | Side-by-side 24 kHz WAVs (`bf16_sample.wav` vs `nvfp4_sample.wav`) | — |\n| **Total** | **`8.85 GiB`** | **`9,142` NVFP4 · `1,601` bit-identical protected** | **`9.91 GiB`** (`14.47 GiB` peak) |\n\n---\n\n## Benchmarks (GB10, Dedicated Single-GPU)\n\nMeasured on a clean idle **NVIDIA DGX Spark / GB10** (`sm_121a`, `aarch64`, 128 GB unified LPDDR5x, `273 GB/s`, `0` competing GPU processes, `torch 2.16.0+cu132`, `triton 3.9.0`, `transformers 5.2.0`, identical 16 kHz input WAVs, `seed=43`, `mode=ar`, `sampling=greedy`):\n\n| Metric | Original BF16 (`inclusionAI/LLaDA3.0-Live`) | **Offline NVFP4 (`OctoNodeAI/LLaDA3.0-Live-NVFP4`)** | Improvement |\n| --- | ---: | ---: | ---: |\n| **Checkpoint Disk Size** | `20.58 GiB` | **`8.85 GiB`** | **-57.0%** (`-11.73 GiB`) |\n| **Steady GPU Allocation** | `26.32 GiB` (`15.91` + `10.41`) | **`9.91 GiB`** (`6.63` + `3.28`) | **-62.4%** (`-16.41 GiB`) |\n| **Peak GPU Allocation** | `26.75 GiB` | **`14.47 GiB`** | **-45.9%** (`-12.28 GiB`) |\n| **Cold Load Time** | `109.83 s` | **`45.37 s`** | **`2.42×` faster** |\n| **Thinker 400ms Step (`ar`, 52 steps)** | Mean `101.5 ms` · `P50 79.3 ms` · `P95 164.7 ms` (`RTF 0.254`) | **Mean `87.1 ms` · `P50 64.2 ms` · `P95 139.4 ms` (`RTF 0.218`) · `0` late** | **`1.24×` faster (`P50`)** |\n| **Talker 80ms Frame (`231` frames / `18.48s`)** | `P50 51.8 ms` · `P95 54.7 ms` · `RTF 0.649` | **`P50 31.7 ms` · `P95 34.8 ms` · Steady `RTF 0.396`** | **`1.63×` faster (`P50`)** |\n| **Single-Layer GEMV (`6144×2048`, `M=1`)** | `218.4 μs` (FP32) / `152.2 μs` (BF16) | **`37.5 μs`** (Fused Triton NVFP4 `W4A16`) | **`5.8×` vs FP32 / `4.1×` vs BF16** |\n| **Duplex Protocol Errors** | `0` | **`0`** | **Lossless** |\n| **18.48s Bilingual ASR Round-Trip (`Qwen3-ASR-0.6B`)** | `231` frames · baseline | **`231` frames · 100% character- & punctuation-identical** | **Lossless** |\n\n---\n\n## Reproducible Full-Duplex Dynamics Mini-Suite (14 Bilingual Scenarios)\n\nMeasured with [`scripts/bench_duplex_dynamics.py`](https://github.com/OctoNodeAI/llada3-live-nvfp4/blob/main/scripts/bench_duplex_dynamics.py) on identical cached 16 kHz audio inputs (`4` turn-taking, `4` mid-speech barge-in interruptions, `2` soft backchannels, `4` ZH/EN task delegations, `mode=ar`, `sampling=greedy`, `seed=43`):\n\n| Full-Duplex Metric | Original BF16 | **Offline NVFP4** | Notes |\n| --- | ---: | ---: | --- |\n| **Turn-Taking Success** | `4/4` | **`4/4`** | ZH + EN + bilingual |\n| **Turn-Taking Mean Latency** | `158.8 ms` | **`129.0 ms`** | **`18.8%` faster** (`-29.8 ms`) |\n| **Barge-In Stop Rate** | `4/4` | **`4/4`** | Stops speech cleanly on interruption |\n| **Barge-In Stop Latency (`P50` / Mean)** | `479.1 ms` / `678.8 ms` | **`463.1 ms` / `963.8 ms`** | 3/4 stopped in `462–466 ms` (`< BF16`) |\n| **Post-Interruption Reply (`P50` / Mean)** | `158.7 ms` / `158.9 ms` | **`133.7 ms` / `233.9 ms`** | 3/4 replied in `133–135 ms` (`< BF16`) |\n| **Backchannel No-Cut Rate** | `2/2` | `1/2` | EN continued; ZH yielded gracefully |\n| **Task Delegation Trigger Rate** | `4/4` | **`4/4`** | `100%` ZH + EN `<delegation>` trigger |\n| **Total Protocol Errors** | `0` | **`0`** | Zero errors across all 14 scenarios |\n\n---\n\n## Runtime Support & Compatibility Matrix\n\n| Runtime | Status | Details |\n| --- | :---: | --- |\n| **HF Native (`serve_web_nvfp4.py` & Python SDK)** | **✅ Ready Today** | Full-duplex browser WebSocket demo + offline Python API via [OctoNodeAI/llada3-live-nvfp4](https://github.com/OctoNodeAI/llada3-live-nvfp4). Runs on both `x86_64` and `aarch64` (DGX Spark). |\n| **SGLang** | **🟡 Standard NVFP4 Layout** | Standard Blackwell NVFP4 safetensors + `hf_quant_config.json`. Upstream `LLaDA3.0-Live` SGLang images are currently `x86_64` BF16-only; registering an NVFP4 MoE loader on that branch is straightforward. |\n| **vLLM** | **⏳ Pending Upstream Arch** | Upstream vLLM does not yet include `LLaDA3LiveForConditionalGeneration` (`BiKDA` + 400ms duplex state machine). |\n\n---\n\n## Reproducible Build Scripts & Upstream Attribution\n\nFull quantization scripts, fused Triton NVFP4 kernels, smoke tests, and duplex dynamics benchmarks:\n\n👉 **[https://github.com/OctoNodeAI/llada3-live-nvfp4](https://github.com/OctoNodeAI/llada3-live-nvfp4)**\n\n| Component | Repository | License |\n| --- | --- | --- |\n| **Upstream Base Model** | [`inclusionAI/LLaDA3.0-Live`](https://huggingface.co/inclusionAI/LLaDA3.0-Live) | Apache-2.0 |\n| **Upstream Inference Code** | [`inclusionAI/LLaDA3.0-Live`](https://github.com/inclusionAI/LLaDA3.0-Live) | Apache-2.0 |\n| **NVFP4 Runtime & Scripts** | [`OctoNodeAI/llada3-live-nvfp4`](https://github.com/OctoNodeAI/llada3-live-nvfp4) | Apache-2.0 |\n\n## License\n\nApache-2.0, subject to upstream model and software licenses. Original upstream legal notices are preserved in [`LEGAL.md`](LEGAL.md) and [`LICENSE-APACHE-2.0`](LICENSE-APACHE-2.0).\n\n---\n\n## 中文说明\n\n由 **[OctoNodeAI](https://huggingface.co/OctoNodeAI)** 发布的 [`inclusionAI/LLaDA3.0-Live`](https://huggingface.co/inclusionAI/LLaDA3.0-Live) **Blackwell 标准 NVFP4 (`W4A16`) 混合精度量化权重**，配套寄存器内就地反量化的融合 Triton 内核，专为突破 **NVIDIA DGX Spark（GB10 / `SM121` / `aarch64`）** 等统一内存平台的总线带宽墙设计，同时兼容标准 `x86_64` CUDA 显卡。\n\n### 核心亮点\n\n- **体积与显存大幅瘦身**：整套磁盘体积从 `20.58 GiB` 压至 **`8.85 GiB`（-57.0%）**，常驻 GPU 显存从 `26.32 GiB` 压至 **`9.91 GiB`（-62.4%）**，冷启动提速 `2.42×`。\n- **严格分层保护区（零下溢、零协议退化）**：量化 Thinker 23L × 128 路路由 MoE 专家（`8,832` 张量）与 Talker 28L 主干 + MTP（`310` 张量）；严格无损保留 `Code2Wav`（FP32）、`BiKDA` 卷积/门控与 `router`（FP32）、`audio_encoder` / `shared_experts` / `lm_head`（BF16）。\n- **真机同口径实测**：DGX Spark 独占单卡下，Talker 80ms 帧 `P50` 从 `51.8 ms` 提速至 **`31.7 ms`（`1.63×`）**，Thinker 400ms 步 `P50` 从 `79.3 ms` 提速至 **`64.2 ms`（`1.24×`）**；18.48s 中英混说 ASR 回环连标点在内 **100% 逐字一致**，14 场景全双工动态测试轮次响应快 `18.8%`、委派 `4/4`、`0` 协议错误。\n\n### 快速启动\n\n```bash\ngit clone https://github.com/inclusionAI/LLaDA3.0-Live.git\ngit clone https://github.com/OctoNodeAI/llada3-live-nvfp4.git\ncd llada3-live-nvfp4\nhf download OctoNodeAI/LLaDA3.0-Live-NVFP4 --local-dir ./models/LLaDA3.0-Live-NVFP4\npython scripts/serve_web_nvfp4.py --model-root ./models/LLaDA3.0-Live-NVFP4 --repo-hf ../LLaDA3.0-Live/hf --mode ar --port 18884\n```\n\n完整量化脚本、融合 Triton 内核与复现基准见 GitHub：**[OctoNodeAI/llada3-live-nvfp4](https://github.com/OctoNodeAI/llada3-live-nvfp4)**。\n\n---\n\n<div align=\"center\">\n\nMaintained by **[OctoNodeAI](https://huggingface.co/OctoNodeAI)** — Blackwell NVFP4 Quantization, Fused Triton Kernels & Reproducible DGX Spark Recipes\n\n</div>\n",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "inclusionAI/LLaDA3.0-Live"
+      ],
+      "variants": [],
+      "score": 31,
+      "topic_scores": {
+        "speech_models": 30
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: speech synthesis, speech-to-speech, full duplex speech",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "KittenML/multimodal.cpp-ggufs",
+      "author": "KittenML",
+      "created_at": "2026-12-11",
+      "last_modified": "2026-12-30",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "gguf",
+        "multimodal.cpp",
+        "ggml",
+        "on-device",
+        "quantized",
+        "text-to-speech",
+        "automatic-speech-recognition",
+        "audio-classification",
+        "text-to-image",
+        "text-to-video",
+        "text-to-audio",
+        "base_model:ACE-Music/Ace-Step1.5",
+        "base_model:quantized:ACE-Music/Ace-Step1.5",
+        "license:other",
+        "region:us"
+      ],
+      "downloads": 314865,
+      "likes": 5,
+      "trending_score": 0.0,
+      "library_name": "gguf",
+      "license": "other",
+      "gated": false,
+      "url": "https://huggingface.co/KittenML/multimodal.cpp-ggufs",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "ACE-Music/Ace-Step1.5",
+        "ai4bharat/indic-conformer-600m-multilingual",
+        "ampixa/sanoTTS",
+        "black-forest-labs/flux-3-image-klein",
+        "black-forest-labs/FLUX.2-klein-4B",
+        "BreezeBlue/Breeze-TTS-2",
+        "CohereLabs/cohere-transcribe-2.0",
+        "CohereLabs/cohere-transcribe-2.0-nano",
+        "fishaudio/drama-3",
+        "hexgrad/Kokoro-82M",
+        "ideogram-ai/Ideogram-4.6-dev",
+        "k2-fsa/OmniVoice",
+        "KittenML/kitten-asr-medium-enhanced",
+        "KittenML/kitten-asr-small-enhanced",
+        "KittenML/kitten-asr-tiny",
+        "KittenML/kitten-tts-2",
+        "KittenML/kitten-tts-2-mini",
+        "KittenML/kitten-tts-2-nano",
+        "KittenML/kitten-tts-2-pico",
+        "KittenML/kitten-tts-micro-0.8",
+        "KittenML/kitten-tts-mini-0.8",
+        "KittenML/kitten-tts-nano-0.8",
+        "KittenML/kitten-tts-nano-0.8-int8",
+        "kyutai/tts-1.6b-en_fr",
+        "MIT/ast-finetuned-audioset-10-10-0.4593",
+        "nvidia/Nemotron-3-Diarization",
+        "nvidia/nemotron-3.5-asr-streaming-0.6b",
+        "Lightricks/LTX-2.5",
+        "nvidia/parakeet-tdt-0.6b-v3",
+        "Oomni/mithi-v1-flash",
+        "moonshine-ai/moonshine-streaming-tiny",
+        "moonshine-ai/moonshine-streaming-small",
+        "moonshine-ai/moonshine-streaming-medium",
+        "openai/whisper-large-v3-turbo",
+        "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+        "Qwen/Qwen-Image-2.1",
+        "Qwen/Qwen-Image-2.1-Turbo",
+        "Qwen/Qwen3-ASR-0.6B",
+        "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+        "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+        "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "ResembleAI/chatterbox-turbo",
+        "Tongyi-MAI/Z-Image-Turbo",
+        "alibaba-pai/Z-Image-Turbo-Fun-Controlnet-Union-2.1",
+        "TelegramMessenger/TinyASR",
+        "Wan-AI/Wan2.1-T2V-1.3B",
+        "Zyphra/ZONOS3-Mini",
+        "Wan-AI/Wan2.2-TI2V-5B",
+        "Wespeaker/wespeaker-voxceleb-resnet34-LM"
+      ],
+      "variants": [],
+      "score": 23,
+      "topic_scores": {
+        "generative_music_audio": 14,
+        "speech_models": 8
+      },
+      "matched_topics": [
+        "Generative Music & Audio",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-audio",
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), automatic speech recognition",
+        "declares license other"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "mesmertech/mesm-neutts-micro",
+      "author": "mesmertech",
+      "created_at": "2026-12-30",
+      "last_modified": "2026-12-30",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "gguf",
+        "voice-cloning",
+        "webassembly",
+        "speech-synthesis",
+        "cpu",
+        "quantized",
+        "text-to-speech",
+        "en",
+        "base_model:neuphonic/neutts-mini-1",
+        "base_model:quantized:neuphonic/neutts-mini-1",
+        "license:other",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 2,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "other",
+      "gated": false,
+      "url": "https://huggingface.co/mesmertech/mesm-neutts-micro",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "neuphonic/neutts-mini-1"
+      ],
+      "variants": [],
+      "score": 23,
+      "topic_scores": {
+        "speech_models": 22
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: speech synthesis, text-to-speech (pipeline tag), voice cloning",
+        "declares license other"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "HirCoir/piper-checkpoint-es-mx-sol",
+      "author": "HirCoir",
+      "created_at": "2026-12-27",
+      "last_modified": "2026-12-30",
+      "pipeline_tag": "text-to-audio",
+      "tags": [
+        "text-to-speech",
+        "tts",
+        "speech-synthesis",
+        "voice-synthesis",
+        "neo-tts-studio",
+        "text-to-audio",
+        "region:us"
+      ],
+      "downloads": 12,
+      "likes": 1,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "unknown",
+      "gated": true,
+      "url": "https://huggingface.co/HirCoir/piper-checkpoint-es-mx-sol",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 21,
+      "topic_scores": {
+        "generative_music_audio": 3,
+        "speech_models": 18
+      },
+      "matched_topics": [
+        "Generative Music & Audio",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: speech synthesis, text-to-speech",
+        "Generative Music & Audio: text-to-audio (pipeline tag)"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "soul4tel/wiktor-F5-TTS-polish",
+      "author": "soul4tel",
+      "created_at": "2026-12-26",
+      "last_modified": "2026-12-30",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "f5-tts",
+        "tts",
+        "polish",
+        "vocos",
+        "voice-cloning",
+        "text-to-speech",
+        "pl",
+        "arxiv:2410.06885",
+        "base_model:SWivid/F5-TTS",
+        "base_model:finetune:SWivid/F5-TTS",
+        "license:cc-by-nc-4.0",
+        "region:us"
+      ],
+      "downloads": 716,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "f5-tts",
+      "license": "cc-by-nc-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/soul4tel/wiktor-F5-TTS-polish",
+      "card_text": "",
+      "arxiv_ids": [
+        "2410.06885"
+      ],
+      "datasets": [],
+      "base_models": [
+        "SWivid/F5-TTS"
+      ],
+      "variants": [],
+      "score": 17,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "model card links an arXiv paper",
+        "declares license cc-by-nc-4.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "batteryphil/VAULT-PRIMAL-VITS-29M",
+      "author": "batteryphil",
+      "created_at": "2026-11-22",
+      "last_modified": "2026-12-30",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "transformers",
+        "vits",
+        "text-to-audio",
+        "text-to-speech",
+        "tts",
+        "cnn",
+        "hifi-gan",
+        "normalizing-flow",
+        "quantization",
+        "4-bit",
+        "2-bit",
+        "vault",
+        "primal",
+        "en",
+        "base_model:facebook/mms-tts-eng",
+        "base_model:finetune:facebook/mms-tts-eng",
+        "license:cc-by-nc-4.0",
+        "endpoints_compatible",
+        "region:us"
+      ],
+      "downloads": 24,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "transformers",
+      "license": "cc-by-nc-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/batteryphil/VAULT-PRIMAL-VITS-29M",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "facebook/mms-tts-eng"
+      ],
+      "variants": [],
+      "score": 17,
+      "topic_scores": {
+        "generative_music_audio": 14,
+        "speech_models": 2
+      },
+      "matched_topics": [
+        "Generative Music & Audio",
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Generative Music & Audio: text-to-audio",
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag)",
+        "declares license cc-by-nc-4.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "suliniacats/VoxCPM2",
+      "author": "suliniacats",
+      "created_at": "2026-12-30",
+      "last_modified": "2026-12-30",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "voxcpm",
+        "safetensors",
+        "text-to-speech",
+        "tts",
+        "multilingual",
+        "voice-cloning",
+        "voice-design",
+        "diffusion",
+        "audio",
+        "zh",
+        "en",
+        "ar",
+        "my",
+        "da",
+        "nl",
+        "fi",
+        "fr",
+        "de",
+        "el",
+        "he",
+        "hi",
+        "id",
+        "it",
+        "ja",
+        "km",
+        "ko",
+        "lo",
+        "ms",
+        "no",
+        "pl",
+        "pt",
+        "ru",
+        "es",
+        "sw",
+        "sv",
+        "tl",
+        "th",
+        "tr",
+        "vi",
+        "arxiv:2509.24650",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "voxcpm",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/suliniacats/VoxCPM2",
+      "card_text": "",
+      "arxiv_ids": [
+        "2509.24650"
+      ],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 17,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "model card links an arXiv paper",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "YannickGaspar/Qwen3-TTS-12Hz-1.7B-Base-FLARE",
+      "author": "YannickGaspar",
+      "created_at": "2026-12-30",
+      "last_modified": "2026-12-30",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "qwen3_tts",
+        "concept-build",
+        "hyperflare",
+        "hyperflare-runtime-core",
+        "flare",
+        "flare-runtime-core",
+        "gb10",
+        "sm121",
+        "dgx-spark",
+        "blackwell",
+        "qwen3-tts",
+        "voice-cloning",
+        "text-to-speech",
+        "arxiv:2601.15621",
+        "base_model:Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "base_model:finetune:Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/YannickGaspar/Qwen3-TTS-12Hz-1.7B-Base-FLARE",
+      "card_text": "",
+      "arxiv_ids": [
+        "2601.15621"
+      ],
+      "datasets": [],
+      "base_models": [
+        "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+      ],
+      "variants": [],
+      "score": 17,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "model card links an arXiv paper",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "aufklarer/MOSS-TTS-Nano-100M-CoreML",
+      "author": "aufklarer",
+      "created_at": "2026-10-18",
+      "last_modified": "2026-12-30",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "coreml",
+        "moss_tts_nano_coreml",
+        "text-to-speech",
+        "voice-cloning",
+        "streaming",
+        "apple-silicon",
+        "moss-tts-nano",
+        "zh",
+        "en",
+        "de",
+        "es",
+        "fr",
+        "ja",
+        "it",
+        "hu",
+        "ko",
+        "ru",
+        "fa",
+        "ar",
+        "pl",
+        "pt",
+        "cs",
+        "da",
+        "sv",
+        "el",
+        "tr",
+        "base_model:Allinsama/OpenMOSS-Team__MOSS-TTS-Nano-100M",
+        "base_model:finetune:Allinsama/OpenMOSS-Team__MOSS-TTS-Nano-100M",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "downloads": 409,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "coreml",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/aufklarer/MOSS-TTS-Nano-100M-CoreML",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "Allinsama/OpenMOSS-Team__MOSS-TTS-Nano-100M",
+        "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano"
+      ],
+      "variants": [],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "AMAImediacom/Qwen3-TTS-Tokenizer-12Hz-48kHz-MLX-fp16",
+      "author": "AMAImediacom",
+      "created_at": "2026-12-29",
+      "last_modified": "2026-12-30",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "safetensors",
+        "qwen3_tts_tokenizer_12hz",
+        "tts",
+        "text-to-speech",
+        "qwen3-tts",
+        "voice-cloning",
+        "weighted-average",
+        "nf4",
+        "bitsandbytes",
+        "noesis",
+        "dhcf-fno",
+        "48khz",
+        "multilingual",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "downloads": 40,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/AMAImediacom/Qwen3-TTS-Tokenizer-12Hz-48kHz-MLX-fp16",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "Qwen/Qwen3-TTS-1.7B"
+      ],
+      "variants": [],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "batteryphil/VAULT-PRIMAL-F5-TTS-337M",
+      "author": "batteryphil",
+      "created_at": "2026-11-22",
+      "last_modified": "2026-12-30",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "safetensors",
+        "text-to-speech",
+        "tts",
+        "voice-cloning",
+        "zero-shot-tts",
+        "f5-tts",
+        "diffusion",
+        "flow-matching",
+        "dit",
+        "convnext",
+        "quantization",
+        "4-bit",
+        "2-bit",
+        "vault",
+        "primal",
+        "en",
+        "zh",
+        "base_model:SWivid/F5-TTS",
+        "base_model:finetune:SWivid/F5-TTS",
+        "license:cc-by-nc-4.0",
+        "region:us"
+      ],
+      "downloads": 21,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "safetensors",
+      "license": "cc-by-nc-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/batteryphil/VAULT-PRIMAL-F5-TTS-337M",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "SWivid/F5-TTS"
+      ],
+      "variants": [],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license cc-by-nc-4.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "applepines/drama3-fitq2-4.00bpw",
+      "author": "applepines",
+      "created_at": "2026-12-30",
+      "last_modified": "2026-12-30",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "fish_omni",
+        "fitq",
+        "fitq-2.0",
+        "quantized",
+        "tts",
+        "text-to-speech",
+        "voice-cloning",
+        "drama-3",
+        "fish-audio",
+        "say-a",
+        "base_model:fishaudio/drama-3",
+        "base_model:quantized:fishaudio/drama-3",
+        "license:other",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "other",
+      "gated": false,
+      "url": "https://huggingface.co/applepines/drama3-fitq2-4.00bpw",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "fishaudio/drama-3"
+      ],
+      "variants": [
+        "applepines/drama3-fitq2-2.73bpw"
+      ],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license other"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "Fenix-Okami/Drama-3-Basalt",
+      "author": "Fenix-Okami",
+      "created_at": "2026-12-30",
+      "last_modified": "2026-12-30",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "basalt",
+        "basalt-drama3",
+        "nvfp4",
+        "text-to-speech",
+        "multi-speaker",
+        "voice-cloning",
+        "moe",
+        "en",
+        "es",
+        "zh",
+        "base_model:fishaudio/drama-3",
+        "base_model:quantized:fishaudio/drama-3",
+        "license:other",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "basalt",
+      "license": "other",
+      "gated": false,
+      "url": "https://huggingface.co/Fenix-Okami/Drama-3-Basalt",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "fishaudio/drama-3"
+      ],
+      "variants": [],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license other"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "hrishim/f5-tts-indic-en",
+      "author": "hrishim",
+      "created_at": "2026-12-30",
+      "last_modified": "2026-12-30",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "f5-tts",
+        "voice-cloning",
+        "indian-english",
+        "text-to-speech",
+        "en",
+        "base_model:SWivid/F5-TTS",
+        "base_model:finetune:SWivid/F5-TTS",
+        "license:cc-by-nc-4.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "f5-tts",
+      "license": "cc-by-nc-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/hrishim/f5-tts-indic-en",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "SWivid/F5-TTS"
+      ],
+      "variants": [],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license cc-by-nc-4.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "BricksDisplay/Qwen3-TTS-12Hz-0.6B-Base-ONNX",
+      "author": "BricksDisplay",
+      "created_at": "2026-12-30",
+      "last_modified": "2026-12-30",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "transformers.cpp",
+        "onnx",
+        "qwen3_tts",
+        "text-to-speech",
+        "voice-cloning",
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "de",
+        "fr",
+        "ru",
+        "pt",
+        "es",
+        "it",
+        "base_model:Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+        "base_model:quantized:Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "transformers.cpp",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/BricksDisplay/Qwen3-TTS-12Hz-0.6B-Base-ONNX",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "Qwen/Qwen3-TTS-12Hz-0.6B-Base"
+      ],
+      "variants": [],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "BricksDisplay/MOSS-TTS-Nano-100M-ONNX",
+      "author": "BricksDisplay",
+      "created_at": "2026-12-30",
+      "last_modified": "2026-12-30",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "transformers.cpp",
+        "onnx",
+        "moss_tts_nano",
+        "text-to-speech",
+        "voice-cloning",
+        "custom_code",
+        "zh",
+        "en",
+        "de",
+        "es",
+        "fr",
+        "ja",
+        "it",
+        "he",
+        "ko",
+        "ru",
+        "fa",
+        "ar",
+        "pl",
+        "pt",
+        "cs",
+        "da",
+        "sv",
+        "hu",
+        "el",
+        "tr",
+        "base_model:OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano",
+        "base_model:quantized:OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "transformers.cpp",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/BricksDisplay/MOSS-TTS-Nano-100M-ONNX",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "OpenMOSS-Team/MOSS-TTS-Nano-100M",
+        "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano"
+      ],
+      "variants": [],
+      "score": 15,
+      "topic_scores": {
+        "speech_models": 14
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: text-to-speech (pipeline tag), voice cloning",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "SebastianBodza/Kartoffel-TinyVoca-Small",
+      "author": "SebastianBodza",
+      "created_at": "2026-12-17",
+      "last_modified": "2026-12-30",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "pytorch",
+        "onnx",
+        "safetensors",
+        "text-to-speech",
+        "tts",
+        "german",
+        "kartoffel",
+        "tinyvoca",
+        "expressive-tts",
+        "emotion-tts",
+        "conformer",
+        "meanflow",
+        "adaln",
+        "speech-generation",
+        "cpu-tts",
+        "de",
+        "license:cc-by-4.0",
+        "region:us"
+      ],
+      "downloads": 2181,
+      "likes": 33,
+      "trending_score": 0.0,
+      "library_name": "pytorch",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/SebastianBodza/Kartoffel-TinyVoca-Small",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 14,
+      "topic_scores": {
+        "speech_models": 12
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: speech generation, text-to-speech (pipeline tag)",
+        "declares license cc-by-4.0",
+        "community likes 33"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "SebastianBodza/Kartoffel-TinyVoca-Nano",
+      "author": "SebastianBodza",
+      "created_at": "2026-12-16",
+      "last_modified": "2026-12-30",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "pytorch",
+        "onnx",
+        "safetensors",
+        "text-to-speech",
+        "tts",
+        "german",
+        "kartoffel",
+        "tinyvoca",
+        "speech-generation",
+        "cpu-tts",
+        "fast-tts",
+        "nsf-istftnet",
+        "wavlm",
+        "emotion",
+        "de",
+        "license:cc-by-4.0",
+        "region:us"
+      ],
+      "downloads": 1633,
+      "likes": 29,
+      "trending_score": 0.0,
+      "library_name": "pytorch",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/SebastianBodza/Kartoffel-TinyVoca-Nano",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 14,
+      "topic_scores": {
+        "speech_models": 12
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: speech generation, text-to-speech (pipeline tag)",
+        "declares license cc-by-4.0",
+        "community likes 29"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "nn-wang/Neo-Omni-v1-1226-2B",
+      "author": "nn-wang",
+      "created_at": "2026-12-27",
+      "last_modified": "2026-12-30",
+      "pipeline_tag": "audio-text-to-text",
+      "tags": [
+        "safetensors",
+        "neo_chat",
+        "neo-omni",
+        "multimodal",
+        "audio",
+        "video",
+        "image-text-to-text",
+        "audio-text-to-text",
+        "video-text-to-text",
+        "arxiv:2612.46057",
+        "region:us"
+      ],
+      "downloads": 83,
+      "likes": 4,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "unknown",
+      "gated": false,
+      "url": "https://huggingface.co/nn-wang/Neo-Omni-v1-1226-2B",
+      "card_text": "",
+      "arxiv_ids": [
+        "2612.46057"
+      ],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 14,
+      "topic_scores": {
+        "audio_understanding_reasoning": 12
+      },
+      "matched_topics": [
+        "Audio Understanding & Reasoning"
+      ],
+      "reasons": [
+        "Audio Understanding & Reasoning: audio-text (pipeline tag), multimodal audio",
+        "model card links an arXiv paper"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "nn-wang/Neo-Omni-v1-1226-9B",
+      "author": "nn-wang",
+      "created_at": "2026-12-27",
+      "last_modified": "2026-12-30",
+      "pipeline_tag": "audio-text-to-text",
+      "tags": [
+        "safetensors",
+        "neo_chat",
+        "neo-omni",
+        "multimodal",
+        "audio",
+        "video",
+        "image-text-to-text",
+        "audio-text-to-text",
+        "video-text-to-text",
+        "arxiv:2612.46057",
+        "region:us"
+      ],
+      "downloads": 73,
+      "likes": 2,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "unknown",
+      "gated": false,
+      "url": "https://huggingface.co/nn-wang/Neo-Omni-v1-1226-9B",
+      "card_text": "",
+      "arxiv_ids": [
+        "2612.46057"
+      ],
+      "datasets": [],
+      "base_models": [],
+      "variants": [],
+      "score": 14,
+      "topic_scores": {
+        "audio_understanding_reasoning": 12
+      },
+      "matched_topics": [
+        "Audio Understanding & Reasoning"
+      ],
+      "reasons": [
+        "Audio Understanding & Reasoning: audio-text (pipeline tag), multimodal audio",
+        "model card links an arXiv paper"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "batteryphil/ACE-Step-1.5-XL-Turbo-PRIME-Quant",
+      "author": "batteryphil",
+      "created_at": "2026-11-27",
+      "last_modified": "2026-12-30",
+      "pipeline_tag": "text-to-audio",
+      "tags": [
+        "diffusers",
+        "ace-step",
+        "text-to-audio",
+        "music-generation",
+        "prime-quant",
+        "4-bit",
+        "quantization",
+        "rocm",
+        "cuda",
+        "base_model:ACE-Music/acestep-v15-xl-turbo-diffusers",
+        "base_model:quantized:ACE-Music/acestep-v15-xl-turbo-diffusers",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "downloads": 263,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "diffusers",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/batteryphil/ACE-Step-1.5-XL-Turbo-PRIME-Quant",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "ACE-Step/acestep-v15-xl-turbo-diffusers"
+      ],
+      "variants": [],
+      "score": 14,
+      "topic_scores": {
+        "generative_music_audio": 13
+      },
+      "matched_topics": [
+        "Generative Music & Audio"
+      ],
+      "reasons": [
+        "Generative Music & Audio: music generation, text-to-audio (pipeline tag)",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "kjarni-ai/Kokoro-82M",
+      "author": "kjarni-ai",
+      "created_at": "2026-12-12",
+      "last_modified": "2026-12-30",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "kjarni",
+        "safetensors",
+        "kokoro",
+        "styletts2",
+        "text-to-speech",
+        "speech-synthesis",
+        "offline",
+        "en",
+        "es",
+        "fr",
+        "it",
+        "pt",
+        "hi",
+        "arxiv:2306.07691",
+        "arxiv:2203.02395",
+        "base_model:hexgrad/Kokoro-82M",
+        "base_model:finetune:hexgrad/Kokoro-82M",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "downloads": 347,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "kjarni",
+      "license": "apache-2.0",
+      "gated": false,
+      "url": "https://huggingface.co/kjarni-ai/Kokoro-82M",
+      "card_text": "",
+      "arxiv_ids": [
+        "2306.07691",
+        "2203.02395"
+      ],
+      "datasets": [],
+      "base_models": [
+        "hexgrad/Kokoro-82M"
+      ],
+      "variants": [],
+      "score": 13,
+      "topic_scores": {
+        "speech_models": 10
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: speech synthesis, text-to-speech (pipeline tag)",
+        "model card links an arXiv paper",
+        "declares license apache-2.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "SebastianBodza/Kartoffel-TinyVoca-Piko",
+      "author": "SebastianBodza",
+      "created_at": "2026-12-28",
+      "last_modified": "2026-12-30",
+      "pipeline_tag": "text-to-speech",
+      "tags": [
+        "pytorch",
+        "safetensors",
+        "text-to-speech",
+        "tts",
+        "german",
+        "kartoffel",
+        "tinyvoca",
+        "emotion",
+        "speech-generation",
+        "cpu-tts",
+        "fast-tts",
+        "onnx",
+        "de",
+        "base_model:SebastianBodza/Kartoffel-TinyVoca-Nano",
+        "base_model:finetune:SebastianBodza/Kartoffel-TinyVoca-Nano",
+        "license:cc-by-4.0",
+        "region:us"
+      ],
+      "downloads": 53,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "pytorch",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "url": "https://huggingface.co/SebastianBodza/Kartoffel-TinyVoca-Piko",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "SebastianBodza/Kartoffel-TinyVoca-Nano"
+      ],
+      "variants": [],
+      "score": 13,
+      "topic_scores": {
+        "speech_models": 12
+      },
+      "matched_topics": [
+        "Speech Generation, Recognition & Dialogue"
+      ],
+      "reasons": [
+        "Speech Generation, Recognition & Dialogue: speech generation, text-to-speech (pipeline tag)",
+        "declares license cc-by-4.0"
+      ],
+      "is_new": true
+    },
+    {
+      "repo_id": "shawnthellama/vista",
+      "author": "shawnthellama",
+      "created_at": "2026-12-13",
+      "last_modified": "2026-12-30",
+      "pipeline_tag": "audio-classification",
+      "tags": [
+        "safetensors",
+        "audio",
+        "speech",
+        "deepfake-detection",
+        "anti-spoofing",
+        "audio-classification",
+        "base_model:facebook/w2v-bert-2.0",
+        "base_model:finetune:facebook/w2v-bert-2.0",
+        "license:cc-by-nc-nd-4.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "likes": 0,
+      "trending_score": 0.0,
+      "library_name": "",
+      "license": "cc-by-nc-nd-4.0",
+      "gated": true,
+      "url": "https://huggingface.co/shawnthellama/vista",
+      "card_text": "",
+      "arxiv_ids": [],
+      "datasets": [],
+      "base_models": [
+        "facebook/w2v-bert-2.0"
+      ],
+      "variants": [],
+      "score": 13,
+      "topic_scores": {
+        "evaluation_alignment_safety": 12
+      },
+      "matched_topics": [
+        "Evaluation, Alignment, Safety & Copyright"
+      ],
+      "reasons": [
+        "Evaluation, Alignment, Safety & Copyright: speech deepfake",
+        "declares license cc-by-nc-nd-4.0"
+      ],
+      "is_new": true
+    }
+  ]
+}
